@@ -27,7 +27,7 @@ function pose(actor,state){
  for(const [s,t,w] of entries){const action=actor.actions.get(s.clip),duration=action.getClip().duration;action.enabled=true;action.paused=true;action.setEffectiveWeight(w);action.time=s.loop?t%duration:Math.min(t,Math.max(0,duration-.00001));}
  actor.mixer.update(0);
 }
-export async function createPreview(canvas,ids){
+export async function createPreview(canvas,ids,actorSpecs=ACTORS){
  const scene=new THREE.Scene();scene.background=new THREE.Color(0xc9d3da);scene.fog=new THREE.Fog(0xc9d3da,16,30);
  const r=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(Math.min(devicePixelRatio||1,1.5));r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;
  scene.add(new THREE.HemisphereLight(0xffffff,0x9b9a93,2.1));const sun=new THREE.DirectionalLight(0xfff4df,3);sun.position.set(-4,7,4);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-7;sun.shadow.camera.right=7;sun.shadow.camera.top=7;sun.shadow.camera.bottom=-7;sun.shadow.normalBias=.02;scene.add(sun);classroom(scene);
@@ -36,11 +36,11 @@ export async function createPreview(canvas,ids){
  await MeshoptDecoder.ready;const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
  const [gltf,...motion]=await Promise.all([loader.loadAsync(new URL('model.glb',base).href),...ids.map(id=>loader.loadAsync(new URL('animations/'+id+'.glb',base).href))]);
  const clips=new Map(ids.map((id,i)=>{if(motion[i].animations.length!==1)throw Error('Expected one clip '+id);return [id,normalizeClip(motion[i].animations[0])];}));
- const actors=new Map(ACTORS.map(a=>[a.id,actorFrom(gltf,a)]));
+ const actors=new Map(actorSpecs.map(a=>[a.id,actorFrom(gltf,a)]));
  for(const a of actors.values()){scene.add(a.root);const names=new Set();a.model.traverse(o=>{if(o.isBone)names.add(o.name);});for(const [id,c] of clips){const missing=c.tracks.find(t=>!names.has(t.name.split('.')[0]));if(missing)throw Error('Rig mismatch '+id+': '+missing.name);const action=a.mixer.clipAction(c);action.play();action.paused=true;action.enabled=false;a.actions.set(id,action);}}
  let free=false,last=null;
  function resize(){const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);r.setSize(w,h,false);camera.aspect=w/h;orbit.aspect=w/h;orbit.updateProjectionMatrix();}
- function render(f,spans,fps,lens=null){last=[f,spans,fps,lens];for(const [id,a] of actors){const o=f.objects[id];a.root.position.set(...o.position);a.root.rotation.y=THREE.MathUtils.degToRad(o.yaw);pose(a,spanAt(spans[id],f.frame,fps));}const c=f.objects[f.cameraId];camera.position.set(...c.position);camera.lookAt(...c.target);camera.fov=focalLengthToVerticalFov(lens??c.focalLength,36,camera.aspect);camera.updateProjectionMatrix();r.render(scene,free?orbit:camera);}
+ function render(f,spans,fps,lens=null){last=[f,spans,fps,lens];for(const [id,a] of actors){const o=f.objects[id];a.root.position.set(...o.position);a.root.rotation.y=THREE.MathUtils.degToRad(o.yaw);const state=spanAt(spans[id],f.frame,fps);a.root.visible=state.current.visible!==false;if(a.root.visible)pose(a,state);}const c=f.objects[f.cameraId];camera.position.set(...c.position);camera.lookAt(...c.target);camera.fov=focalLengthToVerticalFov(lens??c.focalLength,36,camera.aspect);camera.updateProjectionMatrix();r.render(scene,free?orbit:camera);}
  const ro=new ResizeObserver(()=>{resize();if(last)render(...last);});ro.observe(canvas);resize();controls.addEventListener('change',()=>{if(free&&last)render(...last);});
  return {render,setFree(v){free=v;controls.enabled=v;if(last)render(...last);},capture(){return canvas.toDataURL('image/jpeg',.8);},diagnostics(){return {bones:[...actors.values()].map(a=>a.bones),clips:[...clips.keys()],triangles:r.info.render.triangles};},boneSnapshot(){return [...actors.values()].map(a=>a.model.getObjectByName('upperarm_l')?.quaternion.toArray());},dispose(){ro.disconnect();controls.dispose();r.dispose();}};
 }
