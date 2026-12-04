@@ -5,7 +5,8 @@ const list=(v,f)=>Array.isArray(v)&&v.every(f);
 const num=Number.isFinite;
 const id=o=>obj(o)&&str(o.id)&&o.id.length>0;
 const validDate=d=>str(d)&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&!Number.isNaN(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;
-const shot=s=>id(s)&&str(s.size)&&num(s.seconds)&&num(s.minutes)&&list(s.resourceIds,str)&&str(s.note)&&(s.continuityIn===undefined||str(s.continuityIn))&&(s.continuityOut===undefined||str(s.continuityOut))&&(s.jump===undefined||typeof s.jump==='boolean');
+import {validBlocking} from './board-editor.js';
+const shot=s=>id(s)&&str(s.size)&&num(s.seconds)&&num(s.minutes)&&list(s.resourceIds,str)&&str(s.note)&&(s.continuityIn===undefined||str(s.continuityIn))&&(s.continuityOut===undefined||str(s.continuityOut))&&(s.jump===undefined||typeof s.jump==='boolean')&&(s.locked===undefined||typeof s.locked==='boolean')&&(s.blocking===undefined||validBlocking(s.blocking));
 export function isProjectDocument(p){
  return obj(p)&&p.version===1&&str(p.title)&&str(p.theme)&&num(p.budget)&&num(p.targetSeconds)&&list(p.days,validDate)&&p.days.length>0&&p.days.length<=31&&new Set(p.days).size===p.days.length&&list(p.resources,r=>id(r)&&str(r.name)&&str(r.type)&&(r.cost===null||num(r.cost))&&str(r.permission)&&list(r.windows,w=>obj(w)&&Number.isInteger(w.day)&&Number.isInteger(w.start)&&Number.isInteger(w.end)))&&p.resources.length<=200&&list(p.characters,c=>id(c)&&str(c.name)&&str(c.actorId))&&list(p.scenes,s=>id(s)&&str(s.title)&&str(s.locationId)&&list(s.characterIds,str)&&str(s.action)&&str(s.dialogue)&&list(s.shots,shot))&&p.scenes.reduce((n,s)=>n+s.shots.length,0)<=200&&list(p.completed,str);
 }

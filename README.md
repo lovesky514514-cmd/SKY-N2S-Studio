@@ -8,7 +8,7 @@
 
 G0 · 立项与技术预研 · 2026-12-04
 
-本仓库独立于旧版 [Novel2Script AI](https://github.com/lovesky514514-cmd/novel2script-ai)。当前仅完成立项归档，不代表软件已经实现或通过验收。
+本仓库独立于旧版 [Novel2Script AI](https://github.com/lovesky514514-cmd/novel2script-ai)。当前已实现部分 P0 功能与独立分镜组件，完整工作台仍在开发和验收。
 
 ## 开发目标
 
@@ -31,3 +31,7 @@ G0 · 立项与技术预研 · 2026-12-04
 ## 许可
 
 本项目代码与素材的发布许可待确认。参考仓库的许可证须分别核验；当前未引入第三方源码。
+
+## 本地体验
+
+运行 `python -m http.server 5173`，打开 `http://localhost:5173/` 体验主站。也可直接在浏览器打开 `preview.html` 体验独立分镜编辑器。`npm test` 运行核心回归（需 Node.js）。独立预览不等于完整工作台验收。
