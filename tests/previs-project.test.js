@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {compileProject,identifyAction,replaceAction,exportEdits,restoreEdits} from '../src/previs/project-adapter.js';
+import {splitAction,moveBoundary} from '../src/previs/motion-edit.js';
+import {sceneKind} from '../src/previs/environments.js';
+const project=()=>({title:'测试',characters:[{id:'a',name:'小林'},{id:'b',name:'小周'}],resources:[{id:'r',name:'宿舍'}],scenes:[{id:'s',title:'归来',locationId:'r',characterIds:['a'],action:'小林走进房间',shots:[{id:'sh',seconds:4,size:'全景',note:''},{id:'locked',seconds:2,size:'近景',locked:true,note:''}]},{id:'s2',title:'走廊',characterIds:['b'],action:'小周等待',shots:[{id:'sh2',seconds:2,size:'中景'}]}],completed:[]});
+test('project duration, environment and cast visibility',()=>{const d=compileProject(project());assert.equal(d.sequence.totalFrames,192);assert.equal(d.sequence.clips[0].environment,'dorm');assert.equal(d.sequence.clips[2].environment,'corridor');assert.equal(d.spans['actor-1'][0].visible,false);});
+test('compound action is uncertain',()=>assert.equal(identifyAction('走进后坐下').uncertain,true));
+test('locked or invisible clip rejects edits',()=>{const d=compileProject(project());assert.throws(()=>replaceAction(d,'actor-0',100,'head-nod'));assert.throws(()=>replaceAction(d,'actor-1',0,'walk'));});
+test('split and boundary adjustment preserve duration',()=>{const d=compileProject(project()),r=d.spans['actor-0'];splitAction(r,48);moveBoundary(r,0,36);assert.equal(r[0].end,36);assert.equal(r[1].start,36);assert.equal(r[1].end,96);assert.throws(()=>moveBoundary(r,1,100));});
+test('split edits survive restore',()=>{const d=compileProject(project()),r=d.spans['actor-0'];splitAction(r,48);moveBoundary(r,0,36);replaceAction(d,'actor-0',48,'head-nod');const saved=exportEdits(d,new Map([['sh',42]])),next=compileProject(project()),l=new Map();assert.equal(restoreEdits(next,saved,l),true);assert.equal(next.spans['actor-0'][1].clip,'head-nod');assert.equal(l.get('sh'),42);});
+test('tampered locked edits reject',()=>{const d=compileProject(project()),saved=exportEdits(d,new Map());saved.actions['actor-0'][1].clip='head-nod';assert.equal(restoreEdits(compileProject(project()),saved,new Map()),false);});
+test('campus templates match locations',()=>{assert.equal(sceneKind('校园长椅'),'outdoor');assert.equal(sceneKind('教学楼走廊'),'corridor');assert.equal(sceneKind('学生宿舍'),'dorm');});
