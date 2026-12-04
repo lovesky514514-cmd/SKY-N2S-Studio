@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {compileSequence,evaluateFrame,sampleTrack,createClock,focalLengthToVerticalFov,validateTrack} from '../src/previs/timeline.js';
+const track=(objectId,property,values,mode='linear')=>({objectId,property,keys:[{frame:0,value:values[0],interpolation:mode},{frame:24,value:values[1]}]});
+const sample=()=>compileSequence({fps:24,shots:[{id:'wide',frames:24,cameraId:'cam1',tracks:[track('actor','position',[[0,0,0],[2,0,0]]),track('cam1','position',[[0,2,6],[0,2,4]]),track('cam1','focalLength',[35,50])]},{id:'close',frames:24,cameraId:'cam2',tracks:[track('cam2','focalLength',[50,85])]}]});
+test('actor and camera share exact frame',()=>{const s=evaluateFrame(sample(),12);assert.deepEqual(s.objects.actor.position,[1,0,0]);assert.deepEqual(s.objects.cam1.position,[0,2,5]);assert.equal(s.objects.cam1.focalLength,42.5);});
+test('camera cut at frame boundary',()=>{const s=sample();assert.equal(evaluateFrame(s,23).cameraId,'cam1');assert.equal(evaluateFrame(s,24).cameraId,'cam2');assert.equal(evaluateFrame(s,24).localFrame,0);});
+test('seek clamps bounds',()=>{const s=sample();assert.equal(evaluateFrame(s,-10).frame,0);assert.equal(evaluateFrame(s,1000).frame,47);});
+test('hold interpolation',()=>assert.equal(sampleTrack(track('c','focalLength',[35,50],'hold'),12),35));
+test('smooth interpolation',()=>assert.equal(sampleTrack(track('c','focalLength',[16,80],'smooth'),6),26));
+test('shortest yaw arc',()=>assert.equal(sampleTrack(track('a','yaw',[350,10]),12),360));
+test('duplicate key time rejected',()=>{const t=track('a','yaw',[0,30]);t.keys[1].frame=0;assert.equal(validateTrack(t,24),false);});
+test('nonfinite frame rejected',()=>assert.throws(()=>evaluateFrame(sample(),NaN)));
+test('invalid optics rejected',()=>assert.throws(()=>focalLengthToVerticalFov(0,36,16/9)));
+test('long lens narrows FOV',()=>assert.ok(focalLengthToVerticalFov(85,36,16/9)<focalLengthToVerticalFov(35,36,16/9)));
+test('clock playback pause seek end',()=>{let ms=0;const clock=createClock(sample(),{now:()=>ms});clock.play();ms=500;assert.equal(clock.tick().frame,12);clock.pause();ms=1000;assert.equal(clock.tick().frame,12);clock.seek(24);clock.play();ms=3000;assert.equal(clock.tick().frame,47);assert.equal(clock.playing,false);});
+test('duplicate shots rejected',()=>assert.throws(()=>compileSequence({fps:24,shots:[{id:'a',frames:24,cameraId:'c',tracks:[]},{id:'a',frames:24,cameraId:'c',tracks:[]}]})));
