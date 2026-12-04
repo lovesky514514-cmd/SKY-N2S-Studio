@@ -1,0 +1,11 @@
+{
+  "name": "sky-n2s-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "dev": "python -m http.server 5173",
+    "check": "node --check src/core.js && node --check src/app.js"
+  }
+}
