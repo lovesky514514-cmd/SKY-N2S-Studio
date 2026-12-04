@@ -1,0 +1,172 @@
+{
+  "upstream": "Mesh2Motion/mesh2motion-app",
+  "revision": "342da14956893dab0d2a4687588c2ce09f423e01",
+  "license": "CC0-1.0",
+  "licenseSource": "LICENSE-CC0.MD",
+  "status": "metadata-verified; binary content and animation compatibility not yet tested",
+  "totalBytes": 2885976,
+  "assets": [
+    {
+      "id": "base",
+      "label": "基础人体",
+      "path": "model.glb",
+      "source": "static/assets/human/model.glb",
+      "bytes": 531504,
+      "gitBlobSha": "cd5998d7a6788ab534b62f8a577b21546f182524",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "mannequin",
+      "label": "人体白模",
+      "path": "variations/mannequin-female.glb",
+      "source": "static/assets/human/variations/mannequin-female.glb",
+      "bytes": 1356276,
+      "gitBlobSha": "9ce450213061711dfaf4b618e90056f6350115f6",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "skeleton",
+      "label": "人体骨架模板",
+      "path": "skeleton.glb",
+      "source": "static/assets/human/skeleton.glb",
+      "bytes": 18688,
+      "gitBlobSha": "b3ae3795a417421d91abc5648b2fcae249a05497",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "idle-a",
+      "label": "站立",
+      "path": "animations/idle-a.glb",
+      "source": "static/assets/human/animations/idle-a.glb",
+      "bytes": 61684,
+      "gitBlobSha": "accbff27c1f92f08d322bb6cb951cae0278fb1c7",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "walk",
+      "label": "行走",
+      "path": "animations/walk.glb",
+      "source": "static/assets/human/animations/walk.glb",
+      "bytes": 62692,
+      "gitBlobSha": "4133b908b2d684e11bfb4f31ec9c2bbb612d3b0f",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "turn-left-90",
+      "label": "左转90度",
+      "path": "animations/turn-left-90.glb",
+      "source": "static/assets/human/animations/turn-left-90.glb",
+      "bytes": 69932,
+      "gitBlobSha": "831cc81a6946b6c41d30893bcda7a28605b4f80b",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "turn-right-90",
+      "label": "右转90度",
+      "path": "animations/turn-right-90.glb",
+      "source": "static/assets/human/animations/turn-right-90.glb",
+      "bytes": 68004,
+      "gitBlobSha": "fc9a841ca20a651484d5a2d61a9908e2c813a1f3",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "sitting-enter",
+      "label": "坐下",
+      "path": "animations/sitting-enter.glb",
+      "source": "static/assets/human/animations/sitting-enter.glb",
+      "bytes": 69792,
+      "gitBlobSha": "3e54fe61b484dcc2e18ef3c241276f92c8b76acc",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "sitting-idle",
+      "label": "坐姿",
+      "path": "animations/sitting-idle.glb",
+      "source": "static/assets/human/animations/sitting-idle.glb",
+      "bytes": 59580,
+      "gitBlobSha": "4a144b4496ac9db7de4ee72ca0d689ffae6b7e30",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "sitting-exit",
+      "label": "起身",
+      "path": "animations/sitting-exit.glb",
+      "source": "static/assets/human/animations/sitting-exit.glb",
+      "bytes": 66940,
+      "gitBlobSha": "29de0b6a2bbc374d7b0c985f18488f6dbeff58bb",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "idle-talking",
+      "label": "站立交谈",
+      "path": "animations/idle-talking.glb",
+      "source": "static/assets/human/animations/idle-talking.glb",
+      "bytes": 69116,
+      "gitBlobSha": "cadd96732d2bf76d4324d728190a343e295b2b51",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "idle-listening",
+      "label": "倾听",
+      "path": "animations/idle-listening.glb",
+      "source": "static/assets/human/animations/idle-listening.glb",
+      "bytes": 60600,
+      "gitBlobSha": "af33a7e11ef4b17e2d5057809c5f57b62c547360",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "head-nod",
+      "label": "点头",
+      "path": "animations/head-nod.glb",
+      "source": "static/assets/human/animations/head-nod.glb",
+      "bytes": 56680,
+      "gitBlobSha": "c08a26dab316d007855878712cb8ca4654824e36",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "open-door",
+      "label": "开门",
+      "path": "animations/open-door.glb",
+      "source": "static/assets/human/animations/open-door.glb",
+      "bytes": 74556,
+      "gitBlobSha": "49a574af1bf52dd60e1f58d76c51695ec221f273",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "pick-up",
+      "label": "拾取",
+      "path": "animations/pick-up.glb",
+      "source": "static/assets/human/animations/pick-up.glb",
+      "bytes": 64636,
+      "gitBlobSha": "229f8880618c2b8dc57fe8604de4bbb4eb990f8d",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "pickup-table",
+      "label": "桌面拾取",
+      "path": "animations/pickup-table.glb",
+      "source": "static/assets/human/animations/pickup-table.glb",
+      "bytes": 59980,
+      "gitBlobSha": "df988ead47299ede8e5291994912943d45251b44",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "sitting-writing",
+      "label": "坐姿书写",
+      "path": "animations/sitting-writing.glb",
+      "source": "static/assets/human/animations/sitting-writing.glb",
+      "bytes": 60896,
+      "gitBlobSha": "65dc839ba97479e2ab32f0b5179b6e433f319d02",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "greeting",
+      "label": "打招呼",
+      "path": "animations/greeting.glb",
+      "source": "static/assets/human/animations/greeting.glb",
+      "bytes": 74420,
+      "gitBlobSha": "866d4d5eb1d1ffd21705fb4514d5dd94f9581b98",
+      "license": "CC0-1.0"
+    }
+  ]
+}
