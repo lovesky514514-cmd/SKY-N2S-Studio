@@ -3,14 +3,15 @@ import {compileSequence} from './timeline.js';
 import {ACTIONS,FPS} from './demo.js';
 import {sceneKind} from './environments.js';
 import {restoreRow} from './motion-edit.js';
+import {composeCamera} from './camera-edit.js';
 export const PROJECT_KEY='sky-n2s-studio:v1';
 const colors=[0xe8e9e9,0xc9d5e2,0xdcd2bf,0xbccdc4,0xe0c8cc,0xcbd0e6];
-const rules=[[/坐下|落座/,'sitting-enter'],[/坐着|坐姿/,'sitting-idle'],[/起身|站起/,'sitting-exit'],[/招手|挥手|打招呼/,'greeting'],[/点头/,'head-nod'],[/走向|走进|走来|走路|步行|离开|走出/,'walk'],[/交谈|说话|对白|对话|说道/,'idle-talking'],[/倾听|听着/,'idle-listening'],[/站立|站着|等待/,'idle-a']];
+const rules=[[/开门|推开门/,'open-door'],[/桌面拾取|拿起桌/,'pickup-table'],[/拾取|捡起/,'pick-up'],[/书写|写字/,'sitting-writing'],[/左转|转身/,'turn-left-90'],[/右转/,'turn-right-90'],[/坐下|落座/,'sitting-enter'],[/坐着|坐姿/,'sitting-idle'],[/起身|站起/,'sitting-exit'],[/招手|挥手|打招呼/,'greeting'],[/点头/,'head-nod'],[/走向|走进|走来|走路|步行|离开|走出/,'walk'],[/交谈|说话|对白|对话|说道/,'idle-talking'],[/倾听|听着/,'idle-listening'],[/站立|站着|等待/,'idle-a']];
 export function identifyAction(text){
  const hits=[...new Set(rules.filter(([re])=>re.test(text)).map(([,id])=>id))];
  return {clip:hits.length===1?hits[0]:'idle-a',uncertain:hits.length!==1,alternatives:hits};
 }
-const loopable=new Set(['walk','idle-a','idle-talking','idle-listening','sitting-idle']);
+const loopable=new Set(['walk','idle-a','idle-talking','idle-listening','sitting-idle','sitting-writing']);
 const key=(frame,value,interpolation='linear')=>({frame,value,interpolation});
 const tr=(objectId,property,a,b,n)=>({objectId,property,keys:b===undefined?[key(0,a)]:[key(0,a,'smooth'),key(n,b)]});
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -32,7 +33,7 @@ export function compileProject(project){
    const n=Math.round(Number(sh.seconds)*FPS);
    if(!Number.isSafeInteger(n)||n<1||n>FPS*600)throw Error('镜头时长需在1帧至600秒之间。');
    const cameraId='camera-'+shots.length,tracks=[];const environment=sceneKind(project.resources?.find(r=>r.id===scene.locationId)?.name||scene.title);
-   const text=String(sh.note||'')+' '+String(scene.action||'');
+   const text=String(sh.note||'').trim()||String(scene.action||'');
    const guess=identifyAction(text);
    if(guess.uncertain)warnings.push(scene.title+' / '+sh.id+'：动作不明确，待人工确认。');
    const protectedShot=!!sh.locked||(project.completed||[]).includes(sh.id);
@@ -47,11 +48,8 @@ export function compileProject(project){
     tracks.push(tr(a.id,'position',start,end,n),tr(a.id,'yaw',a===cast[0]?90:-90));
     spans[a.id].push({start:cursor,end:cursor+n,clip,loop:loopable.has(clip),visible,locked:protectedShot,shotId:sh.id});
    }
-   const center=cast.length?cast.reduce((v,a)=>v+positions.get(a.id)[0],0)/cast.length:0;
-   const lens=({'远景':24,'全景':28,'中景':40,'近景':55,'特写':70})[sh.size]||35;
-   const dist=Math.max(cast.length*1.5, lens>=55?3.8:6);
-   const target=[center,lens>=55?1.4:1,0];
-   tracks.push(tr(cameraId,'position',[center+.6,1.8,dist],[center+.3,1.7,dist-.25],n),tr(cameraId,'target',target),tr(cameraId,'focalLength',lens));
+   const c=composeCamera(cast.map(a=>positions.get(a.id)),sh.size,shots.length);
+   tracks.push(tr(cameraId,'position',c.position,[c.position[0],c.position[1],c.position[2]-.2],n),tr(cameraId,'target',c.target),tr(cameraId,'focalLength',c.focalLength));
    shots.push({id:sh.id,title:scene.title+' · '+(sh.note||sh.size),size:sh.size,frames:n,cameraId,tracks,environment,locked:protectedShot});cursor+=n;
    if(shots.length>200||cursor>FPS*1800)throw Error('预演上限为200镜头、30分钟。');
   }
