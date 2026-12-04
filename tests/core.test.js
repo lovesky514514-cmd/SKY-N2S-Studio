@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {example,blank,validate,schedule,csv} from '../src/core.js';
+import {isProjectDocument,checkContinuity} from '../src/document.js';
+
+test('sample is feasible and complete',()=>{const p=example(),r=schedule(p);assert.equal(r.status,'feasible');assert.equal(r.blocks.length,4);assert.equal(r.report.cost,28);assert.equal(r.report.seconds,180);assert.equal(r.report.errors.length,0);});
+test('all scheduled resources are available',()=>{const p=example(),r=schedule(p);for(const b of r.blocks)for(const id of b.resourceIds)assert.ok(p.resources.find(x=>x.id===id).windows.some(w=>w.day===b.day&&w.start<=b.start&&w.end>=b.end));});
+test('single crew has no overlapping shots',()=>{const b=schedule(example()).blocks;for(let i=1;i<b.length;i++)if(b[i].day===b[i-1].day)assert.ok(b[i].start>=b[i-1].end);});
+test('missing actor is blocked',()=>{const p=example();p.resources=p.resources.filter(x=>x.id!=='a2');assert.equal(schedule(p).status,'invalid');});
+test('unknown cost is blocked',()=>{const p=example();p.resources.find(x=>x.id==='l1').cost=null;assert.ok(validate(p).errors.some(x=>x.code==='COST_UNKNOWN'));});
+test('budget overflow is blocked',()=>{const p=example();p.budget=5;assert.ok(validate(p).errors.some(x=>x.code==='BUDGET'));});
+test('pending location permission is blocked',()=>{const p=example();p.resources.find(x=>x.id==='l1').permission='pending';assert.ok(validate(p).errors.some(x=>x.code==='PERMISSION'));});
+test('device removed from shot is blocked',()=>{const p=example();p.scenes[0].shots[0].resourceIds=[];assert.ok(validate(p).errors.some(x=>x.code==='EQUIPMENT'));});
+test('same actor assigned two simultaneous characters is blocked',()=>{const p=example();p.characters[1].actorId='a1';assert.ok(validate(p).errors.some(x=>x.code==='ACTOR_CONFLICT'));});
+test('unavailable actor yields unresolved rather than false feasibility',()=>{const p=example();p.resources.find(x=>x.id==='a2').windows=[];assert.equal(schedule(p).status,'unresolved');});
+test('invalid availability is blocked',()=>{const p=example();p.resources[0].windows[0].end=700;assert.ok(validate(p).errors.some(x=>x.code==='WINDOW'));});
+test('duplicate identifier is blocked',()=>{const p=example();p.resources.push({...p.resources[0]});assert.ok(validate(p).errors.some(x=>x.code==='ID'));});
+test('empty project is not feasible',()=>{assert.equal(schedule(blank('test','',200,180,['2026-12-05'])).status,'invalid');});
+test('duration mismatch is warned',()=>{const p=example();p.targetSeconds=100;assert.ok(validate(p).warnings.some(x=>x.code==='DURATION'));});
+test('document import shape accepts examples and rejects malformed shots',()=>{const p=example();assert.ok(isProjectDocument(p));p.scenes[0].shots[0]=null;assert.equal(isProjectDocument(p),false);});
+test('invalid calendar date is rejected on import',()=>{const p=example();p.days[0]='2026-02-30';assert.equal(isProjectDocument(p),false);});
+test('continuity mismatch and intentional jump are distinguished',()=>{const p=example();p.scenes[0].shots[0].continuityOut='信封:桌上';p.scenes[0].shots[1].continuityIn='信封:手中';assert.equal(checkContinuity(p).length,1);p.scenes[0].shots[1].jump=true;assert.equal(checkContinuity(p).length,0);});
+test('CSV protects spreadsheet formula input',()=>{const p=example();p.scenes[0].title='=1+1';assert.ok(csv(p,schedule(p)).includes("'=1+1"));});
+test('schedule is deterministic',()=>{assert.deepEqual(schedule(example()),schedule(example()));});
