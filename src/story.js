@@ -1,4 +1,5 @@
 import {schedule} from './core.js';
+import {draftBeat} from './story-drafts.js';
 // Independent implementation inspired by hierarchical generation and explicit narrative state.
 const structures=[
  {id:'choice',name:'抉择',beats:[['目标','明确想完成的事','尚未决定','目标明确'],['代价','发现两种选择不能兼得','目标明确','代价显现'],['行动','以行动承担选择的后果','代价显现','选择完成']]},
@@ -50,7 +51,8 @@ export function generateCandidates(project,history=[]){
   const p=JSON.parse(JSON.stringify(allocation.project));
   p.scenes=st.beats.map(([beat,action,stateIn,stateOut],i)=>{
    const sc=p.scenes[i];const sh=sc.shots[0];
-   return {...sc,title:beat+' · '+st.name,beat,stateIn,stateOut,action:'创作任务：'+action+'。结合主题「'+p.theme+'」设计可见行为。',shots:[{...sh,note:action,continuityIn:'剧情:'+stateIn,continuityOut:'剧情:'+stateOut}]};
+   const d=draftBeat(st.id,i,p.characters[0].name,p.theme);
+   return {...sc,title:beat+' · '+st.name,beat,stateIn,stateOut,action:d.action,dialogue:d.dialogue,shots:[{...sh,note:d.note,continuityIn:'剧情:'+stateIn,continuityOut:'剧情:'+stateOut}]};
   });
   if(!auditStory(p.scenes).length)results.push({structure:st.id,name:st.name,signature,project:p,cost:allocation.cost,score:(previous.has(st.id)?0:100)-allocation.cost/1000});
  }

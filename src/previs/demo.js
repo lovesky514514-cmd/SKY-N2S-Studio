@@ -1,7 +1,7 @@
 import {compileSequence} from './timeline.js';
 export const FPS=24;
 export const ACTORS=[{id:'lin',name:'小林',color:0xe8e9e9},{id:'zhou',name:'小周',color:0xc9d5e2}];
-export const ACTIONS={'walk':'行走','idle-a':'站立','greeting':'招手','idle-talking':'交谈','idle-listening':'倾听','head-nod':'点头','sitting-enter':'坐下','sitting-idle':'坐姿','sitting-exit':'起身'};
+export const ACTIONS={'walk':'行走','idle-a':'站立','greeting':'招手','idle-talking':'交谈','idle-listening':'倾听','head-nod':'点头','sitting-enter':'坐下','sitting-idle':'坐姿','sitting-exit':'起身','turn-left-90':'左转','turn-right-90':'右转','open-door':'开门','pick-up':'拾取','pickup-table':'桌面拾取','sitting-writing':'坐姿书写'};
 const k=(frame,value,interpolation='linear')=>({frame,value,interpolation});
 const tr=(objectId,property,keys)=>({objectId,property,keys});
 const pos=(id,a,b,n)=>tr(id,'position',[k(0,a,'smooth'),k(n,b)]);
