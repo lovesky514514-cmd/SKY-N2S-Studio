@@ -35,3 +35,7 @@ G0 · 立项与技术预研 · 2026-12-04
 ## 本地体验
 
 运行 `python -m http.server 5173`，打开 `http://localhost:5173/` 体验主站。也可直接在浏览器打开 `preview.html` 体验独立分镜编辑器。`npm test` 运行核心回归（需 Node.js）。独立预览不等于完整工作台验收。
+
+## 动态影视预演（实验版）
+
+启动 `python -m http.server 5173` 后打开 `/previs.html`。Three.js r180 与18个GLB已随仓库分发，不依赖 CDN。当前是独立14秒教室示例，不是用户剧本自动生成的动画。浏览器需要支持 WebGL2；实际播放兼容性尚待验收。
