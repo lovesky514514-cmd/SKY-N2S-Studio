@@ -3,7 +3,7 @@
   "revision": "342da14956893dab0d2a4687588c2ce09f423e01",
   "license": "CC0-1.0",
   "licenseSource": "LICENSE-CC0.MD",
-  "status": "metadata-verified; binary content and animation compatibility not yet tested",
+  "status": "vendored byte-identical Git blobs; GLB animation playback pending",
   "totalBytes": 2885976,
   "assets": [
     {
