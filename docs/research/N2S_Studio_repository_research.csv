@@ -1,0 +1,244 @@
+﻿编号,类别,任务编号,优先级,仓库,链接,建议研究点,模块目标,核验状态
+1,01 影视前期制作与制片,NS-00/04/06,A,koosoli/OpenShotDesigner,https://github.com/koosoli/OpenShotDesigner,分镜、机位图、场记和通告单的统一数据关系,场景拆解、通告单、拍摄计划、资源关联,检索命中；待逐仓审计 README/源码/许可证
+2,01 影视前期制作与制片,NS-00/04/06,A,opengateapp/opengate,https://github.com/opengateapp/opengate,剧本版本与稳定场景 ID、stripboard,场景拆解、通告单、拍摄计划、资源关联,检索命中；待逐仓审计 README/源码/许可证
+3,01 影视前期制作与制片,NS-00/04/06,A,method-production-suite/method-scheduling,https://github.com/method-production-suite/method-scheduling,本地排期、开放文件格式、CLI,场景拆解、通告单、拍摄计划、资源关联,检索命中；待逐仓审计 README/源码/许可证
+4,01 影视前期制作与制片,NS-00/04/06,B,nachobust/FilmOrganizer,https://github.com/nachobust/FilmOrganizer,剧本拆解到拍摄日历,场景拆解、通告单、拍摄计划、资源关联,检索命中；待逐仓审计 README/源码/许可证
+5,01 影视前期制作与制片,NS-00/04/06,B,ChrisTempel/CineSched,https://github.com/ChrisTempel/CineSched,演员可用时间冲突、矢量 PDF,场景拆解、通告单、拍摄计划、资源关联,检索命中；待逐仓审计 README/源码/许可证
+6,01 影视前期制作与制片,NS-00/04/06,B,kazim-45/openframe,https://github.com/kazim-45/openframe,分镜与角色场地管理、移动端,场景拆解、通告单、拍摄计划、资源关联,检索命中；待逐仓审计 README/源码/许可证
+7,01 影视前期制作与制片,NS-00/04/06,B,Ch00k/filmklapper,https://github.com/Ch00k/filmklapper,场记工作流,场景拆解、通告单、拍摄计划、资源关联,检索命中；待逐仓审计 README/源码/许可证
+8,01 影视前期制作与制片,NS-00/04/06,B,ggvfx/film-breakdown-assistant,https://github.com/ggvfx/film-breakdown-assistant,剧本拆解辅助,场景拆解、通告单、拍摄计划、资源关联,检索命中；待逐仓审计 README/源码/许可证
+9,01 影视前期制作与制片,NS-00/04/06,C,JohnBarton27/Tangible-Scheduler,https://github.com/JohnBarton27/Tangible-Scheduler,制片排期交互候选,场景拆解、通告单、拍摄计划、资源关联,检索命中；待逐仓审计 README/源码/许可证
+10,01 影视前期制作与制片,NS-00/04/06,C,shuwei1207/python-film-scheduling,https://github.com/shuwei1207/python-film-scheduling,影视排期算法候选,场景拆解、通告单、拍摄计划、资源关联,检索命中；待逐仓审计 README/源码/许可证
+11,01 影视前期制作与制片,NS-00/04/06,C,naerbnic/film-sched,https://github.com/naerbnic/film-sched,影视调度模型候选,场景拆解、通告单、拍摄计划、资源关联,检索命中；待逐仓审计 README/源码/许可证
+12,01 影视前期制作与制片,NS-00/04/06,C,jhartman00/greenlight,https://github.com/jhartman00/greenlight,制片项目管理候选,场景拆解、通告单、拍摄计划、资源关联,检索命中；待逐仓审计 README/源码/许可证
+13,01 影视前期制作与制片,NS-00/04/06,C,isthisgigworthit/shotschedule,https://github.com/isthisgigworthit/shotschedule,镜头排期候选,场景拆解、通告单、拍摄计划、资源关联,检索命中；待逐仓审计 README/源码/许可证
+14,01 影视前期制作与制片,NS-00/04/06,C,Govind-vaghasiya/CALLSHEETPRO,https://github.com/Govind-vaghasiya/CALLSHEETPRO,通告单结构候选,场景拆解、通告单、拍摄计划、资源关联,检索命中；待逐仓审计 README/源码/许可证
+15,01 影视前期制作与制片,NS-00/04/06,C,wassermanproductions/scriptbreak,https://github.com/wassermanproductions/scriptbreak,剧本拆解候选,场景拆解、通告单、拍摄计划、资源关联,检索命中；待逐仓审计 README/源码/许可证
+16,01 影视前期制作与制片,NS-00/04/06,C,slipknot0130/Film-Production-Toolkit,https://github.com/slipknot0130/Film-Production-Toolkit,制片工具模块候选,场景拆解、通告单、拍摄计划、资源关联,检索命中；待逐仓审计 README/源码/许可证
+17,01 影视前期制作与制片,NS-00/04/06,C,Unity-Technologies/film-tv-toolbox,https://github.com/Unity-Technologies/film-tv-toolbox,影视预演工具架构,场景拆解、通告单、拍摄计划、资源关联,检索命中；待逐仓审计 README/源码/许可证
+18,01 影视前期制作与制片,NS-00/04/06,C,vfxpaco85/vfxdailies,https://github.com/vfxpaco85/vfxdailies,样片管理候选,场景拆解、通告单、拍摄计划、资源关联,检索命中；待逐仓审计 README/源码/许可证
+19,02 剧本格式与编辑,NS-02,A,nyousefi/Fountain,https://github.com/nyousefi/Fountain,Fountain 语法与解析,Fountain/FDX 导入、场景与对白结构化,检索命中；待逐仓审计 README/源码/许可证
+20,02 剧本格式与编辑,NS-02,A,ifrost/afterwriting-labs,https://github.com/ifrost/afterwriting-labs,剧本编辑、预览与统计,Fountain/FDX 导入、场景与对白结构化,检索命中；待逐仓审计 README/源码/许可证
+21,02 剧本格式与编辑,NS-02,A,mattdaly/Fountain.js,https://github.com/mattdaly/Fountain.js,JavaScript Fountain parser,Fountain/FDX 导入、场景与对白结构化,检索命中；待逐仓审计 README/源码/许可证
+22,02 剧本格式与编辑,NS-02,B,anilgulecha/trelby,https://github.com/anilgulecha/trelby,剧本编辑器与格式输出,Fountain/FDX 导入、场景与对白结构化,检索命中；待逐仓审计 README/源码/许可证
+23,02 剧本格式与编辑,NS-02,B,piersdeseilligny/betterfountain,https://github.com/piersdeseilligny/betterfountain,编辑器高亮、场景导航,Fountain/FDX 导入、场景与对白结构化,检索命中；待逐仓审计 README/源码/许可证
+24,02 剧本格式与编辑,NS-02,B,rnkn/fountain-mode,https://github.com/rnkn/fountain-mode,Fountain 编辑命令与语法,Fountain/FDX 导入、场景与对白结构化,检索命中；待逐仓审计 README/源码/许可证
+25,02 剧本格式与编辑,NS-02,B,teriflix/scrite,https://github.com/teriflix/scrite,剧本数据与结构管理,Fountain/FDX 导入、场景与对白结构化,检索命中；待逐仓审计 README/源码/许可证
+26,02 剧本格式与编辑,NS-02,B,brsloan/warewoolf,https://github.com/brsloan/warewoolf,写作编辑器交互,Fountain/FDX 导入、场景与对白结构化,检索命中；待逐仓审计 README/源码/许可证
+27,02 剧本格式与编辑,NS-02,C,sceneform/sceneform,https://github.com/sceneform/sceneform,剧本版本、场景恢复与导入导出,Fountain/FDX 导入、场景与对白结构化,检索命中；待逐仓审计 README/源码/许可证
+28,02 剧本格式与编辑,NS-02,C,jonnygreenwald/fountain-js,https://github.com/jonnygreenwald/fountain-js,Fountain 解析替代方案,Fountain/FDX 导入、场景与对白结构化,检索命中；待逐仓审计 README/源码/许可证
+29,02 剧本格式与编辑,NS-02,C,setpixel/storyboard-fountain,https://github.com/setpixel/storyboard-fountain,剧本到分镜关联,Fountain/FDX 导入、场景与对白结构化,检索命中；待逐仓审计 README/源码/许可证
+30,02 剧本格式与编辑,NS-02,C,bgrundmann/obsidian-fountain,https://github.com/bgrundmann/obsidian-fountain,剧本预览插件候选,Fountain/FDX 导入、场景与对白结构化,检索命中；待逐仓审计 README/源码/许可证
+31,02 剧本格式与编辑,NS-02,C,chuangcaleb/obsidian-fountain-editor,https://github.com/chuangcaleb/obsidian-fountain-editor,编辑体验候选,Fountain/FDX 导入、场景与对白结构化,检索命中；待逐仓审计 README/源码/许可证
+32,02 剧本格式与编辑,NS-02,C,pandoc/pandoc-fountain,https://github.com/pandoc/pandoc-fountain,格式转换候选,Fountain/FDX 导入、场景与对白结构化,检索命中；待逐仓审计 README/源码/许可证
+33,02 剧本格式与编辑,NS-02,C,wildwinter/screenplay-tools,https://github.com/wildwinter/screenplay-tools,剧本工具集候选,Fountain/FDX 导入、场景与对白结构化,检索命中；待逐仓审计 README/源码/许可证
+34,02 剧本格式与编辑,NS-02,C,ludovicchabant/Jouvence,https://github.com/ludovicchabant/Jouvence,剧本语法工具候选,Fountain/FDX 导入、场景与对白结构化,检索命中；待逐仓审计 README/源码/许可证
+35,02 剧本格式与编辑,NS-02,C,survos/screenplay-parser,https://github.com/survos/screenplay-parser,剧本解析候选,Fountain/FDX 导入、场景与对白结构化,检索命中；待逐仓审计 README/源码/许可证
+36,02 剧本格式与编辑,NS-02,C,rsdoiel/scripttool,https://github.com/rsdoiel/scripttool,命令行剧本工具候选,Fountain/FDX 导入、场景与对白结构化,检索命中；待逐仓审计 README/源码/许可证
+37,02 剧本格式与编辑,NS-02,C,ProLoser/screenwriter,https://github.com/ProLoser/screenwriter,剧本编辑架构候选,Fountain/FDX 导入、场景与对白结构化,检索命中；待逐仓审计 README/源码/许可证
+38,02 剧本格式与编辑,NS-02,C,Proteus-Technologies-Private-Limited/OpenDraft,https://github.com/Proteus-Technologies-Private-Limited/OpenDraft,写作项目组织候选,Fountain/FDX 导入、场景与对白结构化,检索命中；待逐仓审计 README/源码/许可证
+39,03 故事规划与 AI 影视,NS-03/09,A,google-deepmind/dramatron,https://github.com/google-deepmind/dramatron,分层剧本生成研究,多阶段故事规划、角色一致性、生成结果审阅,检索命中；待逐仓审计 README/源码/许可证
+40,03 故事规划与 AI 影视,NS-03/09,A,PAIR-code/wordcraft,https://github.com/PAIR-code/wordcraft,人机协同写作交互,多阶段故事规划、角色一致性、生成结果审阅,检索命中；待逐仓审计 README/源码/许可证
+41,03 故事规划与 AI 影视,NS-03/09,A,LYGSYJ/Novel2Script_AI,https://github.com/LYGSYJ/Novel2Script_AI,同类结构化剧本、实体记忆（非用户旧仓库）,多阶段故事规划、角色一致性、生成结果审阅,检索命中；待逐仓审计 README/源码/许可证
+42,03 故事规划与 AI 影视,NS-03/09,B,waooAI/waoowaoo,https://github.com/waooAI/waoowaoo,AI 影视生产流程候选,多阶段故事规划、角色一致性、生成结果审阅,检索命中；待逐仓审计 README/源码/许可证
+43,03 故事规划与 AI 影视,NS-03/09,B,MemeCalculate/moyin-creator,https://github.com/MemeCalculate/moyin-creator,中文影视创作流程候选,多阶段故事规划、角色一致性、生成结果审阅,检索命中；待逐仓审计 README/源码/许可证
+44,03 故事规划与 AI 影视,NS-03/09,B,62656456/ai-film-skills,https://github.com/62656456/ai-film-skills,影视任务技能分解候选,多阶段故事规划、角色一致性、生成结果审阅,检索命中；待逐仓审计 README/源码/许可证
+45,03 故事规划与 AI 影视,NS-03/09,B,machina-exm/film-studio-skills,https://github.com/machina-exm/film-studio-skills,影视技能编排候选,多阶段故事规划、角色一致性、生成结果审阅,检索命中；待逐仓审计 README/源码/许可证
+46,03 故事规划与 AI 影视,NS-03/09,B,bybren-llc/story-systems-template,https://github.com/bybren-llc/story-systems-template,故事状态组织候选,多阶段故事规划、角色一致性、生成结果审阅,检索命中；待逐仓审计 README/源码/许可证
+47,03 故事规划与 AI 影视,NS-03/09,C,zenstory-ai/drama-skills,https://github.com/zenstory-ai/drama-skills,剧作技能候选,多阶段故事规划、角色一致性、生成结果审阅,检索命中；待逐仓审计 README/源码/许可证
+48,03 故事规划与 AI 影视,NS-03/09,C,zenstory-ai/zenstory,https://github.com/zenstory-ai/zenstory,故事写作候选,多阶段故事规划、角色一致性、生成结果审阅,检索命中；待逐仓审计 README/源码/许可证
+49,03 故事规划与 AI 影视,NS-03/09,C,Shanyin-ai/shanyin-screenwriting-master,https://github.com/Shanyin-ai/shanyin-screenwriting-master,剧本提示与工作流候选,多阶段故事规划、角色一致性、生成结果审阅,检索命中；待逐仓审计 README/源码/许可证
+50,03 故事规划与 AI 影视,NS-03/09,C,Narcooo/inkos,https://github.com/Narcooo/inkos,故事生成候选,多阶段故事规划、角色一致性、生成结果审阅,检索命中；待逐仓审计 README/源码/许可证
+51,03 故事规划与 AI 影视,NS-03/09,C,dramaclaw/dramaclaw,https://github.com/dramaclaw/dramaclaw,影视创作流程候选,多阶段故事规划、角色一致性、生成结果审阅,检索命中；待逐仓审计 README/源码/许可证
+52,03 故事规划与 AI 影视,NS-03/09,C,ArcReel/ArcReel,https://github.com/ArcReel/ArcReel,影视工作流候选,多阶段故事规划、角色一致性、生成结果审阅,检索命中；待逐仓审计 README/源码/许可证
+53,03 故事规划与 AI 影视,NS-03/09,C,xuanyustudio/LocalMiniDrama,https://github.com/xuanyustudio/LocalMiniDrama,本地短剧流程候选,多阶段故事规划、角色一致性、生成结果审阅,检索命中；待逐仓审计 README/源码/许可证
+54,03 故事规划与 AI 影视,NS-03/09,C,OpenMovieLabs/OpenMovie,https://github.com/OpenMovieLabs/OpenMovie,电影生成架构候选,多阶段故事规划、角色一致性、生成结果审阅,检索命中；待逐仓审计 README/源码/许可证
+55,03 故事规划与 AI 影视,NS-03/09,C,Nagacash/character-continuity-skill,https://github.com/Nagacash/character-continuity-skill,角色连续性规则候选,多阶段故事规划、角色一致性、生成结果审阅,检索命中；待逐仓审计 README/源码/许可证
+56,03 故事规划与 AI 影视,NS-03/09,C,Nurburgring-Zhang/ComfyUI-DirectorMaster,https://github.com/Nurburgring-Zhang/ComfyUI-DirectorMaster,分镜生成编排候选,多阶段故事规划、角色一致性、生成结果审阅,检索命中；待逐仓审计 README/源码/许可证
+57,04 分镜与画布,NS-05,A,wonderunit/storyboarder,https://github.com/wonderunit/storyboarder,分镜画板与镜头导出,构图卡、矢量编辑、对象拖动、命中检测,检索命中；待逐仓审计 README/源码/许可证
+58,04 分镜与画布,NS-05,A,StephanHeijl/storyboard-tools,https://github.com/StephanHeijl/storyboard-tools,分镜辅助工具候选,构图卡、矢量编辑、对象拖动、命中检测,检索命中；待逐仓审计 README/源码/许可证
+59,04 分镜与画布,NS-05,A,kvaldezf03/Storyboardee,https://github.com/kvaldezf03/Storyboardee,分镜交互候选,构图卡、矢量编辑、对象拖动、命中检测,检索命中；待逐仓审计 README/源码/许可证
+60,04 分镜与画布,NS-05,B,excalidraw/excalidraw,https://github.com/excalidraw/excalidraw,矢量形状、撤销、序列化,构图卡、矢量编辑、对象拖动、命中检测,检索命中；待逐仓审计 README/源码/许可证
+61,04 分镜与画布,NS-05,B,tldraw/tldraw,https://github.com/tldraw/tldraw,对象模型、选择与变换,构图卡、矢量编辑、对象拖动、命中检测,检索命中；待逐仓审计 README/源码/许可证
+62,04 分镜与画布,NS-05,B,konvajs/konva,https://github.com/konvajs/konva,2D 场景树、事件和拖动,构图卡、矢量编辑、对象拖动、命中检测,检索命中；待逐仓审计 README/源码/许可证
+63,04 分镜与画布,NS-05,B,konvajs/react-konva,https://github.com/konvajs/react-konva,React 画布组件,构图卡、矢量编辑、对象拖动、命中检测,检索命中；待逐仓审计 README/源码/许可证
+64,04 分镜与画布,NS-05,B,pixijs/pixijs,https://github.com/pixijs/pixijs,高性能渲染候选,构图卡、矢量编辑、对象拖动、命中检测,检索命中；待逐仓审计 README/源码/许可证
+65,04 分镜与画布,NS-05,C,piskelapp/piskel,https://github.com/piskelapp/piskel,帧编辑与缩略图,构图卡、矢量编辑、对象拖动、命中检测,检索命中；待逐仓审计 README/源码/许可证
+66,04 分镜与画布,NS-05,C,szimek/signature_pad,https://github.com/szimek/signature_pad,手绘轨迹记录,构图卡、矢量编辑、对象拖动、命中检测,检索命中；待逐仓审计 README/源码/许可证
+67,04 分镜与画布,NS-05,C,nocode-js/mini-canvas-editor,https://github.com/nocode-js/mini-canvas-editor,轻量画布编辑器候选,构图卡、矢量编辑、对象拖动、命中检测,检索命中；待逐仓审计 README/源码/许可证
+68,04 分镜与画布,NS-05,C,egalluzzo/html5-floorplan-editor,https://github.com/egalluzzo/html5-floorplan-editor,平面站位图候选,构图卡、矢量编辑、对象拖动、命中检测,检索命中；待逐仓审计 README/源码/许可证
+69,04 分镜与画布,NS-05,C,meursyphus/flitter,https://github.com/meursyphus/flitter,画布布局候选,构图卡、矢量编辑、对象拖动、命中检测,检索命中；待逐仓审计 README/源码/许可证
+70,04 分镜与画布,NS-05,C,projectstorm/react-diagrams,https://github.com/projectstorm/react-diagrams,节点和连接关系,构图卡、矢量编辑、对象拖动、命中检测,检索命中；待逐仓审计 README/源码/许可证
+71,04 分镜与画布,NS-05,C,bubkoo/html-to-image,https://github.com/bubkoo/html-to-image,构图卡转图片,构图卡、矢量编辑、对象拖动、命中检测,检索命中；待逐仓审计 README/源码/许可证
+72,04 分镜与画布,NS-05,C,ecomfe/zrender,https://github.com/ecomfe/zrender,2D 图形渲染层,构图卡、矢量编辑、对象拖动、命中检测,检索命中；待逐仓审计 README/源码/许可证
+73,04 分镜与画布,NS-05,C,williamngan/pts,https://github.com/williamngan/pts,几何和交互绘图,构图卡、矢量编辑、对象拖动、命中检测,检索命中；待逐仓审计 README/源码/许可证
+74,04 分镜与画布,NS-05,C,Hufe921/canvas-editor,https://github.com/Hufe921/canvas-editor,画布式文档编辑,构图卡、矢量编辑、对象拖动、命中检测,检索命中；待逐仓审计 README/源码/许可证
+75,04 分镜与画布,NS-05,C,DavidHDev/canvas-ui,https://github.com/DavidHDev/canvas-ui,画布控件候选,构图卡、矢量编辑、对象拖动、命中检测,检索命中；待逐仓审计 README/源码/许可证
+76,05 约束优化与排程,NS-04,A,TimefoldAI/timefold-solver,https://github.com/TimefoldAI/timefold-solver,约束评分与求解,硬约束、资源时间窗、软目标、无解反馈,检索命中；待逐仓审计 README/源码/许可证
+77,05 约束优化与排程,NS-04,A,TimefoldAI/timefold-quickstarts,https://github.com/TimefoldAI/timefold-quickstarts,资源调度样例,硬约束、资源时间窗、软目标、无解反馈,检索命中；待逐仓审计 README/源码/许可证
+78,05 约束优化与排程,NS-04,A,chocoteam/choco-solver,https://github.com/chocoteam/choco-solver,约束规划实现,硬约束、资源时间窗、软目标、无解反馈,检索命中；待逐仓审计 README/源码/许可证
+79,05 约束优化与排程,NS-04,B,scipopt/scip,https://github.com/scipopt/scip,整数规划与约束求解,硬约束、资源时间窗、软目标、无解反馈,检索命中；待逐仓审计 README/源码/许可证
+80,05 约束优化与排程,NS-04,B,Gecode/gecode,https://github.com/Gecode/gecode,约束传播与搜索,硬约束、资源时间窗、软目标、无解反馈,检索命中；待逐仓审计 README/源码/许可证
+81,05 约束优化与排程,NS-04,B,MiniZinc/minizinc-python,https://github.com/MiniZinc/minizinc-python,模型与求解器交互,硬约束、资源时间窗、软目标、无解反馈,检索命中；待逐仓审计 README/源码/许可证
+82,05 约束优化与排程,NS-04,B,PyJobShop/PyJobShop,https://github.com/PyJobShop/PyJobShop,任务、资源、作业排程,硬约束、资源时间窗、软目标、无解反馈,检索命中；待逐仓审计 README/源码/许可证
+83,05 约束优化与排程,NS-04,B,Pabloo22/job_shop_lib,https://github.com/Pabloo22/job_shop_lib,作业调度模型,硬约束、资源时间窗、软目标、无解反馈,检索命中；待逐仓审计 README/源码/许可证
+84,05 约束优化与排程,NS-04,C,Wikunia/ConstraintSolver.jl,https://github.com/Wikunia/ConstraintSolver.jl,约束求解候选,硬约束、资源时间窗、软目标、无解反馈,检索命中；待逐仓审计 README/源码/许可证
+85,05 约束优化与排程,NS-04,C,ConSol-Lab/Pumpkin,https://github.com/ConSol-Lab/Pumpkin,约束求解候选,硬约束、资源时间窗、软目标、无解反馈,检索命中；待逐仓审计 README/源码/许可证
+86,05 约束优化与排程,NS-04,C,JWally/jsLPSolver,https://github.com/JWally/jsLPSolver,JS 线性整数规划,硬约束、资源时间窗、软目标、无解反馈,检索命中；待逐仓审计 README/源码/许可证
+87,05 约束优化与排程,NS-04,C,ERGO-Code/highs-js,https://github.com/ERGO-Code/highs-js,浏览器求解器候选,硬约束、资源时间窗、软目标、无解反馈,检索命中；待逐仓审计 README/源码/许可证
+88,05 约束优化与排程,NS-04,C,hgourvest/glpk.js,https://github.com/hgourvest/glpk.js,JS/WASM 线性整数规划,硬约束、资源时间窗、软目标、无解反馈,检索命中；待逐仓审计 README/源码/许可证
+89,05 约束优化与排程,NS-04,C,IanManske/YALPS,https://github.com/IanManske/YALPS,轻量 JS LP 求解,硬约束、资源时间窗、软目标、无解反馈,检索命中；待逐仓审计 README/源码/许可证
+90,05 约束优化与排程,NS-04,C,IainNZ/SimplexJS,https://github.com/IainNZ/SimplexJS,单纯形算法候选,硬约束、资源时间窗、软目标、无解反馈,检索命中；待逐仓审计 README/源码/许可证
+91,05 约束优化与排程,NS-04,C,DominikPeters/lp-model,https://github.com/DominikPeters/lp-model,线性规划模型候选,硬约束、资源时间窗、软目标、无解反馈,检索命中；待逐仓审计 README/源码/许可证
+92,05 约束优化与排程,NS-04,C,markvincevarga/shift-optimizer,https://github.com/markvincevarga/shift-optimizer,班次资源排程候选,硬约束、资源时间窗、软目标、无解反馈,检索命中；待逐仓审计 README/源码/许可证
+93,05 约束优化与排程,NS-04,C,boschresearch/STAAMS-Solver,https://github.com/boschresearch/STAAMS-Solver,多资源任务调度候选,硬约束、资源时间窗、软目标、无解反馈,检索命中；待逐仓审计 README/源码/许可证
+94,05 约束优化与排程,NS-04,C,schedule/volunteer-scheduler,https://github.com/schedule/volunteer-scheduler,人员可用性调度候选,硬约束、资源时间窗、软目标、无解反馈,检索命中；待逐仓审计 README/源码/许可证
+95,05 约束优化与排程,NS-04,C,ErayCakici/Machine-Scheduling-DOCPLEX-Examples_CP,https://github.com/ErayCakici/Machine-Scheduling-DOCPLEX-Examples_CP,机器排程约束实例,硬约束、资源时间窗、软目标、无解反馈,检索命中；待逐仓审计 README/源码/许可证
+96,05 约束优化与排程,NS-04,C,ai-for-decision-making-tue/Job_Shop_Scheduling_Benchmark_Environments_and_Instances,https://github.com/ai-for-decision-making-tue/Job_Shop_Scheduling_Benchmark_Environments_and_Instances,公开调度基准结构,硬约束、资源时间窗、软目标、无解反馈,检索命中；待逐仓审计 README/源码/许可证
+97,05 约束优化与排程,NS-04,C,tamy0612/JSPLIB,https://github.com/tamy0612/JSPLIB,调度样例及数据,硬约束、资源时间窗、软目标、无解反馈,检索命中；待逐仓审计 README/源码/许可证
+98,05 约束优化与排程,NS-04,C,prosysscience/JSSEnv,https://github.com/prosysscience/JSSEnv,任务排程环境候选,硬约束、资源时间窗、软目标、无解反馈,检索命中；待逐仓审计 README/源码/许可证
+99,05 约束优化与排程,NS-04,C,wsgisler/job-shop-scheduling,https://github.com/wsgisler/job-shop-scheduling,排程实现候选,硬约束、资源时间窗、软目标、无解反馈,检索命中；待逐仓审计 README/源码/许可证
+100,06 文本编辑与结构化表单,NS-01/02,A,slab/quill,https://github.com/slab/quill,富文本 Delta 与撤销,场景块、对白编辑、角色资源表单、校验,检索命中；待逐仓审计 README/源码/许可证
+101,06 文本编辑与结构化表单,NS-01/02,A,Milkdown/milkdown,https://github.com/Milkdown/milkdown,Markdown 编辑器,场景块、对白编辑、角色资源表单、校验,检索命中；待逐仓审计 README/源码/许可证
+102,06 文本编辑与结构化表单,NS-01/02,A,TypeCellOS/BlockNote,https://github.com/TypeCellOS/BlockNote,结构化块编辑,场景块、对白编辑、角色资源表单、校验,检索命中；待逐仓审计 README/源码/许可证
+103,06 文本编辑与结构化表单,NS-01/02,B,toeverything/blocksuite,https://github.com/toeverything/blocksuite,文档块与协作模型,场景块、对白编辑、角色资源表单、校验,检索命中；待逐仓审计 README/源码/许可证
+104,06 文本编辑与结构化表单,NS-01/02,B,mdx-editor/editor,https://github.com/mdx-editor/editor,Markdown 编辑交互,场景块、对白编辑、角色资源表单、校验,检索命中；待逐仓审计 README/源码/许可证
+105,06 文本编辑与结构化表单,NS-01/02,B,remirror/remirror,https://github.com/remirror/remirror,扩展式编辑器,场景块、对白编辑、角色资源表单、校验,检索命中；待逐仓审计 README/源码/许可证
+106,06 文本编辑与结构化表单,NS-01/02,B,yoopta-editor/Yoopta-Editor,https://github.com/yoopta-editor/Yoopta-Editor,块级编辑候选,场景块、对白编辑、角色资源表单、校验,检索命中；待逐仓审计 README/源码/许可证
+107,06 文本编辑与结构化表单,NS-01/02,B,textbus/textbus,https://github.com/textbus/textbus,组件化编辑候选,场景块、对白编辑、角色资源表单、校验,检索命中；待逐仓审计 README/源码/许可证
+108,06 文本编辑与结构化表单,NS-01/02,C,aieditor-team/AiEditor,https://github.com/aieditor-team/AiEditor,AI 编辑交互候选,场景块、对白编辑、角色资源表单、校验,检索命中；待逐仓审计 README/源码/许可证
+109,06 文本编辑与结构化表单,NS-01/02,C,tinymce/tinymce,https://github.com/tinymce/tinymce,成熟文档编辑器,场景块、对白编辑、角色资源表单、校验,检索命中；待逐仓审计 README/源码/许可证
+110,06 文本编辑与结构化表单,NS-01/02,C,rjsf-team/react-jsonschema-form,https://github.com/rjsf-team/react-jsonschema-form,按 schema 生成资源表单,场景块、对白编辑、角色资源表单、校验,检索命中；待逐仓审计 README/源码/许可证
+111,06 文本编辑与结构化表单,NS-01/02,C,ajv-validator/ajv,https://github.com/ajv-validator/ajv,JSON Schema 校验,场景块、对白编辑、角色资源表单、校验,检索命中；待逐仓审计 README/源码/许可证
+112,06 文本编辑与结构化表单,NS-01/02,C,arktypeio/arktype,https://github.com/arktypeio/arktype,运行时类型检查,场景块、对白编辑、角色资源表单、校验,检索命中；待逐仓审计 README/源码/许可证
+113,06 文本编辑与结构化表单,NS-01/02,C,samchon/typia,https://github.com/samchon/typia,TS 数据验证候选,场景块、对白编辑、角色资源表单、校验,检索命中；待逐仓审计 README/源码/许可证
+114,06 文本编辑与结构化表单,NS-01/02,C,glideapps/quicktype,https://github.com/glideapps/quicktype,结构化类型生成,场景块、对白编辑、角色资源表单、校验,检索命中；待逐仓审计 README/源码/许可证
+115,06 文本编辑与结构化表单,NS-01/02,C,alibaba/formily,https://github.com/alibaba/formily,动态表单,场景块、对白编辑、角色资源表单、校验,检索命中；待逐仓审计 README/源码/许可证
+116,06 文本编辑与结构化表单,NS-01/02,C,alibaba/x-render,https://github.com/alibaba/x-render,表单和数据 UI,场景块、对白编辑、角色资源表单、校验,检索命中；待逐仓审计 README/源码/许可证
+117,06 文本编辑与结构化表单,NS-01/02,C,APIDevTools/json-schema-ref-parser,https://github.com/APIDevTools/json-schema-ref-parser,schema 引用解析,场景块、对白编辑、角色资源表单、校验,检索命中；待逐仓审计 README/源码/许可证
+118,06 文本编辑与结构化表单,NS-01/02,C,bcherny/json-schema-to-typescript,https://github.com/bcherny/json-schema-to-typescript,schema 到 TS 类型,场景块、对白编辑、角色资源表单、校验,检索命中；待逐仓审计 README/源码/许可证
+119,06 文本编辑与结构化表单,NS-01/02,C,vega/ts-json-schema-generator,https://github.com/vega/ts-json-schema-generator,TS 类型到 schema,场景块、对白编辑、角色资源表单、校验,检索命中；待逐仓审计 README/源码/许可证
+120,07 浏览器剪辑器,NS-08,A,Augani/openreel-video,https://github.com/Augani/openreel-video,浏览器剪辑架构,本地素材、时间线、剪切、预览、导出,检索命中；待逐仓审计 README/源码/许可证
+121,07 浏览器剪辑器,NS-08,A,walterlow/freecut,https://github.com/walterlow/freecut,Web 剪辑工作流,本地素材、时间线、剪切、预览、导出,检索命中；待逐仓审计 README/源码/许可证
+122,07 浏览器剪辑器,NS-08,A,openvideodev/video-editor,https://github.com/openvideodev/video-editor,浏览器视频编辑候选,本地素材、时间线、剪切、预览、导出,检索命中；待逐仓审计 README/源码/许可证
+123,07 浏览器剪辑器,NS-08,B,openvideodev/react-video-editor,https://github.com/openvideodev/react-video-editor,React 视频编辑候选,本地素材、时间线、剪切、预览、导出,检索命中；待逐仓审计 README/源码/许可证
+124,07 浏览器剪辑器,NS-08,B,imgly/video-editor-wasm-react,https://github.com/imgly/video-editor-wasm-react,WASM 编辑器示例,本地素材、时间线、剪切、预览、导出,检索命中；待逐仓审计 README/源码/许可证
+125,07 浏览器剪辑器,NS-08,B,AmitDigga/fabric-video-editor,https://github.com/AmitDigga/fabric-video-editor,画布与时间线联动候选,本地素材、时间线、剪切、预览、导出,检索命中；待逐仓审计 README/源码/许可证
+126,07 浏览器剪辑器,NS-08,B,shadowmoose/Web-Video-Editor,https://github.com/shadowmoose/Web-Video-Editor,浏览器剪辑候选,本地素材、时间线、剪切、预览、导出,检索命中；待逐仓审计 README/源码/许可证
+127,07 浏览器剪辑器,NS-08,B,MakeMyClip/editor,https://github.com/MakeMyClip/editor,时间线候选,本地素材、时间线、剪切、预览、导出,检索命中；待逐仓审计 README/源码/许可证
+128,07 浏览器剪辑器,NS-08,C,reframe-oss/reframe,https://github.com/reframe-oss/reframe,剪辑交互候选,本地素材、时间线、剪切、预览、导出,检索命中；待逐仓审计 README/源码/许可证
+129,07 浏览器剪辑器,NS-08,C,wleeaf/Aether-Edits,https://github.com/wleeaf/Aether-Edits,客户端轨道及 Worker 导出,本地素材、时间线、剪切、预览、导出,检索命中；待逐仓审计 README/源码/许可证
+130,07 浏览器剪辑器,NS-08,C,AdedigbaOluwad1/framewright,https://github.com/AdedigbaOluwad1/framewright,JSON 时间线与本地编码,本地素材、时间线、剪切、预览、导出,检索命中；待逐仓审计 README/源码/许可证
+131,07 浏览器剪辑器,NS-08,C,swimmingbrain/braincut,https://github.com/swimmingbrain/braincut,本地媒体、浏览器兼容边界,本地素材、时间线、剪切、预览、导出,检索命中；待逐仓审计 README/源码/许可证
+132,07 浏览器剪辑器,NS-08,C,x777/frontstage,https://github.com/x777/frontstage,WebGPU 合成和 WebCodecs,本地素材、时间线、剪切、预览、导出,检索命中；待逐仓审计 README/源码/许可证
+133,07 浏览器剪辑器,NS-08,C,ericjay5621/webav-video-editor,https://github.com/ericjay5621/webav-video-editor,WebAV、本地预览和导出,本地素材、时间线、剪切、预览、导出,检索命中；待逐仓审计 README/源码/许可证
+134,07 浏览器剪辑器,NS-08,C,S07K/cutaway,https://github.com/S07K/cutaway,编辑预览与导出状态统一,本地素材、时间线、剪切、预览、导出,检索命中；待逐仓审计 README/源码/许可证
+135,07 浏览器剪辑器,NS-08,C,MartinDelophy/ai-video-editor,https://github.com/MartinDelophy/ai-video-editor,可编辑时间线、操作审阅,本地素材、时间线、剪切、预览、导出,检索命中；待逐仓审计 README/源码/许可证
+136,07 浏览器剪辑器,NS-08,C,rymalia/weftcut,https://github.com/rymalia/weftcut,GPU 渲染、编码与测试,本地素材、时间线、剪切、预览、导出,检索命中；待逐仓审计 README/源码/许可证
+137,07 浏览器剪辑器,NS-08,C,pansyjs/video-editing-timeline,https://github.com/pansyjs/video-editing-timeline,视频时间线组件,本地素材、时间线、剪切、预览、导出,检索命中；待逐仓审计 README/源码/许可证
+138,07 浏览器剪辑器,NS-08,C,JimLiu/baocut,https://github.com/JimLiu/baocut,中文剪辑体验候选,本地素材、时间线、剪切、预览、导出,检索命中；待逐仓审计 README/源码/许可证
+139,07 浏览器剪辑器,NS-08,C,ncounterspecialist/twick,https://github.com/ncounterspecialist/twick,时间线编辑架构候选,本地素材、时间线、剪切、预览、导出,检索命中；待逐仓审计 README/源码/许可证
+140,08 桌面视频与无损剪辑,NS-08,A,mifi/lossless-cut,https://github.com/mifi/lossless-cut,无损裁切、源媒体保留,非破坏性编辑、代理文件、媒体格式,检索命中；待逐仓审计 README/源码/许可证
+141,08 桌面视频与无损剪辑,NS-08,A,mltframework/shotcut,https://github.com/mltframework/shotcut,多轨编辑与媒体引擎,非破坏性编辑、代理文件、媒体格式,检索命中；待逐仓审计 README/源码/许可证
+142,08 桌面视频与无损剪辑,NS-08,A,olive-editor/olive,https://github.com/olive-editor/olive,非线性编辑、节点架构,非破坏性编辑、代理文件、媒体格式,检索命中；待逐仓审计 README/源码/许可证
+143,08 桌面视频与无损剪辑,NS-08,B,mifi/editly,https://github.com/mifi/editly,声明式合成、FFmpeg,非破坏性编辑、代理文件、媒体格式,检索命中；待逐仓审计 README/源码/许可证
+144,08 桌面视频与无损剪辑,NS-08,B,tnfe/FFCreator,https://github.com/tnfe/FFCreator,视频合成框架,非破坏性编辑、代理文件、媒体格式,检索命中；待逐仓审计 README/源码/许可证
+145,08 桌面视频与无损剪辑,NS-08,B,ozmartian/vidcutter,https://github.com/ozmartian/vidcutter,媒体裁切界面,非破坏性编辑、代理文件、媒体格式,检索命中；待逐仓审计 README/源码/许可证
+146,08 桌面视频与无损剪辑,NS-08,B,storytold/filmcraft,https://github.com/storytold/filmcraft,Rust 媒体引擎候选,非破坏性编辑、代理文件、媒体格式,检索命中；待逐仓审计 README/源码/许可证
+147,08 桌面视频与无损剪辑,NS-08,B,SprocketVideo/Sprocket,https://github.com/SprocketVideo/Sprocket,非破坏编辑、代理和缓存,非破坏性编辑、代理文件、媒体格式,检索命中；待逐仓审计 README/源码/许可证
+148,08 桌面视频与无损剪辑,NS-08,C,kuntokinte/opencut,https://github.com/kuntokinte/opencut,时间线交互、精确定位,非破坏性编辑、代理文件、媒体格式,检索命中；待逐仓审计 README/源码/许可证
+149,08 桌面视频与无损剪辑,NS-08,C,jub0t/Concat,https://github.com/jub0t/Concat,视频拼接候选,非破坏性编辑、代理文件、媒体格式,检索命中；待逐仓审计 README/源码/许可证
+150,08 桌面视频与无损剪辑,NS-08,C,openfilm/openfilm,https://github.com/openfilm/openfilm,视频制作候选,非破坏性编辑、代理文件、媒体格式,检索命中；待逐仓审计 README/源码/许可证
+151,08 桌面视频与无损剪辑,NS-08,C,CristianOlivera1/openvid,https://github.com/CristianOlivera1/openvid,视频编辑候选,非破坏性编辑、代理文件、媒体格式,检索命中；待逐仓审计 README/源码/许可证
+152,08 桌面视频与无损剪辑,NS-08,C,yangjie10930/EpMedia,https://github.com/yangjie10930/EpMedia,移动媒体处理候选,非破坏性编辑、代理文件、媒体格式,检索命中；待逐仓审计 README/源码/许可证
+153,09 WebCodecs 与 FFmpeg,NS-08,A,w3c/webcodecs,https://github.com/w3c/webcodecs,浏览器标准与兼容边界,浏览器解码、封装、代理、编码降级,检索命中；待逐仓审计 README/源码/许可证
+154,09 WebCodecs 与 FFmpeg,NS-08,A,WebAV-Tech/WebAV,https://github.com/WebAV-Tech/WebAV,WebCodecs 媒体处理,浏览器解码、封装、代理、编码降级,检索命中；待逐仓审计 README/源码/许可证
+155,09 WebCodecs 与 FFmpeg,NS-08,A,diffusionstudio/core,https://github.com/diffusionstudio/core,视频合成 API,浏览器解码、封装、代理、编码降级,检索命中；待逐仓审计 README/源码/许可证
+156,09 WebCodecs 与 FFmpeg,NS-08,B,x007xyz/flycut,https://github.com/x007xyz/flycut,浏览器剪辑候选,浏览器解码、封装、代理、编码降级,检索命中；待逐仓审计 README/源码/许可证
+157,09 WebCodecs 与 FFmpeg,NS-08,B,zhaohappy/libmedia,https://github.com/zhaohappy/libmedia,媒体处理组件,浏览器解码、封装、代理、编码降级,检索命中；待逐仓审计 README/源码/许可证
+158,09 WebCodecs 与 FFmpeg,NS-08,B,Vanilagy/mp4-muxer,https://github.com/Vanilagy/mp4-muxer,MP4 封装（核对维护状态）,浏览器解码、封装、代理、编码降级,检索命中；待逐仓审计 README/源码/许可证
+159,09 WebCodecs 与 FFmpeg,NS-08,B,Vanilagy/webm-muxer,https://github.com/Vanilagy/webm-muxer,WebM 封装（核对维护状态）,浏览器解码、封装、代理、编码降级,检索命中；待逐仓审计 README/源码/许可证
+160,09 WebCodecs 与 FFmpeg,NS-08,B,bilibili/web-demuxer,https://github.com/bilibili/web-demuxer,浏览器解封装,浏览器解码、封装、代理、编码降级,检索命中；待逐仓审计 README/源码/许可证
+161,09 WebCodecs 与 FFmpeg,NS-08,C,ennuicastr/libavjs-webcodecs-polyfill,https://github.com/ennuicastr/libavjs-webcodecs-polyfill,兼容层候选,浏览器解码、封装、代理、编码降级,检索命中；待逐仓审计 README/源码/许可证
+162,09 WebCodecs 与 FFmpeg,NS-08,C,dmnsgn/canvas-record,https://github.com/dmnsgn/canvas-record,Canvas 录制候选,浏览器解码、封装、代理、编码降级,检索命中；待逐仓审计 README/源码/许可证
+163,09 WebCodecs 与 FFmpeg,NS-08,C,ffmpegwasm/ffmpeg.wasm,https://github.com/ffmpegwasm/ffmpeg.wasm,本地视频转码,浏览器解码、封装、代理、编码降级,检索命中；待逐仓审计 README/源码/许可证
+164,09 WebCodecs 与 FFmpeg,NS-08,C,ffmpegwasm/ffmpeg.wasm-core,https://github.com/ffmpegwasm/ffmpeg.wasm-core,编码器构建与体积,浏览器解码、封装、代理、编码降级,检索命中；待逐仓审计 README/源码/许可证
+165,09 WebCodecs 与 FFmpeg,NS-08,C,ffmpegwasm/react-app,https://github.com/ffmpegwasm/react-app,React 集成示例,浏览器解码、封装、代理、编码降级,检索命中；待逐仓审计 README/源码/许可证
+166,09 WebCodecs 与 FFmpeg,NS-08,C,ffmpegwasm/vue-app,https://github.com/ffmpegwasm/vue-app,Vue 集成示例,浏览器解码、封装、代理、编码降级,检索命中；待逐仓审计 README/源码/许可证
+167,09 WebCodecs 与 FFmpeg,NS-08,C,tejaswigowda/ffmpeg-webCLI,https://github.com/tejaswigowda/ffmpeg-webCLI,浏览器 FFmpeg 命令交互,浏览器解码、封装、代理、编码降级,检索命中；待逐仓审计 README/源码/许可证
+168,09 WebCodecs 与 FFmpeg,NS-08,C,xiguaxigua/ffmpeg-online,https://github.com/xiguaxigua/ffmpeg-online,浏览器转码候选,浏览器解码、封装、代理、编码降级,检索命中；待逐仓审计 README/源码/许可证
+169,09 WebCodecs 与 FFmpeg,NS-08,C,alfg/ffprobe-wasm,https://github.com/alfg/ffprobe-wasm,媒体信息探测,浏览器解码、封装、代理、编码降级,检索命中；待逐仓审计 README/源码/许可证
+170,09 WebCodecs 与 FFmpeg,NS-08,C,addyosmani/video-compress,https://github.com/addyosmani/video-compress,视频压缩候选,浏览器解码、封装、代理、编码降级,检索命中；待逐仓审计 README/源码/许可证
+171,09 WebCodecs 与 FFmpeg,NS-08,C,ColinEberhardt/ffmpeg-wasm-streaming-video-player,https://github.com/ColinEberhardt/ffmpeg-wasm-streaming-video-player,流式播放实验候选,浏览器解码、封装、代理、编码降级,检索命中；待逐仓审计 README/源码/许可证
+172,09 WebCodecs 与 FFmpeg,NS-08,C,SebastiaanYN/FFmpeg-WASI,https://github.com/SebastiaanYN/FFmpeg-WASI,WASI 转码候选,浏览器解码、封装、代理、编码降级,检索命中；待逐仓审计 README/源码/许可证
+173,10 字幕与音频,NS-08,A,SubtitleEdit/subtitleedit,https://github.com/SubtitleEdit/subtitleedit,字幕文件与编辑,SRT/VTT、字幕时间轴、对齐,检索命中；待逐仓审计 README/源码/许可证
+174,10 字幕与音频,NS-08,A,TypesettingTools/Aegisub,https://github.com/TypesettingTools/Aegisub,字幕时间轴与格式,SRT/VTT、字幕时间轴、对齐,检索命中；待逐仓审计 README/源码/许可证
+175,10 字幕与音频,NS-08,A,maxrd2/SubtitleComposer,https://github.com/maxrd2/SubtitleComposer,字幕编辑候选,SRT/VTT、字幕时间轴、对齐,检索命中；待逐仓审计 README/源码/许可证
+176,10 字幕与音频,NS-08,B,otsaloma/gaupol,https://github.com/otsaloma/gaupol,字幕编辑候选,SRT/VTT、字幕时间轴、对齐,检索命中；待逐仓审计 README/源码/许可证
+177,10 字幕与音频,NS-08,B,sachac/subed,https://github.com/sachac/subed,文本式字幕编辑,SRT/VTT、字幕时间轴、对齐,检索命中；待逐仓审计 README/源码/许可证
+178,10 字幕与音频,NS-08,B,BYU-ARCLITE/subtitle-timeline-editor,https://github.com/BYU-ARCLITE/subtitle-timeline-editor,字幕时间线,SRT/VTT、字幕时间轴、对齐,检索命中；待逐仓审计 README/源码/许可证
+179,10 字幕与音频,NS-08,B,pepri/subtitles-editor,https://github.com/pepri/subtitles-editor,字幕编辑候选,SRT/VTT、字幕时间轴、对齐,检索命中；待逐仓审计 README/源码/许可证
+180,10 字幕与音频,NS-08,B,subtitleeditor/subtitleeditor,https://github.com/subtitleeditor/subtitleeditor,字幕编辑候选,SRT/VTT、字幕时间轴、对齐,检索命中；待逐仓审计 README/源码/许可证
+181,10 字幕与音频,NS-08,C,1c7/Subtitle-Timeline-Editor,https://github.com/1c7/Subtitle-Timeline-Editor,字幕区间编辑,SRT/VTT、字幕时间轴、对齐,检索命中；待逐仓审计 README/源码/许可证
+182,10 字幕与音频,NS-08,C,bubblesub/bubblesub,https://github.com/bubblesub/bubblesub,字幕编辑候选,SRT/VTT、字幕时间轴、对齐,检索命中；待逐仓审计 README/源码/许可证
+183,10 字幕与音频,NS-08,C,nupamore/Hsub-Editor,https://github.com/nupamore/Hsub-Editor,字幕编辑候选,SRT/VTT、字幕时间轴、对齐,检索命中；待逐仓审计 README/源码/许可证
+184,10 字幕与音频,NS-08,C,WEIFENG2333/VideoCaptioner,https://github.com/WEIFENG2333/VideoCaptioner,字幕辅助处理,SRT/VTT、字幕时间轴、对齐,检索命中；待逐仓审计 README/源码/许可证
+185,10 字幕与音频,NS-08,C,smacke/ffsubsync,https://github.com/smacke/ffsubsync,字幕同步,SRT/VTT、字幕时间轴、对齐,检索命中；待逐仓审计 README/源码/许可证
+186,10 字幕与音频,NS-08,C,kaegi/alass,https://github.com/kaegi/alass,自动字幕对齐,SRT/VTT、字幕时间轴、对齐,检索命中；待逐仓审计 README/源码/许可证
+187,10 字幕与音频,NS-08,C,buxuku/SmartSub,https://github.com/buxuku/SmartSub,字幕生成候选,SRT/VTT、字幕时间轴、对齐,检索命中；待逐仓审计 README/源码/许可证
+188,10 字幕与音频,NS-08,C,1c7/Translate-Subtitle-File,https://github.com/1c7/Translate-Subtitle-File,字幕翻译候选,SRT/VTT、字幕时间轴、对齐,检索命中；待逐仓审计 README/源码/许可证
+189,10 字幕与音频,NS-08,C,zhw2590582/ArtPlayer,https://github.com/zhw2590582/ArtPlayer,播放器与字幕展示,SRT/VTT、字幕时间轴、对齐,检索命中；待逐仓审计 README/源码/许可证
+190,10 字幕与音频,NS-08,C,zhw2590582/SubPlayer,https://github.com/zhw2590582/SubPlayer,字幕播放候选,SRT/VTT、字幕时间轴、对齐,检索命中；待逐仓审计 README/源码/许可证
+191,11 本地存储和离线,NS-07,A,w3c/IndexedDB,https://github.com/w3c/IndexedDB,浏览器数据库规范,IndexedDB、版本、事务、备份,检索命中；待逐仓审计 README/源码/许可证
+192,11 本地存储和离线,NS-07,A,dexie/Dexie.js,https://github.com/dexie/Dexie.js,IndexedDB 事务与迁移,IndexedDB、版本、事务、备份,检索命中；待逐仓审计 README/源码/许可证
+193,11 本地存储和离线,NS-07,A,jakearchibald/idb,https://github.com/jakearchibald/idb,轻量 Promise 封装,IndexedDB、版本、事务、备份,检索命中；待逐仓审计 README/源码/许可证
+194,11 本地存储和离线,NS-07,B,indexeddbshim/IndexedDBShim,https://github.com/indexeddbshim/IndexedDBShim,兼容实现候选,IndexedDB、版本、事务、备份,检索命中；待逐仓审计 README/源码/许可证
+195,11 本地存储和离线,NS-07,B,localForage/localForage,https://github.com/localForage/localForage,本地存储抽象,IndexedDB、版本、事务、备份,检索命中；待逐仓审计 README/源码/许可证
+196,11 本地存储和离线,NS-07,B,yjs/y-indexeddb,https://github.com/yjs/y-indexeddb,协作状态持久化（P2）,IndexedDB、版本、事务、备份,检索命中；待逐仓审计 README/源码/许可证
+197,11 本地存储和离线,NS-07,B,jlongster/absurd-sql,https://github.com/jlongster/absurd-sql,浏览器 SQLite 存储实验,IndexedDB、版本、事务、备份,检索命中；待逐仓审计 README/源码/许可证
+198,11 本地存储和离线,NS-07,B,ujjwalguptaofficial/JsStore,https://github.com/ujjwalguptaofficial/JsStore,IndexedDB 查询封装,IndexedDB、版本、事务、备份,检索命中；待逐仓审计 README/源码/许可证
+199,11 本地存储和离线,NS-07,C,pubkey/rxdb,https://github.com/pubkey/rxdb,本地数据库及同步候选,IndexedDB、版本、事务、备份,检索命中；待逐仓审计 README/源码/许可证
+200,11 本地存储和离线,NS-07,C,siyuan-note/siyuan,https://github.com/siyuan-note/siyuan,本地文档管理架构,IndexedDB、版本、事务、备份,检索命中；待逐仓审计 README/源码/许可证
+201,11 本地存储和离线,NS-07,C,logseq/logseq,https://github.com/logseq/logseq,本地文件与文档关联,IndexedDB、版本、事务、备份,检索命中；待逐仓审计 README/源码/许可证
+202,11 本地存储和离线,NS-07,C,TriliumNext/Trilium,https://github.com/TriliumNext/Trilium,文档管理与备份,IndexedDB、版本、事务、备份,检索命中；待逐仓审计 README/源码/许可证
+203,11 本地存储和离线,NS-07,C,anyproto/anytype-ts,https://github.com/anyproto/anytype-ts,本地优先数据模型候选,IndexedDB、版本、事务、备份,检索命中；待逐仓审计 README/源码/许可证
+204,11 本地存储和离线,NS-07,C,super-productivity/super-productivity,https://github.com/super-productivity/super-productivity,任务与本地工作流,IndexedDB、版本、事务、备份,检索命中；待逐仓审计 README/源码/许可证
+205,11 本地存储和离线,NS-07,C,pascalorg/editor,https://github.com/pascalorg/editor,本地编辑候选,IndexedDB、版本、事务、备份,检索命中；待逐仓审计 README/源码/许可证
+206,12 时间线与日历,NS-04/06/08,A,neuronetio/gantt-schedule-timeline-calendar,https://github.com/neuronetio/gantt-schedule-timeline-calendar,甘特与资源时间轴,拖拽、时间窗、日程可视化,检索命中；待逐仓审计 README/源码/许可证
+207,12 时间线与日历,NS-04/06/08,A,prabhuignoto/react-chrono,https://github.com/prabhuignoto/react-chrono,时间线展示,拖拽、时间窗、日程可视化,检索命中；待逐仓审计 README/源码/许可证
+208,12 时间线与日历,NS-04/06/08,A,daybrush/scenejs,https://github.com/daybrush/scenejs,时间轴动画,拖拽、时间窗、日程可视化,检索命中；待逐仓审计 README/源码/许可证
+209,12 时间线与日历,NS-04/06/08,B,daybrush/scena,https://github.com/daybrush/scena,编辑交互候选,拖拽、时间窗、日程可视化,检索命中；待逐仓审计 README/源码/许可证
+210,12 时间线与日历,NS-04/06/08,B,samuelarbibe/dnd-timeline,https://github.com/samuelarbibe/dnd-timeline,时间线拖动,拖拽、时间窗、日程可视化,检索命中；待逐仓审计 README/源码/许可证
+211,12 时间线与日历,NS-04/06/08,B,daybrush/scenejs-timeline,https://github.com/daybrush/scenejs-timeline,时间轴组件,拖拽、时间窗、日程可视化,检索命中；待逐仓审计 README/源码/许可证
+212,12 时间线与日历,NS-04/06/08,B,clayrisser/react-gantt,https://github.com/clayrisser/react-gantt,甘特交互候选,拖拽、时间窗、日程可视化,检索命中；待逐仓审计 README/源码/许可证
+213,12 时间线与日历,NS-04/06/08,B,laurens94/vue-timeline-chart,https://github.com/laurens94/vue-timeline-chart,时间线候选,拖拽、时间窗、日程可视化,检索命中；待逐仓审计 README/源码/许可证
+214,12 时间线与日历,NS-04/06/08,C,AhmadHassan-BTed/Jantt,https://github.com/AhmadHassan-BTed/Jantt,甘特候选,拖拽、时间窗、日程可视化,检索命中；待逐仓审计 README/源码/许可证
+215,12 时间线与日历,NS-04/06/08,C,pyatyispyatil/flame-chart-js,https://github.com/pyatyispyatil/flame-chart-js,密集时间区间展示,拖拽、时间窗、日程可视化,检索命中；待逐仓审计 README/源码/许可证
+216,12 时间线与日历,NS-04/06/08,C,chatman-media/timeline-studio,https://github.com/chatman-media/timeline-studio,剪辑时间线候选,拖拽、时间窗、日程可视化,检索命中；待逐仓审计 README/源码/许可证
+217,13 AI 数据契约与评测,NS-03/09/11,A,567-labs/instructor,https://github.com/567-labs/instructor,结构化输出和校验重试,结构化输出、校验和失败分流,检索命中；待逐仓审计 README/源码/许可证
+218,13 AI 数据契约与评测,NS-03/09/11,A,tanchongmin/strictjson,https://github.com/tanchongmin/strictjson,JSON 约束候选,结构化输出、校验和失败分流,检索命中；待逐仓审计 README/源码/许可证
+219,13 AI 数据契约与评测,NS-03/09/11,A,stephenleo/llm-structured-output-benchmarks,https://github.com/stephenleo/llm-structured-output-benchmarks,结构化输出评估,结构化输出、校验和失败分流,检索命中；待逐仓审计 README/源码/许可证
+220,13 AI 数据契约与评测,NS-03/09/11,B,promptslab/Promptify,https://github.com/promptslab/Promptify,结构化提取候选,结构化输出、校验和失败分流,检索命中；待逐仓审计 README/源码/许可证
+221,13 AI 数据契约与评测,NS-03/09/11,B,thmsmlr/instructor_ex,https://github.com/thmsmlr/instructor_ex,跨语言结构化输出,结构化输出、校验和失败分流,检索命中；待逐仓审计 README/源码/许可证
+222,13 AI 数据契约与评测,NS-03/09/11,B,jxnl/instructor-go,https://github.com/jxnl/instructor-go,Go 契约接口候选,结构化输出、校验和失败分流,检索命中；待逐仓审计 README/源码/许可证
+223,13 AI 数据契约与评测,NS-03/09/11,B,cognesy/instructor-php,https://github.com/cognesy/instructor-php,PHP 结构化输出候选,结构化输出、校验和失败分流,检索命中；待逐仓审计 README/源码/许可证
+224,13 AI 数据契约与评测,NS-03/09/11,B,martosaur/instructor_lite,https://github.com/martosaur/instructor_lite,轻量输出校验候选,结构化输出、校验和失败分流,检索命中；待逐仓审计 README/源码/许可证
+225,13 AI 数据契约与评测,NS-03/09/11,C,withcatai/node-llama-cpp,https://github.com/withcatai/node-llama-cpp,本地模型 JSON 语法候选,结构化输出、校验和失败分流,检索命中；待逐仓审计 README/源码/许可证
+226,13 AI 数据契约与评测,NS-03/09/11,C,567-labs/instructor-rs,https://github.com/567-labs/instructor-rs,Rust 契约候选,结构化输出、校验和失败分流,检索命中；待逐仓审计 README/源码/许可证
+227,13 AI 数据契约与评测,NS-03/09/11,C,SeraphimSerapis/tool-eval-bench,https://github.com/SeraphimSerapis/tool-eval-bench,工具调用评测候选,结构化输出、校验和失败分流,检索命中；待逐仓审计 README/源码/许可证
+228,13 AI 数据契约与评测,NS-03/09/11,C,otriscon/llm-structured-output,https://github.com/otriscon/llm-structured-output,结构化输出实验候选,结构化输出、校验和失败分流,检索命中；待逐仓审计 README/源码/许可证
+229,14 PDF 与文档导出,NS-06,A,parallax/jsPDF,https://github.com/parallax/jsPDF,客户端 PDF 输出,通告单、分镜分页、打印兼容,检索命中；待逐仓审计 README/源码/许可证
+230,14 PDF 与文档导出,NS-06,A,foliojs/pdfkit,https://github.com/foliojs/pdfkit,程序化 PDF,通告单、分镜分页、打印兼容,检索命中；待逐仓审计 README/源码/许可证
+231,14 PDF 与文档导出,NS-06,A,yWorks/jsPDF,https://github.com/yWorks/jsPDF,PDF 实现历史参考,通告单、分镜分页、打印兼容,检索命中；待逐仓审计 README/源码/许可证
+232,14 PDF 与文档导出,NS-06,B,pdfme/pdfme,https://github.com/pdfme/pdfme,模板驱动 PDF,通告单、分镜分页、打印兼容,检索命中；待逐仓审计 README/源码/许可证
+233,14 PDF 与文档导出,NS-06,B,eKoopmans/html2pdf.js,https://github.com/eKoopmans/html2pdf.js,网页转 PDF,通告单、分镜分页、打印兼容,检索命中；待逐仓审计 README/源码/许可证
+234,14 PDF 与文档导出,NS-06,B,esbenp/pdf-bot,https://github.com/esbenp/pdf-bot,PDF 渲染服务候选,通告单、分镜分页、打印兼容,检索命中；待逐仓审计 README/源码/许可证
+235,14 PDF 与文档导出,NS-06,B,alanshaw/markdown-pdf,https://github.com/alanshaw/markdown-pdf,Markdown PDF 导出候选,通告单、分镜分页、打印兼容,检索命中；待逐仓审计 README/源码/许可证
+236,14 PDF 与文档导出,NS-06,B,saadq/resumake.io,https://github.com/saadq/resumake.io,表单到 PDF 的交互,通告单、分镜分页、打印兼容,检索命中；待逐仓审计 README/源码/许可证
+237,14 PDF 与文档导出,NS-06,C,jobsta/reportbro-lib,https://github.com/jobsta/reportbro-lib,报表模板候选,通告单、分镜分页、打印兼容,检索命中；待逐仓审计 README/源码/许可证
+238,14 PDF 与文档导出,NS-06,C,LibrePDF/OpenPDF,https://github.com/LibrePDF/OpenPDF,PDF 文档模型,通告单、分镜分页、打印兼容,检索命中；待逐仓审计 README/源码/许可证
+239,14 PDF 与文档导出,NS-06,C,borb-pdf/borb,https://github.com/borb-pdf/borb,Python PDF 生成候选,通告单、分镜分页、打印兼容,检索命中；待逐仓审计 README/源码/许可证
+240,14 PDF 与文档导出,NS-06,C,pikepdf/pikepdf,https://github.com/pikepdf/pikepdf,PDF 操作,通告单、分镜分页、打印兼容,检索命中；待逐仓审计 README/源码/许可证
+241,14 PDF 与文档导出,NS-06,C,UglyToad/PdfPig,https://github.com/UglyToad/PdfPig,PDF 解析与验证,通告单、分镜分页、打印兼容,检索命中；待逐仓审计 README/源码/许可证
+242,14 PDF 与文档导出,NS-06,C,FastReports/FastReport,https://github.com/FastReports/FastReport,报表排版候选,通告单、分镜分页、打印兼容,检索命中；待逐仓审计 README/源码/许可证
+243,14 PDF 与文档导出,NS-06,C,shadcn-labs/pdfcn,https://github.com/shadcn-labs/pdfcn,PDF 组件候选,通告单、分镜分页、打印兼容,检索命中；待逐仓审计 README/源码/许可证
