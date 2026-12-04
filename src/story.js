@@ -25,33 +25,44 @@ export function generateCandidates(project,history=[]){
  if(!Number.isInteger(project.targetSeconds)||project.targetSeconds<3)return {candidates:[],reason:'三节点草稿需要至少3秒整数时长。'};
  const used=new Set(history.map(x=>x.signature)),previous=new Set(history.map(x=>x.structure));
  const results=[];
+ // Schedule resource combinations once, then diversify the narrative independently.
+ const ranked=xs=>xs.filter(x=>Number.isFinite(x.cost)&&x.cost>=0&&x.windows.length).sort((a,b)=>a.cost-b.cost||a.id.localeCompare(b.id));
+ const combos=[];
+ for(const actor of ranked(actors).slice(0,8))for(const loc of ranked(locations).slice(0,8))for(const dev of ranked(devices).slice(0,4))combos.push({actor,loc,dev,cost:actor.cost+loc.cost+dev.cost});
+ combos.sort((a,b)=>a.cost-b.cost);
+ let allocation=null,attempts=0;
+ for(const {actor,loc,dev,cost} of combos.slice(0,48)){
+  if(cost>project.budget)continue;
+  attempts++;
+  const p=JSON.parse(JSON.stringify(project));
+  p.characters=[{id:'generated-character',name:actor.name,actorId:actor.id}];p.completed=[];
+  p.scenes=Array.from({length:3},(_,i)=>{
+   const duration=Math.floor(p.targetSeconds/3)+(i<p.targetSeconds%3?1:0);
+   return {id:'generated-scene-'+i,title:'节点 '+(i+1),locationId:loc.id,characterIds:['generated-character'],action:'',dialogue:'',shots:[{id:'generated-shot-'+i,size:['全景','中景','特写'][i],seconds:duration,minutes:Math.max(5,Math.ceil(duration/5)),resourceIds:[dev.id],note:''}]};
+  });
+  const r=schedule(p);
+  if(r.status==='feasible'){allocation={project:p,cost:r.report.cost};break;}
+ }
+ if(!allocation)return {candidates:[],attempts,reason:'在至多48组资源组合中未找到可行排期；不代表无解，请检查预算和时间窗。'};
  for(const st of structures){
   const signature=normalizeText(project.theme)+'|'+st.id;
   if(used.has(signature))continue;
-  let best=null;
-  // Search available real resources; no fabricated actor or location IDs.
-  for(const actor of actors.slice(0,12))for(const loc of locations.slice(0,12))for(const dev of devices.slice(0,6)){
-   const p=JSON.parse(JSON.stringify(project));p.characters=[{id:'generated-character',name:actor.name,actorId:actor.id}];p.completed=[];
-   p.scenes=st.beats.map(([beat,action,stateIn,stateOut],i)=>{
-    const duration=Math.floor(p.targetSeconds/3)+(i<p.targetSeconds%3?1:0);
-    return {id:'generated-scene-'+i,title:beat+' · '+st.name,locationId:loc.id,characterIds:['generated-character'],beat,stateIn,stateOut,action:'创作任务：'+action+'。结合主题「'+p.theme+'」设计可见行为。',dialogue:'',shots:[{id:'generated-shot-'+i,size:['全景','中景','特写'][i],seconds:duration,minutes:Math.max(5,Math.ceil(duration/5)),resourceIds:[dev.id],note:action,continuityIn:'剧情:'+stateIn,continuityOut:'剧情:'+stateOut}]};
-   });
-   const r=schedule(p);if(r.status!=='feasible')continue;
-   const issues=auditStory(p.scenes);if(issues.length)continue;
-   const candidate={structure:st.id,name:st.name,signature,project:p,cost:r.report.cost,score:(previous.has(st.id)?0:100)-r.report.cost/1000};
-   if(!best||candidate.score>best.score)best=candidate;
-  }
-  if(best)results.push(best);
+  const p=JSON.parse(JSON.stringify(allocation.project));
+  p.scenes=st.beats.map(([beat,action,stateIn,stateOut],i)=>{
+   const sc=p.scenes[i];const sh=sc.shots[0];
+   return {...sc,title:beat+' · '+st.name,beat,stateIn,stateOut,action:'创作任务：'+action+'。结合主题「'+p.theme+'」设计可见行为。',shots:[{...sh,note:action,continuityIn:'剧情:'+stateIn,continuityOut:'剧情:'+stateOut}]};
+  });
+  if(!auditStory(p.scenes).length)results.push({structure:st.id,name:st.name,signature,project:p,cost:allocation.cost,score:(previous.has(st.id)?0:100)-allocation.cost/1000});
  }
- return {candidates:results.sort((a,b)=>b.score-a.score||a.structure.localeCompare(b.structure)).slice(0,4),reason:results.length?'':'没有未使用且通过资源排期的结构；请补充资源、修改主题或清理历史。'};
+ return {candidates:results.sort((a,b)=>b.score-a.score||a.structure.localeCompare(b.structure)).slice(0,4),attempts,reason:results.length?'':'该主题的结构候选已用完；修改主题或显式清空生成历史。'};
 }
 export function suggestRepairs(project){
- const out=[];const current=schedule(project);
+ const out=[];let attempts=0;const current=schedule(project);
  if(current.status==='feasible')return out;
  const known=r=>r.permission==='confirmed'&&Number.isFinite(r.cost)&&r.cost>=0;
- const tryOne=(label,edit)=>{const p=JSON.parse(JSON.stringify(project));edit(p);const r=schedule(p);if(r.status==='feasible')out.push({label,project:p,cost:r.report.cost});};
- for(const c of project.characters)for(const r of project.resources.filter(x=>x.type==='actor'&&known(x)&&x.id!==c.actorId))tryOne('将角色 '+c.name+' 改由 '+r.name+' 扮演',p=>{p.characters.find(x=>x.id===c.id).actorId=r.id;});
- for(const s of project.scenes)for(const r of project.resources.filter(x=>x.type==='location'&&known(x)&&x.id!==s.locationId))tryOne('将场景 '+s.title+' 移至 '+r.name,p=>{p.scenes.find(x=>x.id===s.id).locationId=r.id;});
- for(const s of project.scenes)for(const sh of s.shots)for(const r of project.resources.filter(x=>x.type==='equipment'&&known(x)))tryOne('为镜头 '+sh.id+' 改用 '+r.name,p=>{const q=p.scenes.find(x=>x.id===s.id).shots.find(x=>x.id===sh.id);q.resourceIds=[...new Set([...q.resourceIds.filter(id=>p.resources.find(x=>x.id===id)?.type!=='equipment'&&p.resources.some(x=>x.id===id)),r.id])];});
+ const tryOne=(label,edit)=>{if(attempts>=64||out.length>=8)return;attempts++;const p=JSON.parse(JSON.stringify(project));edit(p);const r=schedule(p);if(r.status==='feasible')out.push({label,project:p,cost:r.report.cost});};
+ for(const c of project.characters.filter(c=>!project.scenes.some(s=>s.characterIds.includes(c.id)&&s.shots.some(sh=>sh.locked||project.completed.includes(sh.id)))))for(const r of project.resources.filter(x=>x.type==='actor'&&known(x)&&x.id!==c.actorId))tryOne('将角色 '+c.name+' 改由 '+r.name+' 扮演',p=>{p.characters.find(x=>x.id===c.id).actorId=r.id;});
+ for(const s of project.scenes.filter(s=>!s.shots.some(sh=>sh.locked||project.completed.includes(sh.id))))for(const r of project.resources.filter(x=>x.type==='location'&&known(x)&&x.id!==s.locationId))tryOne('将场景 '+s.title+' 移至 '+r.name,p=>{p.scenes.find(x=>x.id===s.id).locationId=r.id;});
+ for(const s of project.scenes)for(const sh of s.shots.filter(sh=>!sh.locked&&!project.completed.includes(sh.id)))for(const r of project.resources.filter(x=>x.type==='equipment'&&known(x)))tryOne('为镜头 '+sh.id+' 改用 '+r.name,p=>{const q=p.scenes.find(x=>x.id===s.id).shots.find(x=>x.id===sh.id);q.resourceIds=[...new Set([...q.resourceIds.filter(id=>p.resources.find(x=>x.id===id)?.type!=='equipment'&&p.resources.some(x=>x.id===id)),r.id])];});
  return out.slice(0,8);
 }
