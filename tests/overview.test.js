@@ -9,7 +9,7 @@ test('blank film leads with script, not zero-stat cards',()=>{
  assert.equal(state.next.stage,'script');
  assert.equal(state.selected,undefined);
  const html=renderFilmOverview(p);
- assert.match(html,/让故事变成第一个镜头/);
+ assert.match(html,/尚未生成分镜/);
  assert.doesNotMatch(html,/0 \/ 0|NaN|dashboard-grid/);
 });
 test('example derives actual shot selection, scenes and schedule',()=>{
