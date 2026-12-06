@@ -12,7 +12,7 @@ const KEY = 'sky-n2s-studio:v1';
 const stages = [['home','创作首页'],['resources','资源管理'],['create','故事创作'],['script','剧本编辑'],['boards','分镜设计'],['plan','拍摄计划'],['tasks','拍摄清单'],['assets','素材登记']];
 const types = {actor:'演员',location:'场地',equipment:'设备',prop:'道具',crew:'工作人员'};
 let project = null, stage = 'home', storageError = false;
-let selectedBoard='';
+let selectedBoard='',boardMode='preview',editorSelection={kind:'settings',id:'',sceneId:''};
 const history=createHistory(20);let candidates=[],repairs=[],generationMessage='',fountainDraft=[],dirty=false;
 let creativeHistory=[];try{const v=JSON.parse(localStorage.getItem(KEY+':creative')||'[]');if(Array.isArray(v))creativeHistory=v.filter(x=>x&&typeof x.signature==='string'&&typeof x.structure==='string').slice(-200);}catch{}
 function saveCreative(){try{localStorage.setItem(KEY+':creative',JSON.stringify(creativeHistory.slice(-200)));}catch{notify('创作历史未能持久保存');}}
@@ -21,13 +21,13 @@ function confirmDirty(){return !dirty||confirm('当前页面有未保存的编�
 const clone=x=>JSON.parse(JSON.stringify(x));
 try { const saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (isProjectDocument(saved)) project = saved; } catch { storageError = true; }
 const today = () => new Date().toLocaleDateString('sv-SE');
-const btn = (label, action, id='', cls='') => '<button type="button" class="'+cls+'" data-action="'+action+'" data-id="'+esc(id)+'">'+esc(label)+'</button>';
+const btn = (label, action, id='', cls='', disabled=false) => '<button type="button" class="'+cls+'" data-action="'+action+'" data-id="'+esc(id)+'"'+(disabled?' disabled':'')+'>'+esc(label)+'</button>';
 const field = (label,name,value,type='text',extra='') => '<label class="field">'+esc(label)+'<input name="'+name+'" type="'+type+'" value="'+esc(value)+'" '+extra+'></label>';
 const area = (label,name,value) => '<label class="field">'+esc(label)+'<textarea name="'+name+'">'+esc(value)+'</textarea></label>';
 const option = (value,label,selected) => '<option value="'+esc(value)+'"'+(selected?' selected':'')+'>'+esc(label)+'</option>';
 const select = (label,name,options,value) => '<label class="field">'+esc(label)+'<select name="'+name+'">'+options.map(([v,l])=>option(v,l,v===value)).join('')+'</select></label>';
 const check = (name,value,label,checked) => '<label class="choice"><input type="checkbox" name="'+name+'" value="'+esc(value)+'"'+(checked?' checked':'')+'>'+esc(label)+'</label>';
-const form = (kind,id,body,actions='') => '<form class="panel" data-kind="'+kind+'" data-id="'+esc(id)+'">'+body+'<div class="actions"><button class="primary" type="submit">保存</button>'+actions+'</div></form>';
+const form = (kind,id,body,actions='') => '<form class="panel edit-form" data-kind="'+kind+'" data-id="'+esc(id)+'">'+body+'<div class="actions form-actions"><button class="primary" type="submit">'+({settings:'保存影片设定',resource:id?'保存资源':'添加资源',character:id?'保存角色':'添加角色',scene:id?'保存场景':'添加场景',shot:id?'保存镜头':'添加镜头',asset:'登记素材'}[kind]||'保存')+'</button>'+btn('取消修改','cancel-edit','','quiet')+actions+'</div></form>';
 const time = n => String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
 const minutes = s => {const [h,m]=s.split(':').map(Number);return h*60+m;};
 const res = id => project.resources.find(r=>r.id===id);
@@ -37,24 +37,39 @@ const resourceOptions = type => [['','请选择'],...project.resources.filter(r=
 const download = (name,content,mime) => {const url=URL.createObjectURL(new Blob([content],{type:mime}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),500);};
 function notify(message){$('save-status').textContent=message;}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(project));storageError=false;notify('已保存到本机');}catch{storageError=true;notify('保存失败，请导出备份');}}
-function changeStage(next){if(!confirmDirty())return;dirty=false;if(next!=='home'&&!project){stage='home';render();notify('请先创建或载入项目');return;}stage=next;render();$('main').focus();}
+function changeStage(next){if(!confirmDirty())return;dirty=false;if(next!=='home'&&!project){stage='home';render();notify('请先创建或载入项目');return;}if(stage!==next){editorSelection={kind:next==='resources'?'settings':next==='script'?(project.scenes.length?'scene':'character'):'shot',id:next==='script'?(project.scenes[0]?.id||''):'',sceneId:project?.scenes[0]?.id||''};if(next==='boards')boardMode='preview';}stage=next;window.history.replaceState(null,'','?stage='+encodeURIComponent(stage));render();window.scrollTo(0,0);$('main').focus({preventScroll:true});}
 function apply(fn){history.record(project);fn();dirty=false;invalidate();persist();render();}
-function replaceProject(next){if(!confirmDirty())return;if(project&&!confirm('替换当前工作区？请先导出需要保留的项目。'))return;project=next;history.clear();dirty=false;invalidate();persist();changeStage('resources');}
+function replaceProject(next){if(!confirmDirty())return;if(project&&!confirm('替换当前工作区？请先导出需要保留的项目。'))return;project=next;history.clear();dirty=false;editorSelection={kind:'settings',id:'',sceneId:''};invalidate();persist();changeStage('resources');}
 function renderHome(){
  return '<section class="welcome"><h1>开始一部电影。</h1><p>先确定故事主题，再安排人物、镜头与拍摄资源。</p><form class="prompt" data-kind="quick"><label class="sr-only" for="idea">影片主题</label><input id="idea" name="theme" required placeholder="你想拍一个怎样的故事？"><button class="primary" type="submit">创建影片 →</button></form><div class="welcome-actions">'+btn('载入示例','demo')+(project?btn('继续当前影片','resume'):'')+'<a class="button source" href="./previs.html">体验三维预演</a></div></section>'+(project?'<section class="panel recent"><h2>当前影片</h2><h3>'+esc(project.title)+'</h3><p>'+esc(project.theme)+'</p>'+btn('打开项目','resume')+'</section>':'');
 }
 function projectSettings(){return form('settings','', '<h2>影片设定</h2><div class="fields">'+field('片名','title',project.title,'text','required maxlength="100"')+field('主题','theme',project.theme)+field('预算（元）','budget',project.budget,'number','min="0" required step="0.01"')+field('成片时长（秒）','target',project.targetSeconds,'number','min="1" required')+area('拍摄日期（每行一个 YYYY-MM-DD）','days',project.days.join('\n'))+'</div><p class="muted">调整日期会按原日期迁移时间窗；已删除日期的时间窗会移除。</p>');}
 function resourceForm(r={}){
  const id=r.id||'',windows=r.windows||[];
- return form('resource',id,'<h3>'+esc(r.name||'新增资源')+'</h3><div class="fields">'+field('名称','name',r.name||'','text','required maxlength="100"')+select('类型','type',Object.entries(types),r.type||'actor')+field('一次性成本（元，留空为未知）','cost',r.cost??'','number','min="0" step="0.01"')+select('使用权限','permission',[['pending','待确认'],['confirmed','已确认'],['denied','拒绝']],r.permission||'pending')+'</div><div class="availability"><h4>可用时间</h4>'+project.days.map((d,i)=>{const w=windows.find(w=>w.day===i);return '<div class="window">'+check('available',i,d,!!w)+'<input aria-label="'+esc(d)+'开始时间" type="time" name="start'+i+'" value="'+time(w?.start??780)+'"><span>至</span><input aria-label="'+esc(d)+'结束时间" type="time" name="end'+i+'" value="'+time(w?.end??1020)+'"></div>';}).join('')+'</div>',id?btn('移除资源','remove-resource',id):'');
+ return form('resource',id,'<h3>'+esc(r.name||'新增资源')+'</h3><div class="fields">'+field('名称','name',r.name||'','text','required maxlength="100"')+select('类型','type',Object.entries(types),r.type||'actor')+field('一次性成本（元，留空为未知）','cost',r.cost??'','number','min="0" step="0.01"')+select('使用权限','permission',[['pending','待确认'],['confirmed','已确认'],['denied','拒绝']],r.permission||'pending')+'</div><div class="availability"><h4>可用时间</h4>'+project.days.map((d,i)=>{const w=windows.find(w=>w.day===i);return '<div class="window">'+check('available',i,d,!!w)+'<input aria-label="'+esc(d)+'开始时间" type="time" name="start'+i+'" value="'+time(w?.start??780)+'"><span>至</span><input aria-label="'+esc(d)+'结束时间" type="time" name="end'+i+'" value="'+time(w?.end??1020)+'"></div>';}).join('')+'</div>',id?btn('移除资源','remove-resource',id,'danger'):'');
 }
-function renderResources(){return '<h1>资源管理</h1>'+projectSettings()+'<div class="section-head"><h2>可用资源 · '+project.resources.length+'</h2></div><div class="resource-grid">'+project.resources.map(resourceForm).join('')+resourceForm()+'</div>';}
-function characterForm(c={}){return form('character',c.id||'', '<h3>'+esc(c.name||'新增角色')+'</h3><div class="fields">'+field('角色名','name',c.name||'','text','required')+select('演员','actorId',resourceOptions('actor'),c.actorId||'')+'</div>',c.id?btn('移除角色','remove-character',c.id):'');}
-function sceneForm(s={}){return form('scene',s.id||'', '<h3>'+esc(s.title||'新增场景')+'</h3><div class="fields">'+field('场景标题','title',s.title||'','text','required')+select('场地','locationId',resourceOptions('location'),s.locationId||'')+'</div><div class="choices"><b>出场角色</b>'+project.characters.map(c=>check('characterIds',c.id,c.name,(s.characterIds||[]).includes(c.id))).join('')+'</div>'+area('动作','action',s.action||'')+area('对白','dialogue',s.dialogue||'')+(s.id?'<p class="muted">'+s.shots.length+' 个镜头</p>':''),s.id?btn('移除场景','remove-scene',s.id):'');}
-function renderScript(){return '<h1>剧本编辑</h1>'+renderStoryAudit()+'<div class="section-head"><h2>角色</h2></div><div class="resource-grid">'+project.characters.map(characterForm).join('')+characterForm()+'</div><div class="section-head"><h2>场景</h2></div>'+project.scenes.map(sceneForm).join('')+sceneForm();}
+function editorButton(kind,id,title,subtitle='',sceneId=''){
+ const selected=editorSelection.kind===kind&&editorSelection.id===id&&(kind!=='shot'||editorSelection.sceneId===sceneId);
+ return '<button type="button" class="object-row'+(selected?' selected':'')+'" aria-pressed="'+selected+'" data-action="select-editor" data-kind-select="'+esc(kind)+'" data-id="'+esc(id)+'" data-scene-select="'+esc(sceneId)+'"><span><strong>'+esc(title)+'</strong>'+(subtitle?'<small>'+esc(subtitle)+'</small>':'')+'</span><span aria-hidden="true">›</span></button>';
+}
+function editorLayout(list,content){return '<div class="object-workspace"><section class="object-list" aria-label="选择编辑对象">'+list+'</section><section class="object-detail" aria-label="编辑详情">'+content+'</section></div>';}
+function renderResources(){
+ const groups=Object.entries(types).map(([type,label])=>{const items=project.resources.filter(r=>r.type===type);return items.length?'<div class="object-group"><h3>'+esc(label)+' <span>'+items.length+'</span></h3>'+items.map(r=>editorButton('resource',r.id,r.name,(r.permission==='confirmed'?'已确认':'待确认')+' · '+(r.cost===null?'成本未知':'¥'+r.cost))).join('')+'</div>':'';}).join('');
+ const active=editorSelection.kind==='resource'?project.resources.find(r=>r.id===editorSelection.id):null;
+ const content=editorSelection.kind==='resource'?resourceForm(active||{}):projectSettings();
+ return '<div class="page-heading"><div><h1>影片与资源</h1><p>'+project.resources.length+' 项资源</p></div>'+btn('添加资源','add-resource','','primary')+'</div>'+editorLayout(editorButton('settings','','影片设定','片名、预算与日期')+groups,content);
+}
+function characterForm(c={}){return form('character',c.id||'', '<h3>'+esc(c.name||'新增角色')+'</h3><div class="fields">'+field('角色名','name',c.name||'','text','required')+select('演员','actorId',resourceOptions('actor'),c.actorId||'')+'</div>',c.id?btn('移除角色','remove-character',c.id,'danger'):'');}
+function sceneForm(s={}){return form('scene',s.id||'', '<h3>'+esc(s.title||'新增场景')+'</h3><div class="fields">'+field('场景标题','title',s.title||'','text','required')+select('场地','locationId',resourceOptions('location'),s.locationId||'')+'</div><div class="choices"><b>出场角色</b>'+project.characters.map(c=>check('characterIds',c.id,c.name,(s.characterIds||[]).includes(c.id))).join('')+'</div>'+area('动作','action',s.action||'')+area('对白','dialogue',s.dialogue||'')+(s.id?'<p class="muted">'+s.shots.length+' 个镜头</p>':''),s.id?btn('移除场景','remove-scene',s.id,'danger'):'');}
+function renderScript(){
+ if(!['character','scene'].includes(editorSelection.kind))editorSelection={kind:'scene',id:project.scenes[0]?.id||'',sceneId:''};
+ const list='<div class="object-group"><div class="group-head"><h3>角色 · '+project.characters.length+'</h3>'+btn('添加','add-character')+'</div>'+project.characters.map(c=>editorButton('character',c.id,c.name,res(c.actorId)?.name||'未绑定演员')).join('')+'</div><div class="object-group"><div class="group-head"><h3>场景 · '+project.scenes.length+'</h3>'+btn('添加','add-scene')+'</div>'+project.scenes.map(s=>editorButton('scene',s.id,s.title,s.shots.length+' 个镜头')).join('')+'</div>';
+ const content=editorSelection.kind==='character'?characterForm(project.characters.find(c=>c.id===editorSelection.id)||{}):sceneForm(project.scenes.find(s=>s.id===editorSelection.id)||{});
+ return '<div class="page-heading"><div><h1>剧本</h1><p>角色、动作与对白</p></div>'+btn('添加场景','add-scene','','primary')+'</div>'+editorLayout(list,content)+'<details class="panel quiet-details"><summary>剧情检查</summary>'+renderStoryAudit()+'</details>';
+}
 function shotForm(s,sh={}){
  const ids=sh.resourceIds||[];
- return '<article class="shot">'+form('shot',sh.id||'', '<input type="hidden" name="sceneId" value="'+esc(s.id)+'"><h3>'+esc(sh.id?'镜头 '+(s.shots.indexOf(sh)+1):'新增镜头')+'</h3><div class="fields">'+select('景别','size',['远景','全景','中景','近景','特写'].map(x=>[x,x]),sh.size||'中景')+field('成片秒数','seconds',sh.seconds||10,'number','min="1" required')+field('拍摄分钟','minutes',sh.minutes||15,'number','min="1" max="1440" required')+'</div><div class="choices"><b>所需资源</b>'+project.resources.filter(r=>['equipment','prop','crew'].includes(r.type)).map(r=>check('resourceIds',r.id,r.name,ids.includes(r.id))).join('')+'</div>'+area('镜头描述','note',sh.note||'')+field('连续性进入状态（例如 信封:桌上）','continuityIn',sh.continuityIn||'')+field('连续性结束状态','continuityOut',sh.continuityOut||'')+'<div class="choices">'+check('jump','yes','有意跳切 / 时间变化',!!sh.jump)+check('locked','yes','锁定镜头',!!sh.locked)+'</div>',sh.id?btn('删除镜头','remove-shot',sh.id)+btn('上移','move-up',sh.id)+btn('下移','move-down',sh.id):'')+'</article>';
+ return '<article class="shot">'+form('shot',sh.id||'', '<input type="hidden" name="sceneId" value="'+esc(s.id)+'"><h3>'+esc(sh.id?'镜头 '+(s.shots.indexOf(sh)+1):'新增镜头')+'</h3><div class="fields">'+select('景别','size',['远景','全景','中景','近景','特写'].map(x=>[x,x]),sh.size||'中景')+field('成片秒数','seconds',sh.seconds||10,'number','min="1" required')+field('拍摄分钟','minutes',sh.minutes||15,'number','min="1" max="1440" required')+'</div><div class="choices"><b>所需资源</b>'+project.resources.filter(r=>['equipment','prop','crew'].includes(r.type)).map(r=>check('resourceIds',r.id,r.name,ids.includes(r.id))).join('')+'</div>'+area('镜头描述','note',sh.note||'')+field('连续性进入状态（例如 信封:桌上）','continuityIn',sh.continuityIn||'')+field('连续性结束状态','continuityOut',sh.continuityOut||'')+'<div class="choices">'+check('jump','yes','有意跳切 / 时间变化',!!sh.jump)+check('locked','yes','锁定镜头',!!sh.locked)+'</div>',sh.id?btn('删除镜头','remove-shot',sh.id,'danger',!!sh.locked||project.completed.includes(sh.id))+btn('上移','move-up',sh.id,'quiet',!!sh.locked||project.completed.includes(sh.id)||s.shots.indexOf(sh)===0)+btn('下移','move-down',sh.id,'quiet',!!sh.locked||project.completed.includes(sh.id)||s.shots.indexOf(sh)===s.shots.length-1):'')+'</article>';
 }
 function renderBlockingPanel(){
  const entries=project.scenes.flatMap(s=>s.shots.map(sh=>({s,sh})));
@@ -68,7 +83,15 @@ function mountSelectedBoard(){
  const items=validBlocking(sh.blocking)?sh.blocking:defaultBlocking(s.characterIds.map(char).filter(Boolean));
  mountBlocking(root,items,next=>{if(sh.locked||project.completed.includes(sh.id))return;history.record(project);sh.blocking=next;invalidate();persist();renderInspector();const bar=document.querySelector('.history-bar');if(bar)bar.outerHTML=renderHistory();},{locked:!!sh.locked||project.completed.includes(sh.id)});
 }
-function renderBoards(){return '<h1>分镜设计</h1><section class="panel"><h2>三维预演</h2><p>使用当前剧本编排人物动作和摄影机。</p><a href="./previs.html?project=1" class="previs-link">预演当前项目 →</a> <a href="./previs.html">体验教室示例</a></section><details class="panel legacy-board"><summary>二维机位辅助图（可选）</summary>'+renderBlockingPanel()+'</details><div class="section-head"><h2>镜头参数</h2></div>'+(project.scenes.length?project.scenes.map(s=>'<section><h2>'+esc(s.title)+'</h2><div class="shot-grid">'+s.shots.map(sh=>shotForm(s,sh)).join('')+shotForm(s)+'</div></section>').join(''):'<p class="empty">先创建一个场景。</p>');}
+function renderBoards(){
+ const entries=project.scenes.flatMap(s=>s.shots.map(sh=>({s,sh}))),valid=entries.length&&project.characters.length&&project.scenes.some(s=>s.shots.length&&s.characterIds.length);
+ const toggle='<div class="segmented" role="group" aria-label="分镜工作区">'+['preview','parameters'].map((mode,i)=>'<button type="button" data-action="board-mode" data-id="'+mode+'" aria-pressed="'+(boardMode===mode)+'">'+['三维预演','镜头参数'][i]+'</button>').join('')+'</div>';
+ if(boardMode==='preview')return '<div class="page-heading"><div><h1>分镜与预演</h1><p>'+entries.length+' 个镜头</p></div>'+toggle+'</div>'+(valid?'<div class="preview-host"><iframe title="当前影片三维预演编辑器" src="./previs.html?project=1&amp;embed=1" loading="eager"></iframe></div><div class="subtle-actions"><a class="text-link" href="./previs.html?project=1">全屏工作区 ↗</a></div>':'<div class="empty-state"><h2>先创建场景与镜头</h2><p>将剧本角色分配给场景，再添加镜头，即可直接在这里预演。</p>'+btn('编辑剧本','go-script','','primary')+btn('添加镜头','board-mode','parameters')+'</div>');
+ const s=project.scenes.find(x=>x.id===editorSelection.sceneId)||project.scenes[0];
+ const list=project.scenes.map(sc=>'<div class="object-group"><div class="group-head"><h3>'+esc(sc.title)+'</h3>'+btn('添加镜头','add-shot',sc.id)+'</div>'+sc.shots.map((sh,i)=>editorButton('shot',sh.id,String(i+1).padStart(2,'0')+' · '+sh.size,sh.seconds+' 秒'+(sh.locked?' · 已锁定':''),sc.id)).join('')+'</div>').join('');
+ const sh=s?.shots.find(x=>x.id===editorSelection.id);
+ return '<div class="page-heading"><div><h1>分镜与预演</h1><p>'+entries.length+' 个镜头</p></div>'+toggle+'</div>'+(s?editorLayout(list,shotForm(s,sh||{})):'<div class="empty-state"><h2>还没有场景</h2>'+btn('编辑剧本','go-script','','primary')+'</div>')+(entries.length?'<details class="panel quiet-details"><summary>二维机位辅助图</summary>'+renderBlockingPanel()+'</details>':'');
+}
 function renderPlan(tasks=false){
  const r=schedule(project);
  const state={feasible:'已找到可行排期',invalid:'资源或数据存在冲突',unresolved:'排期未解决（不代表无解）'}[r.status];
@@ -77,7 +100,7 @@ function renderPlan(tasks=false){
 function renderInspector(){
  if(!project){$('inspector').innerHTML='<h2>创作工作区</h2><p class="muted">创建影片或载入示例后开始。</p>';return;}
  const r=validate(project),continuity=checkContinuity(project),all=project.scenes.flatMap(s=>s.shots);
- $('inspector').innerHTML='<h2>实时检查</h2><div class="stat"><small>预算</small><b>'+(r.cost===null?'待确认':'¥ '+r.cost)+' / '+esc(project.budget)+'</b></div><div class="stat"><small>成片时长</small><b>'+r.seconds+' / '+esc(project.targetSeconds)+' 秒</b></div><div class="stat"><small>拍摄进度</small><b>'+all.filter(s=>project.completed.includes(s.id)).length+' / '+all.length+'</b></div><h3>资源约束</h3>'+(r.errors.length?r.errors.map(x=>'<div class="error">'+esc(x.message)+'</div>').join(''):'<p class="ok">资源引用与成本检查通过</p>')+r.warnings.map(x=>'<div class="warn">'+esc(x.message)+'</div>').join('')+'<h3>连续性</h3>'+(continuity.length?continuity.map(x=>'<div class="warn">'+esc(x.message)+'</div>').join(''):'<p class="muted">未发现已标注状态冲突</p>')+(storageError?'<p class="error">本地存储不可用，请导出 JSON。</p>':'');
+ $('inspector').innerHTML='<h2>实时检查</h2><div class="stat"><small>预算</small><b>'+(r.cost===null?'待确认':'¥ '+r.cost)+' / '+esc(project.budget)+'</b></div><div class="stat"><small>成片时长</small><b>'+r.seconds+' / '+esc(project.targetSeconds)+' 秒</b></div><div class="stat"><small>拍摄进度</small><b>'+all.filter(s=>project.completed.includes(s.id)).length+' / '+all.length+'</b></div><h3>资源约束</h3>'+(r.errors.length?r.errors.map(x=>'<div class="error">'+esc(x.message)+'</div>').join(''):'<p class="ok">✓ 资源检查通过</p>')+r.warnings.map(x=>'<div class="warn">'+esc(x.message)+'</div>').join('')+'<h3>连续性</h3>'+(continuity.length?continuity.map(x=>'<div class="warn">'+esc(x.message)+'</div>').join(''):'<p class="muted">未发现已标注状态冲突</p>')+(storageError?'<p class="error">本地存储不可用，请导出 JSON。</p>':'');
 }
 
 function renderStoryAudit(){
@@ -95,9 +118,9 @@ function renderAssets(){
 function renderRepairs(){
  return '<section class="panel"><h2>资源修复建议</h2><p class="muted">仅提出重新校验后可行的单项替换，不更改锁定或已拍摄镜头。</p>'+btn('寻找替代资源','repairs','','primary')+repairs.map((r,i)=>'<div class="repair-row"><p>'+esc(r.label)+' · ¥'+esc(r.cost)+'</p>'+btn('确认应用','apply-repair',i)+'</div>').join('')+'</section>';
 }
-function renderHistory(){return '<div class="history-bar">'+btn('撤销 '+history.counts.undo,'undo')+btn('重做 '+history.counts.redo,'redo')+'</div>';}
+function renderHistory(){return '<div class="history-bar">'+btn('撤销','undo','','quiet',!history.counts.undo)+btn('重做','redo','','quiet',!history.counts.redo)+'</div>';}
 
-function render(){document.body.classList.toggle('home',stage==='home');$('project-name').textContent=project?.title||'尚无影片';$('nav').innerHTML=stages.map(([id,label])=>'<button data-stage="'+id+'" class="'+(id===stage?'active':'')+'" '+(id===stage?'aria-current="page"':'')+'>'+label+'</button>').join('');$('main').innerHTML=stage==='home'?renderHome():stage==='resources'?renderResources():stage==='script'?renderScript():stage==='boards'?renderBoards():stage==='create'?renderCreate():stage==='assets'?renderAssets():renderPlan(stage==='tasks')+(stage==='plan'?renderRepairs():'');if(project&&stage!=='home')$('main').insertAdjacentHTML('afterbegin',renderHistory());$('backup').disabled=!project;renderInspector();if(stage==='boards')mountSelectedBoard();}
+function render(){document.body.classList.toggle('home',stage==='home');document.body.classList.toggle('boards-view',stage==='boards');document.body.dataset.stage=stage;$('project-name').textContent=project?.title||'尚无影片';$('nav').innerHTML=stages.map(([id,label])=>'<button data-stage="'+id+'" class="'+(id===stage?'active':'')+'" '+(id===stage?'aria-current="page"':'')+(id!=='home'&&!project?' disabled':'')+'>'+label+'</button>').join('');$('main').innerHTML=stage==='home'?renderHome():stage==='resources'?renderResources():stage==='script'?renderScript():stage==='boards'?renderBoards():stage==='create'?renderCreate():stage==='assets'?renderAssets():renderPlan(stage==='tasks')+(stage==='plan'?renderRepairs():'');if(project&&stage!=='home')$('main').insertAdjacentHTML('afterbegin',renderHistory());$('backup').disabled=!project;$('previs-nav').href=project?.scenes.some(s=>s.shots.length&&s.characterIds.length)?'./previs.html?project=1':'./previs.html';renderInspector();if(stage==='boards'&&boardMode==='parameters')mountSelectedBoard();}
 const fresh = (theme='') => blank('未命名影片',theme,200,180,[today()]);
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
@@ -108,6 +131,8 @@ document.addEventListener('click',e=>{
  if(a==='resume'){changeStage('resources');return;}
  if(b.id==='backup'&&project){download('n2s-project.json',JSON.stringify(project,null,2),'application/json');return;}
  if(!project)return;
+ if(['select-editor','add-resource','add-character','add-scene','add-shot','cancel-edit','board-mode','go-script'].includes(a)){if(!confirmDirty())return;dirty=false;if(a==='go-script'){changeStage('script');return;}if(a==='select-editor')editorSelection={kind:b.dataset.kindSelect,id,sceneId:b.dataset.sceneSelect||''};if(a==='add-resource')editorSelection={kind:'resource',id:'',sceneId:''};if(a==='add-character')editorSelection={kind:'character',id:'',sceneId:''};if(a==='add-scene')editorSelection={kind:'scene',id:'',sceneId:''};if(a==='add-shot')editorSelection={kind:'shot',id:'',sceneId:id};if(a==='board-mode'){boardMode=id;if(id==='parameters'){const s=project.scenes[0];editorSelection={kind:'shot',id:s?.shots[0]?.id||'',sceneId:s?.id||''};}}render();return;}
+ if((a?.startsWith('remove-')||a==='move-up'||a==='move-down')&&dirty&&!confirmDirty())return;
  if(['generate','clear-creative','apply-candidate','apply-fountain','repairs','apply-repair','undo','redo','remove-asset'].includes(a)&&!confirmDirty())return;
  if(a==='generate'){
   const r=generateCandidates(project,creativeHistory);candidates=r.candidates;generationMessage=r.reason||'候选已通过资源排期检查；请选择草稿。';
@@ -135,7 +160,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('submit',e=>{
  const f=e.target,k=f.dataset.kind;if(!k)return;e.preventDefault();
  const d=new FormData(f),g=n=>String(d.get(n)??'').trim(),id=f.dataset.id;
- if(k==='quick'){replaceProject(fresh(g('theme')));return;}
+ if(k==='quick'){dirty=false;replaceProject(fresh(g('theme')));return;}
  if(!project)return;
  if(k==='asset'){const file=d.get('media');if(!shot(g('shotId'))||!file||!file.name){alert('请选择有效镜头和文件。');return;}apply(()=>{project.assets=[...(project.assets||[]),{id:uid(),shotId:g('shotId'),name:file.name,type:file.type,size:file.size,rights:g('rights'),createdAt:new Date().toISOString()}];});return;}
  if(k==='settings'){
@@ -147,20 +172,23 @@ document.addEventListener('submit',e=>{
  if(k==='resource'){
   const windows=d.getAll('available').map(Number).map(day=>({day,start:minutes(g('start'+day)),end:minutes(g('end'+day))}));
   if(windows.some(w=>!Number.isFinite(w.start)||!Number.isFinite(w.end)||w.start>=w.end)){alert('结束时间必须晚于开始时间。');return;}
-  apply(()=>replace(project.resources,{id:id||uid(),name:g('name'),type:g('type'),cost:g('cost')===''?null:Number(g('cost')),permission:g('permission'),windows}));return;
+  const nextId=id||uid();apply(()=>{replace(project.resources,{id:nextId,name:g('name'),type:g('type'),cost:g('cost')===''?null:Number(g('cost')),permission:g('permission'),windows});editorSelection={kind:'resource',id:nextId,sceneId:''};});return;
  }
- if(k==='character')apply(()=>replace(project.characters,{id:id||uid(),name:g('name'),actorId:g('actorId')}));
- if(k==='scene')apply(()=>replace(project.scenes,{...project.scenes.find(s=>s.id===id),id:id||uid(),title:g('title'),locationId:g('locationId'),characterIds:d.getAll('characterIds'),action:g('action'),dialogue:g('dialogue'),shots:project.scenes.find(s=>s.id===id)?.shots||[]}));
+ if(k==='character'){const nextId=id||uid();apply(()=>{replace(project.characters,{id:nextId,name:g('name'),actorId:g('actorId')});editorSelection={kind:'character',id:nextId,sceneId:''};});}
+ if(k==='scene'){const nextId=id||uid();apply(()=>{replace(project.scenes,{...project.scenes.find(s=>s.id===id),id:nextId,title:g('title'),locationId:g('locationId'),characterIds:d.getAll('characterIds'),action:g('action'),dialogue:g('dialogue'),shots:project.scenes.find(s=>s.id===id)?.shots||[]});editorSelection={kind:'scene',id:nextId,sceneId:''};});}
  if(k==='shot'&&id&&shot(id)?.locked){if(d.has('locked')){alert('镜头已锁定；请取消锁定并单独保存后再编辑。');return;}if(confirm('仅解除锁定，其他编辑不应用。'))apply(()=>{shot(id).locked=false;});return;}
  if(k==='shot'&&id&&project.completed.includes(id)){alert('已拍摄镜头不能直接编辑，请先在拍摄清单取消完成标记。');return;}
- if(k==='shot')apply(()=>{const s=project.scenes.find(s=>s.id===g('sceneId'));if(s)replace(s.shots,{...s.shots.find(sh=>sh.id===id),id:id||uid(),size:g('size'),seconds:Number(g('seconds')),minutes:Number(g('minutes')),resourceIds:d.getAll('resourceIds'),note:g('note'),continuityIn:g('continuityIn'),continuityOut:g('continuityOut'),jump:d.has('jump'),locked:d.has('locked')});});
+ if(k==='shot'){const nextId=id||uid();apply(()=>{const s=project.scenes.find(s=>s.id===g('sceneId'));if(s){replace(s.shots,{...s.shots.find(sh=>sh.id===id),id:nextId,size:g('size'),seconds:Number(g('seconds')),minutes:Number(g('minutes')),resourceIds:d.getAll('resourceIds'),note:g('note'),continuityIn:g('continuityIn'),continuityOut:g('continuityOut'),jump:d.has('jump'),locked:d.has('locked')});editorSelection={kind:'shot',id:nextId,sceneId:s.id};}});}
 });
-document.addEventListener('input',e=>{if(e.target.closest('form[data-kind]')&&!['file','checkbox'].includes(e.target.type))dirty=true;});
+function markDirty(){dirty=true;notify('有未保存的修改');}
+document.addEventListener('input',e=>{if(e.target.closest('form[data-kind]:not([data-kind=quick])'))markDirty();});
+document.addEventListener('click',e=>{const link=e.target.closest('a[href]');if(link&&dirty){if(!confirmDirty())e.preventDefault();else dirty=false;}});
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
 document.addEventListener('change',async e=>{
- if(e.target.closest('form[data-kind]')&&e.target.type!=='file')dirty=true;
+ if(e.target.closest('form[data-kind]:not([data-kind=quick])'))markDirty();
  if(e.target.id==='blocking-shot'){if(confirmDirty()){selectedBoard=e.target.value;dirty=false;render();}else e.target.value=selectedBoard;return;}
  if(e.target.id==='fountain-file'&&e.target.files[0]){try{fountainDraft=importFountain(await e.target.files[0].text());dirty=false;render();if(!fountainDraft.length)notify('未解析到场景');}catch(err){alert('剧本解析失败：'+err.message);}return;}
  if(e.target.dataset.complete&&project){const id=e.target.dataset.complete;apply(()=>{project.completed=project.completed.filter(x=>x!==id);if(e.target.checked)project.completed.push(id);});}
  if(e.target.id==='import'&&e.target.files[0]){try{const file=e.target.files[0];if(file.size>5_000_000)throw Error('文件超过5MB');const data=JSON.parse(await file.text());if(!isProjectDocument(data))throw Error('项目格式无效');replaceProject(data);}catch(err){alert('导入失败：'+err.message);}finally{e.target.value='';}}
 });
-render();
+const initialStage=new URLSearchParams(location.search).get('stage');if(project&&stages.some(([id])=>id===initialStage)&&initialStage!=='home')changeStage(initialStage);else render();
