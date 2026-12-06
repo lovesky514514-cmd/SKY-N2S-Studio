@@ -72,3 +72,7 @@
 
 - 58e9f39 的 CI run 47608649546 因桌面 seek 控件越出窗口失败，之前的8项 WebGL 操作已通过；本次保留原断言、修复轨道滚动布局。
 - 增加独立本地粗剪编辑器、媒体重连、剪切点与字幕、JSON/CSV/SRT/VTT、FFmpeg MP4/360p 代理脚本；等待整站及编码实测。媒体指纹为首尾采样，不是全文件哈希。
+
+## 官网风格与实际 Pages 体验修正
+
+用户报告已发布页面未见三维效果，旧前端评审不通过。读取 SKY Workbench README 指定官网 scientific-workbench-beta 的 index.html、assets/site.css 和 releases/4.0/index.html；采用其米白、森林绿、衬线标题、细线和非卡片化版式。首页直接使用同一个真实 WebGL 渲染器，不再要求先建项目才能发现预演。旧项目工作台移至 studio.html，旧二维机位图折叠为辅助。Pages 实际运行的是分支 Jekyll 部署；添加 .nojekyll 并同步手动部署文件列表。当前无法访问公开网站，不将 Jekyll 视为已证实的渲染失败原因。新增 Pages 子路径首页 WebGL 与工作台入口测试；新 CI 结果待核验。

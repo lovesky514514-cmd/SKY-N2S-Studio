@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 const root=resolve('.'), out=resolve('test-results/previs');
 await mkdir(out,{recursive:true});
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.glb':'model/gltf-binary','.json':'application/json'};
-const server=createServer(async(req,res)=>{try{const p=resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(!p.startsWith(root+sep))throw Error('path');const bytes=await readFile(p);res.writeHead(200,{'Content-Type':mime[extname(p)]||'application/octet-stream'});res.end(bytes);}catch{res.writeHead(404);res.end();}});
+const server=createServer(async(req,res)=>{try{let pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);pathname=pathname.replace(/^\/SKY-N2S-Studio(?=\/)/,'');if(pathname.endsWith('/'))pathname+='index.html';const p=resolve(root,'.'+pathname);if(!p.startsWith(root+sep))throw Error('path');const bytes=await readFile(p);res.writeHead(200,{'Content-Type':mime[extname(p)]||'application/octet-stream'});res.end(bytes);}catch{res.writeHead(404);res.end();}});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const url='http://127.0.0.1:'+server.address().port;
 let browser, page;const report={checks:[],errors:[],status:'FAIL'};
@@ -14,7 +14,7 @@ try{
  browser=await chromium.launch({headless:true,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--enable-webgl']});
  page=await browser.newPage({viewport:{width:1440,height:950},deviceScaleFactor:1});
  page.on('pageerror',e=>report.errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')report.errors.push(m.text());});
- await page.goto(url+'/previs.html');await page.waitForFunction(()=>['true','error'].includes(document.body.dataset.ready),{},{timeout:90000});
+ await page.emulateMedia({reducedMotion:'reduce'});await page.goto(url+'/SKY-N2S-Studio/');await page.waitForFunction(()=>['true','error'].includes(document.body.dataset.liveReady),{},{timeout:90000});assert.equal(await page.locator('body').getAttribute('data-live-ready'),'true',await page.locator('#live-message').textContent());assert.ok((await page.evaluate(()=>window.__n2sLanding.diagnostics())).triangles>0);const first=await page.evaluate(()=>window.__n2sLanding.bones());await page.evaluate(()=>window.__n2sLanding.seek(15));assert.notDeepEqual(first,await page.evaluate(()=>window.__n2sLanding.bones()));await page.screenshot({path:out+'/homepage.png'});report.checks.push('homepage real WebGL under Pages subpath');await page.goto(url+'/SKY-N2S-Studio/studio.html');await page.waitForSelector('#main .welcome');report.checks.push('studio entry');await page.goto(url+'/SKY-N2S-Studio/previs.html');await page.waitForFunction(()=>['true','error'].includes(document.body.dataset.ready),{},{timeout:90000});
  assert.equal(await page.locator('body').getAttribute('data-ready'),'true',await page.locator('#loading').textContent());
  const diag=await page.evaluate(()=>window.__n2sPrevis.diagnostics());assert.deepEqual(diag.bones,[66,66]);assert.ok(diag.triangles>0);assert.ok(diag.clips.length>=15);assert.ok(diag.strides.every(s=>Number.isFinite(s)&&s>=.3&&s<=2.4));report.checks.push('real WebGL renderer, two 66-joint rigs and clips');
  await page.screenshot({path:out+'/desktop.png'});const a=await page.evaluate(()=>window.__n2sPrevis.boneSnapshot());await page.evaluate(()=>window.__n2sPrevis.seek(15));const b=await page.evaluate(()=>window.__n2sPrevis.boneSnapshot());assert.notDeepEqual(a,b);report.checks.push('bone quaternion changes with time');

@@ -72,7 +72,7 @@ function mountSelectedBoard(){
  const items=validBlocking(sh.blocking)?sh.blocking:defaultBlocking(s.characterIds.map(char).filter(Boolean));
  mountBlocking(root,items,next=>{if(sh.locked||project.completed.includes(sh.id))return;history.record(project);sh.blocking=next;invalidate();persist();renderInspector();const bar=document.querySelector('.history-bar');if(bar)bar.outerHTML=renderHistory();},{locked:!!sh.locked||project.completed.includes(sh.id)});
 }
-function renderBoards(){return '<h1>分镜设计</h1><section class="panel"><h2>动态影视预演</h2><p>真实骨骼白模、摄影机与多轨时间轴。从当前已保存剧本生成可编辑的预演草稿；不明确的动作会提示确认。</p><a href="./previs.html?project=1" class="previs-link">预演当前项目 →</a> <a href="./previs.html">体验教室示例</a></section>'+renderBlockingPanel()+'<p class="muted">调整机位与走位、景别、镜头资源、时长和顺序。</p>'+(project.scenes.length?project.scenes.map(s=>'<section><h2>'+esc(s.title)+'</h2><div class="shot-grid">'+s.shots.map(sh=>shotForm(s,sh)).join('')+shotForm(s)+'</div></section>').join(''):'<p class="empty">先创建一个场景。</p>');}
+function renderBoards(){return '<h1>分镜设计</h1><section class="panel"><h2>动态影视预演</h2><p>真实骨骼白模、摄影机与多轨时间轴。从当前已保存剧本生成可编辑的预演草稿；不明确的动作会提示确认。</p><a href="./previs.html?project=1" class="previs-link">预演当前项目 →</a> <a href="./previs.html">体验教室示例</a></section><details class="panel legacy-board"><summary>二维机位辅助图（可选）</summary>'+renderBlockingPanel()+'</details><p class="muted">镜头参数</p>'+(project.scenes.length?project.scenes.map(s=>'<section><h2>'+esc(s.title)+'</h2><div class="shot-grid">'+s.shots.map(sh=>shotForm(s,sh)).join('')+shotForm(s)+'</div></section>').join(''):'<p class="empty">先创建一个场景。</p>');}
 function renderPlan(tasks=false){
  const r=schedule(project);
  const state={feasible:'已找到可行排期',invalid:'资源或数据存在冲突',unresolved:'排期未解决（不代表无解）'}[r.status];

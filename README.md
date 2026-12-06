@@ -43,3 +43,7 @@ G0 · 立项与技术预研 · 2026-12-04
 ## 粗剪与导出
 
 从素材页打开 `cut.html`，本地选择视频，调整入点/出点、顺序及字幕，导出 JSON/SRT/VTT/CSV。可重新连接源文件，不上传视频。安装 FFmpeg 后运行 `python scripts/render_cut.py n2s-edit.json media output.mp4`；加 `--proxy` 输出 360p。字幕单独导出，不自动烧录。
+
+## 网页入口
+
+`index.html` 是带真实 WebGL 预演的产品首页；`studio.html` 是完整创作工作台；`previs.html` 是三维编辑器；`cut.html` 是粗剪。所有路径可在 GitHub Pages 项目子目录运行。
