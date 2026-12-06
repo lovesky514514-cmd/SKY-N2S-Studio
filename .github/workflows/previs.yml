@@ -1,7 +1,7 @@
 name: Previs acceptance
 on:
   push:
-    branches: [main]
+    branches: [main, ux-compact-review]
   workflow_dispatch:
 permissions:
   contents: read

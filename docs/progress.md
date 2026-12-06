@@ -96,3 +96,7 @@
 ## 编辑工作区重构（成熟剪辑器调研后）
 
 以 2e89e4a 的已通过 CI 为基线。概览/剧本/预演/剪辑作为同一项目的工作区切换；保留同源 iframe 实例避免无谓重载，隐藏时暂停播放，项目源数据变化才重建。三维编辑器连续停靠布局、可拖拽和键盘调整分隔线、边缘恢复、镜头/人物标签组、按选择显示属性、画布点选人物、时间轴缩放、恢复布局。粗剪改成素材库/画面/当前片段属性/时间线，导出放到菜单中。概览与资源保持 Route 卡片语言。暂不宣称支持自由停靠、三维 gizmo 变换或完整 NLE；保留旧数据结构和 WebGL 引擎。新增跨工作区保持状态及面板交互测试，真实结果以 CI 为准。
+
+## Compact UX candidate
+
+Reviewed actual 2799f65 screenshots: redundant top navigation, persistent icon rail, excessive chrome and compact editor readability issues. Candidate removes duplicate header, uses ChatGPT-like full sidebar disappearance and mobile overlay, only four primary task modes, contextual secondary tools, one first-run prompt, compact typography. Candidate branch ux-compact-review only; do not deploy until CI and screenshot review. Existing data and engine retained.

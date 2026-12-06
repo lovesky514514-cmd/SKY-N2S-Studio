@@ -5,13 +5,17 @@ let saved={};try{const value=JSON.parse(localStorage.getItem(key)||'{}');if(valu
 function persist(){try{localStorage.setItem(key,JSON.stringify(saved));}catch{}}
 function setButton(button,expanded,label){button.setAttribute('aria-expanded',String(expanded));button.setAttribute('aria-label',(expanded?'收起':'展开')+label);button.title=(expanded?'收起':'展开')+label;}
 if($('nav-toggle')){
- const button=$('nav-toggle');
- function update(){const expanded=saved.nav!==false;root.classList.toggle('nav-collapsed',!expanded);setButton(button,expanded,'侧边栏');}
- button.onclick=()=>{saved.nav=saved.nav===false;persist();update();};update();
- // Restore folds after app rerenders; the native summary remains keyboard accessible.
+ const button=$('nav-toggle'),sidebar=$('studio-sidebar'),scrim=$('sidebar-scrim'),mobile=matchMedia('(max-width: 820px)');
+ let openMobile=false;
+ function update(){const expanded=mobile.matches?openMobile:saved.nav!==false;root.classList.toggle('nav-collapsed',!expanded);root.classList.toggle('mobile-drawer',mobile.matches&&expanded);sidebar.inert=!expanded;sidebar.setAttribute('aria-hidden',String(!expanded));scrim.hidden=!mobile.matches||!expanded;setButton(button,expanded,'侧边栏');}
+ function toggle(){if(mobile.matches)openMobile=!openMobile;else{saved.nav=saved.nav===false;persist();}update();}
+ function close(){if(mobile.matches)openMobile=false;else{saved.nav=false;persist();}update();button.focus({preventScroll:true});}
+ button.onclick=toggle;$('sidebar-close').onclick=close;scrim.onclick=close;
+ mobile.addEventListener('change',()=>{openMobile=false;update();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('mobile-drawer')&&!document.querySelector('dialog[open]'))close();});
+ sidebar.addEventListener('click',e=>{if(mobile.matches&&e.target.closest('button[data-stage],#new,#demo')){openMobile=false;update();}});update();
  function restoreFolds(){for(const el of document.querySelectorAll('details[data-fold]')){const value=saved.folds?.[el.dataset.fold];if(typeof value==='boolean'&&el.open!==value)el.open=value;}}
  document.addEventListener('toggle',e=>{const el=e.target;if(el.matches?.('details[data-fold]')&&el.isConnected){saved.folds={...saved.folds,[el.dataset.fold]:el.open};persist();}},true);
- const host=$('main');new MutationObserver(restoreFolds).observe(host,{childList:true,subtree:true});restoreFolds();
+ new MutationObserver(restoreFolds).observe($('main'),{childList:true,subtree:true});restoreFolds();
 }
 if($('shots-toggle')){
  const embedded=new URLSearchParams(location.search).get('embed')==='1',scope=embedded?'embedded':'previs';
