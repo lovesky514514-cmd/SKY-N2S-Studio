@@ -27,7 +27,7 @@ function fail(e){$('loading').hidden=false;$('loading').textContent='三维预�
 async function init(){
  try{
   data=compileProject(JSON.parse(localStorage.getItem(PROJECT_KEY)||'null'));
-  try{const saved=JSON.parse(localStorage.getItem(PROJECT_KEY+':previs:project')||'null');if(restoreEdits(data,saved,lens))restoreCamera(saved.camera??[],data.sequence,camera);}catch{}
+  try{const projectId=new URLSearchParams(location.search).get('workspace')==='boords'?localStorage.getItem('sky-n2s-studio:active-project:v1'):null;const saved=JSON.parse(localStorage.getItem(PROJECT_KEY+':previs:'+(projectId?'boords:'+projectId:'project'))||'null');if(restoreEdits(data,saved,lens))restoreCamera(saved.camera??[],data.sequence,camera);}catch{}
   clock=createClock(data.sequence);
   const ids=[...new Set(Object.values(data.spans).flat().map(s=>s.clip))];
   preview=await createPreview($('view'),ids,data.actors);

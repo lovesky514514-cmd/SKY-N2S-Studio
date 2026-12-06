@@ -9,7 +9,7 @@ import {cameraKeys,setCameraKey,moveCameraKey,cameraFrame,restoreCamera} from '.
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search),projectMode=params.get('project')==='1';if(params.get('embed')==='1')document.body.classList.add('embed');
 let data;let startupError='';try{data=projectMode?compileProject(JSON.parse(localStorage.getItem(PROJECT_KEY)||'null')):{...makeDemo(),actors:ACTORS,title:'最后一封信 · 教室片段',sourceSignature:'demo-v1',warnings:[]};}catch(e){startupError=e.message;data={...makeDemo(),actors:ACTORS,sourceSignature:'demo-v1',warnings:[]};}
-const overrides=new Map(),cameraEdits=new Map(),editKey=PROJECT_KEY+':previs:'+(projectMode?'project':'demo');
+const overrides=new Map(),cameraEdits=new Map(),boordsId=projectMode&&new URLSearchParams(location.search).get('workspace')==='boords'?localStorage.getItem('sky-n2s-studio:active-project:v1'):null,editKey=PROJECT_KEY+':previs:'+(boordsId?'boords:'+boordsId:projectMode?'project':'demo');
 try{const saved=JSON.parse(localStorage.getItem(editKey)||'null');if(restoreEdits(data,saved,overrides))restoreCamera(saved.camera??[],data.sequence,cameraEdits);}catch{}
 const {sequence,spans,actors}=data,clock=createClock(sequence);
 function saveEdits(){try{localStorage.setItem(editKey,JSON.stringify({...exportEdits(data,overrides),camera:[...cameraEdits]}));$('edit-status').textContent='已保存预演编辑';refreshThumbnail(clock.tick().shotId);}catch{$('edit-status').textContent='保存失败';}}
