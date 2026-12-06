@@ -15,7 +15,7 @@ export function composeCamera(positions,size,index=0){
  const span=Math.max(0,...pts.map(p=>Math.hypot(p[0]-center[0],p[2]-center[2])))*2;
  const distance=Math.max(1.1,height*lens*16/9/36,solo?0:(span+.95)*lens/36);
  let nx=.12,nz=1;
- if(pts.length===2){const dx=pts[1][0]-pts[0][0],dz=pts[1][2]-pts[0][2],norm=Math.hypot(dx,dz);if(norm>.01){const sign=dx<0?-1:1;nx=-dz/norm*sign;nz=dx/norm*sign;if(solo){const other=pts[1-index%2];nx+=(other[0]-subject[0])/norm*.40;nz+=(other[2]-subject[2])/norm*.40;}}}
+ if(pts.length===2){const dx=pts[1][0]-pts[0][0],dz=pts[1][2]-pts[0][2],norm=Math.hypot(dx,dz);if(norm>.01){const sign=dx<0?-1:1;nx=-dz/norm*sign;nz=dx/norm*sign;if(solo){const other=pts[1-index%2];nx+=(other[0]-subject[0])/norm*.18;nz+=(other[2]-subject[2])/norm*.18;}}}
  const norm=Math.hypot(nx,nz)||1;
  return {position:[target[0]+nx/norm*distance,targetY+(lens>=55?.08:.25),target[2]+nz/norm*distance],target,focalLength:lens,style:pts.length===2&&solo?(index%2?'反打':'正打'):'主镜头'};
 }

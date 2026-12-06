@@ -11,7 +11,7 @@ export function storyboardPlan(data,lenses=new Map(),preferred=new Map()){
   const lens=lenses.get(clip.id)??frame.objects[frame.cameraId].focalLength;
   const states=actors.map(a=>spanAt(spans[a.id],frame.frame,sequence.fps));
   // Include the actual sampled camera, character transforms and blend state.
-  const key=JSON.stringify(['storyboard-v2',actors,frame.objects,frame.motionDistance,lens,clip.environment,states,sequence.fps]);
+  const key=JSON.stringify(['storyboard-v3',actors,frame.objects,frame.motionDistance,lens,clip.environment,states,sequence.fps]);
   return {id:clip.id,frame,lens,environment:clip.environment,key};
  });
 }

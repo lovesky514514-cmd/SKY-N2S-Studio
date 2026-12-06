@@ -4,6 +4,7 @@ import {ACTIONS,FPS} from './demo.js';
 import {sceneKind} from './environments.js';
 import {restoreRow} from './motion-edit.js';
 import {composeCamera} from './camera-edit.js';
+import {defaultPositions,stageActors,seated} from './staging.js';
 export const PROJECT_KEY='sky-n2s-studio:v1';
 const colors=[0xe8e9e9,0xc9d5e2,0xdcd2bf,0xbccdc4,0xe0c8cc,0xcbd0e6];
 const rules=[[/开门|推开门/,'open-door'],[/桌面拾取|拿起桌/,'pickup-table'],[/拾取|捡起/,'pick-up'],[/书写|写字/,'sitting-writing'],[/左转|转身/,'turn-left-90'],[/右转/,'turn-right-90'],[/坐下|落座/,'sitting-enter'],[/坐着|坐姿/,'sitting-idle'],[/起身|站起/,'sitting-exit'],[/招手|挥手|打招呼/,'greeting'],[/点头/,'head-nod'],[/走向|走进|走来|走路|步行|离开|走出/,'walk'],[/交谈|说话|对白|对话|说道/,'idle-talking'],[/倾听|听着/,'idle-listening'],[/站立|站着|等待/,'idle-a']];
@@ -25,14 +26,15 @@ export function compileProject(project){
  if(new Set(chars.map(c=>c.id)).size!==chars.length)throw Error('角色ID重复。');
  const actors=chars.map((c,i)=>({id:'actor-'+i,sourceId:c.id,name:String(c.name),color:colors[i]}));
  const spans=Object.fromEntries(actors.map(a=>[a.id,[]])),warnings=[],shots=[];
- let cursor=0;const positions=new Map(actors.map((a,i)=>[a.id,[(i-(actors.length-1)/2)*1.25,0,0]]));
+ let cursor=0;const positions=new Map();
  for(const scene of scenes){
   const cast=actors.filter(a=>scene.characterIds.includes(a.sourceId));
+  for(const [id,p] of defaultPositions(cast))positions.set(id,p);
   if(!cast.length)warnings.push(scene.title+'：无出场角色。');
   for(const sh of scene.shots){
    const n=Math.round(Number(sh.seconds)*FPS);
    if(!Number.isSafeInteger(n)||n<1||n>FPS*600)throw Error('镜头时长需在1帧至600秒之间。');
-   const cameraId='camera-'+shots.length,tracks=[],midpoints=new Map();const environment=sceneKind(project.resources?.find(r=>r.id===scene.locationId)?.name||scene.title);
+   const cameraId='camera-'+shots.length,tracks=[],entries=[];const environment=sceneKind(project.resources?.find(r=>r.id===scene.locationId)?.name||scene.title);
    const text=String(sh.note||'').trim()||String(scene.action||'');
    const guess=identifyAction(text);
    const explicit=Array.isArray(sh.motions)?sh.motions.filter(m=>m&&cast.some(a=>a.sourceId===m.characterId)&&Object.hasOwn(ACTIONS,m.clip)):[];
@@ -41,21 +43,27 @@ export function compileProject(project){
    if(!complete&&guess.uncertain)warnings.push(scene.title+' / '+sh.id+'：动作不明确，待人工确认。');
    const protectedShot=!!sh.locked||(project.completed||[]).includes(sh.id);
    for(const a of actors){
-    const visible=cast.includes(a),start=positions.get(a.id).slice(),end=start.slice();
+    const visible=cast.includes(a),start=(positions.get(a.id)||[0,0,0]).slice();
     const named=cast.filter(c=>text.includes(c.name));
     const subject=visible&&(named.length===1?named[0]===a:cast.length===1);
     let clip=visible?(assigned.get(a.sourceId)||(subject?guess.clip:'idle-a')):'idle-a';
     if(!assigned.has(a.sourceId)&&!subject&&visible&&guess.clip!=='idle-a')warnings.push(scene.title+' / '+sh.id+' / '+a.name+'：动作主体待确认。');
-    if(sh.blocking&&Array.isArray(sh.blocking)){const mark=sh.blocking.find(o=>o.id==='actor-'+a.sourceId&&o.type==='actor');if(mark&&Number.isFinite(mark.x)&&Number.isFinite(mark.y)){start[0]=Math.max(-3.8,Math.min(3.8,(mark.x-50)*.075));start[2]=Math.max(-1.5,Math.min(1.5,(mark.y-50)*.04));end[0]=start[0];end[2]=start[2];}}
-    if(clip==='walk')end[0]=Math.max(-3,Math.min(3,start[0]+Math.min(1.4,n/FPS*.35)));
-    positions.set(a.id,end);midpoints.set(a.id,start.map((v,i)=>(v+end[i])/2));
-    const peers=cast.filter(other=>other.id!==a.id),center=peers.length?peers.reduce((p,b)=>{const q=positions.get(b.id);return [p[0]+q[0]/peers.length,0,p[2]+q[2]/peers.length]},[0,0,0]):[end[0]+.3,0,end[2]+1];
-    const dx=clip==='walk'?end[0]-start[0]:center[0]-end[0],dz=clip==='walk'?end[2]-start[2]:center[2]-end[2];
-    const yaw=Math.hypot(dx,dz)>.01?Math.atan2(dx,dz)*180/Math.PI:0;
-    tracks.push(tr(a.id,'position',start,end,n),tr(a.id,'yaw',yaw));
-    spans[a.id].push({start:cursor,end:cursor+n,clip,loop:loopable.has(clip),visible,locked:protectedShot,shotId:sh.id});
+    if(sh.blocking&&Array.isArray(sh.blocking)){const mark=sh.blocking.find(o=>o.id==='actor-'+a.sourceId&&o.type==='actor');if(mark&&Number.isFinite(mark.x)&&Number.isFinite(mark.y)){start[0]=Math.max(-3.8,Math.min(3.8,(mark.x-50)*.09));start[2]=Math.max(-1.5,Math.min(1.5,(mark.y-50)*.04));}}
+    entries.push({id:a.id,visible,start,clip,explicitBlocking:!!sh.blocking});
    }
-   const c=composeCamera(cast.map(a=>midpoints.get(a.id)),sh.size,shots.length);
+   const staged=stageActors(entries.filter(e=>e.visible),n/FPS),byId=new Map(staged.map(e=>[e.id,e]));
+   for(const entry of entries){
+    const e=byId.get(entry.id)||{...entry,end:entry.start,yaw:0};
+    if(e.blocked)warnings.push(scene.title+' / '+sh.id+'：行走路径受阻，待人工调整。');
+    if(e.adjusted&&e.explicitBlocking)warnings.push(scene.title+' / '+sh.id+'：走位间距不足，已修正。');
+    positions.set(e.id,e.end);
+    tracks.push(tr(e.id,'position',e.start,e.end,n),tr(e.id,'yaw',e.yaw));
+    spans[e.id].push({start:cursor,end:cursor+n,clip:e.clip,loop:loopable.has(e.clip),visible:e.visible,locked:protectedShot,shotId:sh.id});
+   }
+   const seatIndex=staged.findIndex(e=>seated(e.clip)),close=['近景','特写'].includes(sh.size);
+   const subject=close&&seatIndex>=0?seatIndex:shots.length;
+   const c=composeCamera(staged.map(e=>e.mid),sh.size,subject);
+   if(close&&seatIndex>=0){c.position[1]-=.47;c.target[1]-=.47;}
    tracks.push(tr(cameraId,'position',c.position),tr(cameraId,'target',c.target),tr(cameraId,'focalLength',c.focalLength));
    shots.push({id:sh.id,title:scene.title+' · '+(sh.note||sh.size),size:sh.size,frames:n,cameraId,tracks,environment,locked:protectedShot});cursor+=n;
    if(shots.length>200||cursor>FPS*1800)throw Error('预演上限为200镜头、30分钟。');
