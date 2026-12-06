@@ -103,3 +103,6 @@ Reviewed actual 2799f65 screenshots: redundant top navigation, persistent icon r
 
 ### Compact review round 2
 94e7d59 failed mobile sidebar visibility check (media-query update race), not published. Actual screenshot review found two duplicate sidebar controls and excessive vertical chrome in resource page. Hide open control while desktop sidebar is open; move undo/redo to heading, reduce compact card padding, route new projects to overview. Regression now waits for drawer state and measures outer workspace rather than max-width content, keeps full hide assertion. New CI required.
+
+### Compact review round 3
+41662d7 passed run 47615701917: 48 Node tests, 21 browser checks, no errors. Reviewed actual screenshots from artifact 15973276364. Further candidate changes preserve 16:9 preview framing across dock layouts, remove duplicated actor name, add actionable cut empty state, apply trim/caption as one validated change, refresh preview after add/edit/reconnect. Expanded browser acceptance with FFmpeg-generated synthetic video, real SRT download, reconnect and playback; no real filming claimed. Candidate remains unpublished until new tests and screenshot review.
