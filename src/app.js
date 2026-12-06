@@ -1,5 +1,5 @@
-import { openFilmQuestionnaire } from './film-questionnaire.js';
-import { renderFilmOverview } from './overview.js';
+import { openFilmQuestionnaire } from './film-questionnaire.js?v=onboarding2';
+import { renderFilmOverview } from './overview.js?v=onboarding2';
 import { example, blank, validate, schedule, csv } from './core.js';
 import { checkContinuity, isProjectDocument } from './document.js';
 import { generateCandidates, auditStory, suggestRepairs } from './story.js';
@@ -48,7 +48,7 @@ function apply(fn){history.record(project);fn();dirty=false;editing=false;invali
 function replaceProject(next){if(!confirmDirty())return false;if(project&&!confirm('替换当前工作区？请先导出需要保留的项目。'))return false;project=next;overviewShot='';history.clear();dirty=false;editing=false;editorSelection={kind:'settings',id:'',sceneId:''};invalidate();persist();changeStage('home');return true;}
 function routeCard(title,body,action='',kind=''){return '<section class="route-card '+kind+'"><div class="card-head"><h2>'+esc(title)+'</h2>'+action+'</div>'+body+'</section>';}
 function renderHome(){
- if(!project)return '<section class="welcome first-run"><h1>开始一部电影</h1><form class="prompt" data-kind="quick"><label class="sr-only" for="idea">影片主题</label><textarea id="idea" name="theme" required rows="1" placeholder="你想拍一个怎样的故事？"></textarea><div class="composer-toolbar"><button type="button" class="composer-add" data-action="composer-tools" aria-label="更多创作方式" aria-expanded="false">＋</button><span class="composer-caption" aria-hidden="true"></span><button class="primary composer-send" type="submit" aria-label="填写拍摄问卷">↑</button></div><div id="composer-tools" class="composer-menu" hidden><button type="button" data-action="demo">载入示例</button><button type="button" data-stage="demo-preview">三维预演示例</button><button type="button" data-stage="cut">本地视频剪辑</button></div></form><div class="welcome-actions">'+btn('体验示例','demo','','quiet')+'<button type="button" class="quiet" data-stage="demo-preview">试用三维预演 →</button></div></section>';
+ if(!project)return '<section class="welcome first-run"><h1>从想法到微电影</h1><p class="creation-intro">填写拍摄条件，自动生成剧本、分镜和三维预演。</p><div class="creation-flow" aria-label="创作流程"><span><b>1</b> 拍摄问卷</span><span aria-hidden="true">→</span><span><b>2</b> 自动生成</span><span aria-hidden="true">→</span><span><b>3</b> 观看预演</span></div><form class="prompt" data-kind="quick"><label class="sr-only" for="idea">影片主题</label><textarea id="idea" name="theme" rows="1" placeholder="你想拍什么？（没有想法也可以）"></textarea><div class="composer-toolbar"><button type="button" class="composer-add" data-action="composer-tools" aria-label="更多创作方式" aria-expanded="false">＋</button><span class="composer-caption" aria-hidden="true"></span><button class="primary composer-send" type="submit" aria-label="填写拍摄问卷">开始创作 →</button></div><div id="composer-tools" class="composer-menu" hidden><button type="button" data-action="demo">载入示例</button><button type="button" data-stage="demo-preview">三维预演示例</button><button type="button" data-stage="cut">本地视频剪辑</button></div></form><div class="welcome-actions">'+btn('直接填写问卷','start-new','','quiet creation-questionnaire')+''+btn('体验示例','demo','','quiet')+'<button type="button" class="quiet" data-stage="demo-preview">试用三维预演 →</button></div></section>';
  return renderFilmOverview(project,overviewShot);
 }
 function projectSettings(){return form('settings','', '<h2>影片设定</h2><div class="fields">'+field('片名','title',project.title,'text','required maxlength="100"')+field('主题','theme',project.theme)+field('预算（元）','budget',project.budget,'number','min="0" required step="0.01"')+field('成片时长（秒）','target',project.targetSeconds,'number','min="1" required')+area('拍摄日期（每行一个 YYYY-MM-DD）','days',project.days.join('\n'))+'</div><p class="muted">调整日期会按原日期迁移时间窗；已删除日期的时间窗会移除。</p>');}
@@ -213,3 +213,6 @@ document.addEventListener('change',async e=>{
  if(e.target.id==='import'&&e.target.files[0]){try{const file=e.target.files[0];if(file.size>5_000_000)throw Error('文件超过5MB');const data=JSON.parse(await file.text());if(!isProjectDocument(data))throw Error('项目格式无效');replaceProject(data);}catch(err){alert('导入失败：'+err.message);}finally{e.target.value='';}}
 });
 const initialStage=new URLSearchParams(location.search).get('stage');if(initialStage&&initialStage!=='home'&&(initialStage==='demo-preview'||initialStage==='cut'||initialStage==='boards'||(project&&stages.some(([id])=>id===initialStage))))changeStage(initialStage);else render();
+
+// Prompt once per tab session, with a permanent manual entry after dismissal.
+if(!project&&stage==='home'){let seen=false;try{seen=sessionStorage.getItem(KEY+':onboarding-v2')==='1';sessionStorage.setItem(KEY+':onboarding-v2','1');}catch{}if(!seen)openFilmQuestionnaire({onGenerate:replaceProject});}
