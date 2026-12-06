@@ -7,10 +7,10 @@ function setButton(button,expanded,label){button.setAttribute('aria-expanded',St
 if($('nav-toggle')){
  const button=$('nav-toggle'),sidebar=$('studio-sidebar'),scrim=$('sidebar-scrim'),mobile=matchMedia('(max-width: 820px)');
  let openMobile=false;
- function update(){const expanded=mobile.matches?openMobile:saved.nav!==false;root.classList.toggle('nav-collapsed',!expanded);root.classList.toggle('mobile-drawer',mobile.matches&&expanded);sidebar.inert=!expanded;sidebar.setAttribute('aria-hidden',String(!expanded));scrim.hidden=!mobile.matches||!expanded;setButton(button,expanded,'侧边栏');}
+ function update(){const expanded=mobile.matches?openMobile:saved.nav!==false;root.classList.toggle('nav-collapsed',!expanded);root.classList.toggle('mobile-drawer',mobile.matches&&expanded);sidebar.inert=!expanded;sidebar.setAttribute('aria-hidden',String(!expanded));scrim.hidden=!mobile.matches||!expanded;button.hidden=expanded&&!mobile.matches;setButton(button,expanded,'侧边栏');}
  function toggle(){if(mobile.matches)openMobile=!openMobile;else{saved.nav=saved.nav===false;persist();}update();}
  function close(){if(mobile.matches)openMobile=false;else{saved.nav=false;persist();}update();button.focus({preventScroll:true});}
- button.onclick=toggle;$('sidebar-close').onclick=close;scrim.onclick=close;
+ button.onclick=()=>{toggle();if(!mobile.matches&&saved.nav!==false)$('sidebar-close').focus({preventScroll:true});};$('sidebar-close').onclick=close;scrim.onclick=close;
  mobile.addEventListener('change',()=>{openMobile=false;update();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('mobile-drawer')&&!document.querySelector('dialog[open]'))close();});
  sidebar.addEventListener('click',e=>{if(mobile.matches&&e.target.closest('button[data-stage],#new,#demo')){openMobile=false;update();}});update();
  function restoreFolds(){for(const el of document.querySelectorAll('details[data-fold]')){const value=saved.folds?.[el.dataset.fold];if(typeof value==='boolean'&&el.open!==value)el.open=value;}}

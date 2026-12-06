@@ -100,3 +100,6 @@
 ## Compact UX candidate
 
 Reviewed actual 2799f65 screenshots: redundant top navigation, persistent icon rail, excessive chrome and compact editor readability issues. Candidate removes duplicate header, uses ChatGPT-like full sidebar disappearance and mobile overlay, only four primary task modes, contextual secondary tools, one first-run prompt, compact typography. Candidate branch ux-compact-review only; do not deploy until CI and screenshot review. Existing data and engine retained.
+
+### Compact review round 2
+94e7d59 failed mobile sidebar visibility check (media-query update race), not published. Actual screenshot review found two duplicate sidebar controls and excessive vertical chrome in resource page. Hide open control while desktop sidebar is open; move undo/redo to heading, reduce compact card padding, route new projects to overview. Regression now waits for drawer state and measures outer workspace rather than max-width content, keeps full hide assertion. New CI required.
