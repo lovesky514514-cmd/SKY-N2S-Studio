@@ -4,7 +4,7 @@
 
 [在线工作室](https://lovesky514514-cmd.github.io/SKY-N2S-Studio/) · [独立三维验收](https://lovesky514514-cmd.github.io/SKY-N2S-Studio/3d-preview.html)
 
-`studio/` 保留经过离线交互验收的完整前端；`src/` 保留独立技术核心。在线版支持本机浏览器项目保存、三步引导、剧本生成、真实三维分镜、动画预演、拍摄管理、剪辑清单和字幕导出。三维渲染需要 WebGL2，MP4 导出需本机 FFmpeg。
+`studio/` 保留经过离线交互验收的完整前端；`src/` 保留独立技术核心。在线版支持本机浏览器项目保存、三步引导、剧本生成、真实三维分镜、动画预演、拍摄管理、剪辑清单和字幕导出。三维渲染需要 WebGL2，MP4 支持浏览器内单线程 FFmpeg.wasm 导出，无需安装或上传视频；原生 FFmpeg 仍可用于较大项目。
 
 ## 技术模块
 
@@ -34,7 +34,9 @@ python scripts/fetch_previs_assets.py
 
 ## 剪辑
 
-本机安装 FFmpeg 后：
+在线版采用 720P H.264/AAC，支持可切换的字幕轨道，浏览器导出上限为 40 个片段、96 MiB 原始素材、10 分钟成片。详见 [浏览器导出与依赖许可](docs/ffmpeg-wasm.md)。
+
+本机安装 FFmpeg 后仍可使用：
 
 ```sh
 python scripts/render_cut.py n2s-edit.json media output.mp4

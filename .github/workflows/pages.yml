@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths:
       - 'studio/**'
+      - 'tests/**'
+      - 'scripts/verify-browser-export.mjs'
+      - 'docs/ffmpeg-wasm.md'
       - '3d-preview.html'
       - 'src/**'
       - 'assets/**'
@@ -22,6 +25,7 @@ jobs:
   deploy:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -38,6 +42,25 @@ jobs:
           cp index.html 3d-preview.html pages-preview.js _site/
           cp -R studio src assets _site/
           touch _site/.nojekyll
+      - name: Package pinned single-thread FFmpeg WASM
+        run: |
+          set -euo pipefail
+          N2S_RUNTIME="$RUNNER_TEMP/n2s-runtime"
+          echo "N2S_RUNTIME=$N2S_RUNTIME" >> "$GITHUB_ENV"
+          npm install --prefix "$N2S_RUNTIME" --no-save --ignore-scripts @ffmpeg/ffmpeg@0.12.15 @ffmpeg/core@0.12.10 playwright@1.56.1
+          mkdir -p _site/studio/vendor/{ffmpeg,core}
+          cp -R "$N2S_RUNTIME/node_modules/@ffmpeg/ffmpeg/dist/esm/." _site/studio/vendor/ffmpeg/
+          cp -R "$N2S_RUNTIME/node_modules/@ffmpeg/core/dist/esm/." _site/studio/vendor/core/
+          find "$N2S_RUNTIME/node_modules/@ffmpeg/ffmpeg" -maxdepth 1 -iname 'license*' -exec cp {} _site/studio/vendor/ffmpeg/ \;
+          find "$N2S_RUNTIME/node_modules/@ffmpeg/core" -maxdepth 1 -iname 'license*' -exec cp {} _site/studio/vendor/core/ \;
+          cp docs/ffmpeg-wasm.md _site/studio/vendor/README.md
+          test -s _site/studio/vendor/ffmpeg/worker.js
+          test -s _site/studio/vendor/core/ffmpeg-core.wasm
+      - name: Real browser MP4 acceptance gate
+        run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          "$N2S_RUNTIME/node_modules/.bin/playwright" install --with-deps chromium
+          node scripts/verify-browser-export.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
