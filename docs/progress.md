@@ -76,3 +76,7 @@
 ## 官网风格与实际 Pages 体验修正
 
 用户报告已发布页面未见三维效果，旧前端评审不通过。读取 SKY Workbench README 指定官网 scientific-workbench-beta 的 index.html、assets/site.css 和 releases/4.0/index.html；采用其米白、森林绿、衬线标题、细线和非卡片化版式。首页直接使用同一个真实 WebGL 渲染器，不再要求先建项目才能发现预演。旧项目工作台移至 studio.html，旧二维机位图折叠为辅助。Pages 实际运行的是分支 Jekyll 部署；添加 .nojekyll 并同步手动部署文件列表。当前无法访问公开网站，不将 Jekyll 视为已证实的渲染失败原因。新增 Pages 子路径首页 WebGL 与工作台入口测试；新 CI 结果待核验。
+
+## 统一前端重建（用户第二次评审不通过后）
+
+依据用户要求采用 scientific-workbench-beta 官网布局、衬线标题、分隔线、页面导航和文档式侧栏，恢复旧 novel2script-ai/frontend/src/styles.css 的原始五色。四个入口统一加载 src/design.css，不再加载先前互相覆盖的 site.css/style.css/previs.css/cut.css/board-editor.css。保持旧业务模块与项目数据；三维渲染仍用真实 Three.js，分镜参数删除静态假人物缩略图，二维编辑作为辅助。新增首页/工作台/项目/分镜/粗剪截图、四页面导航与单样式回归断言。本次前端视觉验收以实际浏览器及用户评价为准，不能以单测代替。
