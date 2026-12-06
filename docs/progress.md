@@ -106,3 +106,6 @@ Reviewed actual 2799f65 screenshots: redundant top navigation, persistent icon r
 
 ### Compact review round 3
 41662d7 passed run 47615701917: 48 Node tests, 21 browser checks, no errors. Reviewed actual screenshots from artifact 15973276364. Further candidate changes preserve 16:9 preview framing across dock layouts, remove duplicated actor name, add actionable cut empty state, apply trim/caption as one validated change, refresh preview after add/edit/reconnect. Expanded browser acceptance with FFmpeg-generated synthetic video, real SRT download, reconnect and playback; no real filming claimed. Candidate remains unpublished until new tests and screenshot review.
+
+### Compact review round 4
+c081d33 run 47616395343: 48 core tests and 20 browser checks through dock and framing checks passed. New local video test blocked by missing system FFmpeg (ENOENT), not a completed video test. Explicitly install FFmpeg in CI; add blank-project browser flow to actual one-character previs, actionable first-shot entry, simplified script buttons and long-title narrow-width checks. Candidate branch remains unpublished pending validation.

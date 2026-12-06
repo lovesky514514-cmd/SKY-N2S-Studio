@@ -188,3 +188,15 @@ button,.button,.upload{transition:background .18s,border-color .18s,color .18s,b
 .cut .segment-row .actions{margin-top:2px;border-top:1px solid var(--line);padding-top:9px}
 .cut .segment-row input{font-size:13px}
 .cut .segment-row label{gap:5px}
+
+/* Long labels and constrained editor widths must not force the page wider. */
+.studio-page .object-cards .group-head{min-width:0;align-items:flex-start}
+.studio-page .object-cards .group-head h3{min-width:0;overflow-wrap:anywhere}
+.studio-page .object-cards .group-head button{flex:none;font-size:12px}
+.studio-page .project-welcome,.studio-page .card-head,.studio-page .card-metrics,.studio-page .object-row,.studio-page .object-row strong,.studio-page .object-row small,.studio-page .route-card,.studio-page .empty-state{min-width:0;overflow-wrap:anywhere}
+.studio-page .object-cards>.object-group>.muted{margin:0 0 8px;font-size:13px}
+.studio-page .route-dialog .dialog-body{min-width:0;overflow-wrap:anywhere}
+.studio-page .empty-state .primary{margin-top:4px}
+.previs-page .editor .transport{min-width:0;flex-wrap:wrap}
+.cut .media-row strong,.cut .segment-row small,.cut .cut-toolbar strong{overflow-wrap:anywhere}
+.cut .cut-toolbar>div:first-child{min-width:0}
