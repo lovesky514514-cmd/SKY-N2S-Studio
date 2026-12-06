@@ -9,7 +9,7 @@ test('blank film leads with script, not zero-stat cards',()=>{
  assert.equal(state.next.stage,'script');
  assert.equal(state.selected,undefined);
  const html=renderFilmOverview(p);
- assert.match(html,/影片工作台/);assert.match(html,/创作工具/);
+ assert.match(html,/影片工作台/);assert.match(html,/创作方向/);assert.doesNotMatch(html,/workbench-directory|workbench-tool/);
  assert.doesNotMatch(html,/0 \/ 0|NaN|dashboard-grid/);
 });
 test('example derives actual shot selection, scenes and schedule',()=>{
@@ -20,7 +20,7 @@ test('example derives actual shot selection, scenes and schedule',()=>{
  assert.equal(state.plan.status,'feasible');
  const html=renderFilmOverview(p,'sh3');
  assert.match(html,/film-preview\.html/);
- assert.match(html,/校园长椅/);
+ assert.match(html,/校园长椅/);assert.match(html,/<details class="film-extra panel">/);assert.doesNotMatch(html,/workbench-directory/);
 });
 test('saved blocking and completion remain read-only and escaped',()=>{
  const p=example();
