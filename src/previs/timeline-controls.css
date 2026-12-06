@@ -1,0 +1,12 @@
+/* Scoped to the existing three-dimensional editor; no storyboard layout changes. */
+.previs-page .motion-tools #timeline-action{min-width:104px;max-width:144px}
+.previs-page .motion-tools #motion-range{font-size:11px;color:#64748b;min-width:66px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.previs-page .lane.ruler{position:relative;touch-action:none;cursor:ew-resize;display:block}
+.previs-page .lane.ruler>span{position:absolute;top:0;transform:translateX(-50%);font-size:10px;white-space:nowrap;pointer-events:none}
+.previs-page .lane.ruler>span:first-child{transform:none}
+.previs-page .lane.ruler>.ruler-end{transform:translateX(-100%)}
+.previs-page .lane .playhead{pointer-events:none;z-index:3}
+.previs-page .clip.motion.motion-selected{outline:2px solid #052659;outline-offset:-2px;background:#d0e6f7;color:#052659}
+.previs-page .clip.motion.motion-hidden{opacity:.45}
+.previs-page .clip.motion.motion-locked{border-style:dashed}
+.previs-page .track-active .track-name{color:#052659;font-weight:650}
