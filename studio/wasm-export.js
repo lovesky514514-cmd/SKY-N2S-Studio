@@ -32,7 +32,7 @@ export async function exportMp4(clips,files,{signal,onProgress=()=>{},createEngi
  signal?.addEventListener('abort',cancel,{once:true});
  let phase='',index=0,lastLog='';
  const report=(value,message)=>{stopped(signal);onProgress(value,message);};
- const onLog=({message})=>{lastLog=String(message).slice(-500);};
+ const onLog=({message})=>{lastLog=(lastLog+'\n'+String(message)).trim().slice(-900);};
  const onEncode=({time})=>{
   if(phase!=='encode'||signal?.aborted||!Number.isFinite(time))return;
   const duration=clips[index].out-clips[index].in;
@@ -48,12 +48,23 @@ export async function exportMp4(clips,files,{signal,onProgress=()=>{},createEngi
    const c=clips[index];phase='probe';report(Math.floor(5+85*index/clips.length),'检查素材 '+(index+1)+' / '+clips.length);
    const bytes=new Uint8Array(await files.get(c.assetId).arrayBuffer());stopped(signal);
    await ff.writeFile('input.media',bytes);
-   const result=await ff.ffprobe(['-v','error','-show_streams','-show_format','-of','json','input.media','-o','probe.json']);
-   stopped(signal);if(result!==0)throw Error('无法读取视频轨道');
-   const raw=await ff.readFile('probe.json','utf8');
-   const probe=JSON.parse(typeof raw==='string'?raw:new TextDecoder().decode(raw));
-   await ff.deleteFile('probe.json');
-   if(!probe.streams?.some(s=>s.codec_type==='video'))throw Error('素材不含视频轨道');
+   const probePath='probe-'+index+'.json';
+   lastLog='';
+   const result=await ff.ffprobe(['-v','error','-show_streams','-show_format','-of','json','input.media','-o',probePath]);
+   stopped(signal);
+   // core 0.12.10 may return -1 on success (upstream issue #817).
+   // 仅接受本次生成且结构有效的探测结果，不忽略真实失败。
+   const failure=()=>Error('无法读取视频轨道（FFprobe '+result+'）'+(lastLog?'：'+lastLog:''));
+   if(result!==0&&result!==-1)throw failure();
+   let probe;
+   try{
+    const raw=await ff.readFile(probePath,'utf8');
+    probe=JSON.parse(typeof raw==='string'?raw:new TextDecoder().decode(raw));
+   }catch{throw failure();}
+   await ff.deleteFile(probePath);
+   stopped(signal);
+   if(!Array.isArray(probe?.streams)||!probe.format||probe.error)throw failure();
+   if(!probe.streams.some(s=>s.codec_type==='video'&&s.disposition?.attached_pic!==1))throw Error('素材不含视频轨道');
    const duration=Number(probe.format?.duration);
    if(Number.isFinite(duration)&&c.out>duration+.1)throw Error('剪切点超出原始素材时长');
    phase='encode';await execute(segmentArgs(c,probe.streams.some(s=>s.codec_type==='audio'),path(index)));

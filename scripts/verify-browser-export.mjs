@@ -36,8 +36,17 @@ try{
  await page.getByLabel('字幕',{exact:true}).fill('你好，N2S');
  await page.getByLabel('字幕',{exact:true}).press('Tab');
  await page.getByRole('button',{name:'导出 MP4',exact:true}).click();
- try{await page.getByRole('link',{name:'下载 MP4',exact:true}).waitFor({timeout:180000});}
- catch(e){throw Error('Browser export did not complete: '+await page.locator('#cutstatus').textContent(),{cause:e});}
+ // Fail immediately on a terminal export error, rather than waiting for the download link.
+ try{
+  await page.waitForFunction(()=>{
+   const status=document.querySelector('#cutstatus')?.textContent||'';
+   const link=document.querySelector('#cut-download');
+   return status.startsWith('导出失败')||status==='已取消导出'||(link&&!link.hidden&&link.hasAttribute('href'));
+  },null,{timeout:180000});
+ }catch(e){throw Error('Browser export timed out: '+await page.locator('#cutstatus').textContent(),{cause:e});}
+ const status=await page.locator('#cutstatus').textContent();
+ assert.ok(status.startsWith('导出完成'),'Browser export failed: '+status);
+ await page.getByRole('link',{name:'下载 MP4',exact:true}).waitFor({timeout:5000});
  const downloadPromise=page.waitForEvent('download');
  await page.getByRole('link',{name:'下载 MP4',exact:true}).click();
  await (await downloadPromise).saveAs(out);
