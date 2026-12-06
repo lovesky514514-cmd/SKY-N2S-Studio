@@ -118,3 +118,6 @@ User reported navigation remained visually fragmented after 52acc10. Source insp
 
 ### ChatGPT-inspired shell revision
 Public ChatGPT interface references and Help Center sidebar/search documentation reviewed. Implemented independently with N2S identity: white canvas, quiet gray sidebar, centered composer, plus menu, arrow submit, local project/tool search (Ctrl/Cmd+K), neutral embedded editor chrome. No fake chat, login or AI function. Approximate visual reference, not pixel-exact access to user's live UI. Candidate only pending browser and visual QA.
+
+### Reference fidelity pass
+25f09a4 passed 48 core and 23 browser checks (run 47619164309); inspected actual homepage/dashboard/boards screenshots. Removed unavailable navigation from the empty homepage, changed duplicate workspace dropdown into contextual project tools, refined typography and compact neutral sidebar, added multiline composer with Enter/Shift+Enter, outside-click and Escape close. Updated screenshot timing to wait for real WebGL readiness. Public reference: OpenAI Help Center search and public screenshots; no direct pixel inspection of private live ChatGPT DOM. Candidate pending new CI.
