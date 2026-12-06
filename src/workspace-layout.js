@@ -14,18 +14,40 @@ if($('nav-toggle')){
  const host=$('main');new MutationObserver(restoreFolds).observe(host,{childList:true,subtree:true});restoreFolds();
 }
 if($('shots-toggle')){
- const embedded=new URLSearchParams(location.search).get('embed')==='1';
- const scope=embedded?'embedded':'previs';
- const state={shots:true,properties:true,tracks:true,...saved[scope]};let previous=null;
+ const embedded=new URLSearchParams(location.search).get('embed')==='1',scope=embedded?'embedded':'previs';
+ const defaults={shots:true,properties:true,tracks:true,shotWidth:184,propertyWidth:244,trackHeight:250,pinned:false};
+ const state={...defaults,...saved[scope]};let previous=null;
  const panels=[['shots','shots-panel','镜头'],['properties','properties-panel','属性'],['tracks','track-content','动作轨']];
+ const editor=$('main');
+ const clamp=(n,a,b)=>Math.max(a,Math.min(b,Number.isFinite(n)?n:a));
+ function dimensions(){
+  const w=editor.clientWidth,h=editor.clientHeight;
+  const max=Math.max(126,Math.min(380,Math.floor((w-360)/2)));
+  editor.style.setProperty('--dock-left',state.shots===false?'0px':clamp(state.shotWidth,126,max)+'px');
+  editor.style.setProperty('--dock-right',state.properties===false?'0px':clamp(state.propertyWidth,126,max)+'px');
+  editor.style.setProperty('--dock-bottom',state.tracks===false?'78px':clamp(state.trackHeight,190,Math.max(190,Math.floor(h*.58)))+'px');
+ }
  function apply(){
-  for(const [name,id,label] of panels){const on=state[name]!==false;$ (id).hidden=!on;root.classList.toggle('hide-'+name,!on);setButton($(name+'-toggle'),on,label);}
+  for(const [name,id,label] of panels){const on=state[name]!==false;$(id).hidden=!on;root.classList.toggle('hide-'+name,!on);setButton($(name+'-toggle'),on,label);}
+  $('edge-shots').hidden=state.shots!==false;$('edge-properties').hidden=state.properties!==false;
+  $('resize-shots').hidden=state.shots===false;$('resize-properties').hidden=state.properties===false;$('resize-tracks').hidden=state.tracks===false;
+  $('pin-properties').setAttribute('aria-pressed',String(!!state.pinned));
+  $('pin-properties').title=state.pinned?'取消固定属性面板':'固定属性面板';
   $('focus-toggle').setAttribute('aria-pressed',String(state.shots===false&&state.properties===false));
-  $('focus-toggle').title=state.shots===false&&state.properties===false?'退出专注预览':'专注预览';
-  $('focus-toggle').setAttribute('aria-label',$('focus-toggle').title);
-  saved[scope]={...state};persist();
+  $('focus-toggle').title=state.shots===false&&state.properties===false?'退出专注预览':'专注预览';$('focus-toggle').setAttribute('aria-label',$('focus-toggle').title);
+  dimensions();saved[scope]={...state};persist();
  }
  for(const [name] of panels)$(name+'-toggle').onclick=()=>{previous=null;state[name]=state[name]===false;apply();};
+ $('edge-shots').onclick=()=>{state.shots=true;apply();};$('edge-properties').onclick=()=>{state.properties=true;apply();};
+ $('pin-properties').onclick=()=>{state.pinned=!state.pinned;apply();};
  $('focus-toggle').onclick=()=>{if(state.shots===false&&state.properties===false){Object.assign(state,previous||{shots:true,properties:true});previous=null;}else{previous={shots:state.shots,properties:state.properties};state.shots=state.properties=false;}apply();};
- apply();
+ $('layout-reset').onclick=()=>{Object.assign(state,defaults);previous=null;apply();};
+ function resize(id,prop,axis,direction){const el=$(id);
+  function change(value){state[prop]=clamp(value,prop==='trackHeight'?190:126,prop==='trackHeight'?520:380);dimensions();el.setAttribute('aria-valuenow',String(Math.round(state[prop])));}
+  el.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();const start=axis==='x'?e.clientX:e.clientY,initial=state[prop];el.setPointerCapture(e.pointerId);root.classList.add('resizing-docks');const move=ev=>change(initial+direction*((axis==='x'?ev.clientX:ev.clientY)-start));const end=()=>{el.removeEventListener('pointermove',move);root.classList.remove('resizing-docks');apply();};el.addEventListener('pointermove',move);el.addEventListener('pointerup',end,{once:true});el.addEventListener('pointercancel',end,{once:true});});
+  el.addEventListener('keydown',e=>{const sign=({ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1})[e.key];if(!sign)return;e.preventDefault();change(state[prop]+sign*direction*16);apply();});
+ }
+ resize('resize-shots','shotWidth','x',1);resize('resize-properties','propertyWidth','x',-1);resize('resize-tracks','trackHeight','y',-1);
+ window.addEventListener('n2s-inspect',()=>{if(state.properties===false&&state.pinned){state.properties=true;apply();}});
+ new ResizeObserver(dimensions).observe(editor);apply();
 }
