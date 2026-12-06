@@ -109,3 +109,6 @@ Reviewed actual 2799f65 screenshots: redundant top navigation, persistent icon r
 
 ### Compact review round 4
 c081d33 run 47616395343: 48 core tests and 20 browser checks through dock and framing checks passed. New local video test blocked by missing system FFmpeg (ENOENT), not a completed video test. Explicitly install FFmpeg in CI; add blank-project browser flow to actual one-character previs, actionable first-shot entry, simplified script buttons and long-title narrow-width checks. Candidate branch remains unpublished pending validation.
+
+### Compact review round 5
+6a257f0 passed run 47616832385: 48/48 Node and 23 browser checks, no runtime errors. Actual screenshot new-project-previs.png exposed long scene title expanding the viewport over the property dock, despite whole-document overflow passing. Clamp names in thumbnails and inspector, constrain toolbar grid min-content, position canvas within isolated viewport, add explicit center/viewport/canvas/inspector rectangle assertions. Review new screenshots before promotion.
