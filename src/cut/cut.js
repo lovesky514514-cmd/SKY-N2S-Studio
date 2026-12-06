@@ -1,8 +1,8 @@
 import {compileEdit,subtitles,editManifest,locateClip} from './model.js';
 const $=id=>document.getElementById(id),key='sky-n2s-studio:v1',v=$('video');
 let project;try{project=JSON.parse(localStorage.getItem(key)||'null');}catch{}
-const signature=JSON.stringify([project?.title??'独立粗剪',project?.scenes?.map(s=>s.id)??[]]);
-const storage=key+':cut:'+signature;
+const projectId=localStorage.getItem('sky-n2s-studio:active-project:v1')||'';const signature=JSON.stringify([project?.title??'独立粗剪',project?.scenes?.map(s=>s.id)??[]]);
+const legacyStorage=key+':cut:'+signature;const storage=projectId&&projectId!=='legacy'?key+':cut:project:'+projectId:legacyStorage;
 let data={assets:[],segments:[]};try{const saved=JSON.parse(localStorage.getItem(storage)||'null');if(saved&&Array.isArray(saved.assets)&&Array.isArray(saved.segments)){compileEdit(saved.segments,saved.assets);data=saved;}}catch{}
 const urls=new Map();let playing=false,active=null,run=0,selected=null,playhead=0,zoom=1;const embedded=new URLSearchParams(location.search).get('embed')==='1';if(embedded)document.body.classList.add('embed');
 for(const [toggle,panel,cls] of [['cut-library-toggle','cut-library','hide-cut-library'],['cut-inspector-toggle','cut-inspector','hide-cut-inspector']]){$(toggle).onclick=()=>{const hidden=!$(panel).hidden;$(panel).hidden=hidden;document.body.classList.toggle(cls,hidden);$(toggle).setAttribute('aria-expanded',String(!hidden));};}
