@@ -112,3 +112,6 @@ c081d33 run 47616395343: 48 core tests and 20 browser checks through dock and fr
 
 ### Compact review round 5
 6a257f0 passed run 47616832385: 48/48 Node and 23 browser checks, no runtime errors. Actual screenshot new-project-previs.png exposed long scene title expanding the viewport over the property dock, despite whole-document overflow passing. Clamp names in thumbnails and inspector, constrain toolbar grid min-content, position canvas within isolated viewport, add explicit center/viewport/canvas/inspector rectangle assertions. Review new screenshots before promotion.
+
+### Single navigation shell
+User reported navigation remained visually fragmented after 52acc10. Source inspection confirmed index/previs/cut still had separate legacy headers; the previous test explicitly permitted this inconsistency. Canonical public shell is now studio.html, with index and legacy editor URLs redirecting to the corresponding workspace; internal editor documents no longer contain product navigation. The demo and independent cut are accessible inside the same shell without creating or overwriting a project. New regression verifies all public routes converge and the same header/sidebar DOM and geometry survive mode switches. Existing preview and cut engines preserved. Candidate only until real CI/visual review.
