@@ -11,7 +11,7 @@ export function storyboardPlan(data,lenses=new Map(),preferred=new Map()){
   const lens=lenses.get(clip.id)??frame.objects[frame.cameraId].focalLength;
   const states=actors.map(a=>spanAt(spans[a.id],frame.frame,sequence.fps));
   // Include the actual sampled camera, character transforms and blend state.
-  const key=JSON.stringify(['storyboard-v1',actors,frame.objects,lens,clip.environment,states,sequence.fps]);
+  const key=JSON.stringify(['storyboard-v2',actors,frame.objects,frame.motionDistance,lens,clip.environment,states,sequence.fps]);
   return {id:clip.id,frame,lens,environment:clip.environment,key};
  });
 }
@@ -21,7 +21,7 @@ export async function renderStoryboard(data,items,{canvas,create,onImage=()=>{},
  if(!items.length||!shouldContinue())return;
  const factory=create??(await import('./renderer.js')).createPreview;
  if(!shouldContinue())return;
- const viewer=await factory(canvas,Object.keys(ACTIONS),data.actors,{width:576,height:324,pixelRatio:1});
+ const viewer=await factory(canvas,Object.keys(ACTIONS),data.actors,{width:768,height:432,pixelRatio:1});
  try{
   for(const item of items){
    if(!shouldContinue())break;

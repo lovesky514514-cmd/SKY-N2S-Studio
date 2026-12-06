@@ -32,7 +32,7 @@ export function compileProject(project){
   for(const sh of scene.shots){
    const n=Math.round(Number(sh.seconds)*FPS);
    if(!Number.isSafeInteger(n)||n<1||n>FPS*600)throw Error('镜头时长需在1帧至600秒之间。');
-   const cameraId='camera-'+shots.length,tracks=[];const environment=sceneKind(project.resources?.find(r=>r.id===scene.locationId)?.name||scene.title);
+   const cameraId='camera-'+shots.length,tracks=[],midpoints=new Map();const environment=sceneKind(project.resources?.find(r=>r.id===scene.locationId)?.name||scene.title);
    const text=String(sh.note||'').trim()||String(scene.action||'');
    const guess=identifyAction(text);
    const explicit=Array.isArray(sh.motions)?sh.motions.filter(m=>m&&cast.some(a=>a.sourceId===m.characterId)&&Object.hasOwn(ACTIONS,m.clip)):[];
@@ -48,12 +48,15 @@ export function compileProject(project){
     if(!assigned.has(a.sourceId)&&!subject&&visible&&guess.clip!=='idle-a')warnings.push(scene.title+' / '+sh.id+' / '+a.name+'：动作主体待确认。');
     if(sh.blocking&&Array.isArray(sh.blocking)){const mark=sh.blocking.find(o=>o.id==='actor-'+a.sourceId&&o.type==='actor');if(mark&&Number.isFinite(mark.x)&&Number.isFinite(mark.y)){start[0]=Math.max(-3.8,Math.min(3.8,(mark.x-50)*.075));start[2]=Math.max(-1.5,Math.min(1.5,(mark.y-50)*.04));end[0]=start[0];end[2]=start[2];}}
     if(clip==='walk')end[0]=Math.max(-3,Math.min(3,start[0]+Math.min(1.4,n/FPS*.35)));
-    positions.set(a.id,end);
-    tracks.push(tr(a.id,'position',start,end,n),tr(a.id,'yaw',clip==='walk'?90:(a===cast[0]?90:-90)));
+    positions.set(a.id,end);midpoints.set(a.id,start.map((v,i)=>(v+end[i])/2));
+    const peers=cast.filter(other=>other.id!==a.id),center=peers.length?peers.reduce((p,b)=>{const q=positions.get(b.id);return [p[0]+q[0]/peers.length,0,p[2]+q[2]/peers.length]},[0,0,0]):[end[0]+.3,0,end[2]+1];
+    const dx=clip==='walk'?end[0]-start[0]:center[0]-end[0],dz=clip==='walk'?end[2]-start[2]:center[2]-end[2];
+    const yaw=Math.hypot(dx,dz)>.01?Math.atan2(dx,dz)*180/Math.PI:0;
+    tracks.push(tr(a.id,'position',start,end,n),tr(a.id,'yaw',yaw));
     spans[a.id].push({start:cursor,end:cursor+n,clip,loop:loopable.has(clip),visible,locked:protectedShot,shotId:sh.id});
    }
-   const c=composeCamera(cast.map(a=>positions.get(a.id)),sh.size,shots.length);
-   tracks.push(tr(cameraId,'position',c.position,[c.position[0],c.position[1],c.position[2]-.2],n),tr(cameraId,'target',c.target),tr(cameraId,'focalLength',c.focalLength));
+   const c=composeCamera(cast.map(a=>midpoints.get(a.id)),sh.size,shots.length);
+   tracks.push(tr(cameraId,'position',c.position),tr(cameraId,'target',c.target),tr(cameraId,'focalLength',c.focalLength));
    shots.push({id:sh.id,title:scene.title+' · '+(sh.note||sh.size),size:sh.size,frames:n,cameraId,tracks,environment,locked:protectedShot});cursor+=n;
    if(shots.length>200||cursor>FPS*1800)throw Error('预演上限为200镜头、30分钟。');
   }

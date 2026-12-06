@@ -1,14 +1,23 @@
 import {sampleTrack,validateTrack} from './timeline.js';
 const vec=v=>Array.isArray(v)&&v.length===3&&v.every(n=>Number.isFinite(n)&&Math.abs(n)<=40);
 const clone=v=>JSON.parse(JSON.stringify(v));
+// Keep the camera on one side of the dialogue axis and frame real subject height.
 export function composeCamera(positions,size,index=0){
- const pts=positions.length?positions:[[0,0,0]],center=pts.reduce((n,p)=>n+p[0],0)/pts.length;
- const lens=({'远景':24,'全景':28,'中景':40,'近景':55,'特写':70})[size]||35;
- if(pts.length===2&&lens>=40){
-  const subject=pts[index%2],other=pts[1-index%2],side=Math.sign(other[0]-subject[0])||1;
-  return {position:[other[0]+side*.8,1.65,2.8],target:[subject[0],1.35,subject[2]],focalLength:lens,style:index%2?'反打':'正打'};
- }
- return {position:[center+.6,1.85,Math.max(pts.length*1.5,lens>=55?3.8:6)],target:[center,lens>=55?1.4:1,0],focalLength:lens,style:'主镜头'};
+ const pts=positions.length?positions:[[0,0,0]];
+ const center=[0,0,0];for(const p of pts){center[0]+=p[0]/pts.length;center[2]+=p[2]/pts.length;}
+ const kind=size==='双人中景'?'中景':size;
+ const lens=({'远景':24,'全景':28,'中景':40,'近景':55,'特写':70})[kind]||35;
+ const height=({'远景':3.7,'全景':2.35,'中景':1.28,'近景':.86,'特写':.50})[kind]||2;
+ const targetY=({'远景':.98,'全景':.96,'中景':1.23,'近景':1.45,'特写':1.55})[kind]||1.05;
+ const solo=pts.length===1||lens>=55;
+ const subject=solo?pts[index%pts.length]:center;
+ const target=[subject[0],targetY,subject[2]];
+ const span=Math.max(0,...pts.map(p=>Math.hypot(p[0]-center[0],p[2]-center[2])))*2;
+ const distance=Math.max(1.1,height*lens*16/9/36,solo?0:(span+.95)*lens/36);
+ let nx=.12,nz=1;
+ if(pts.length===2){const dx=pts[1][0]-pts[0][0],dz=pts[1][2]-pts[0][2],norm=Math.hypot(dx,dz);if(norm>.01){const sign=dx<0?-1:1;nx=-dz/norm*sign;nz=dx/norm*sign;if(solo){const other=pts[1-index%2];nx+=(other[0]-subject[0])/norm*.40;nz+=(other[2]-subject[2])/norm*.40;}}}
+ const norm=Math.hypot(nx,nz)||1;
+ return {position:[target[0]+nx/norm*distance,targetY+(lens>=55?.08:.25),target[2]+nz/norm*distance],target,focalLength:lens,style:pts.length===2&&solo?(index%2?'反打':'正打'):'主镜头'};
 }
 export function cameraKeys(shot,map){return map.get(shot.id)||shot.tracks.filter(t=>t.objectId===shot.cameraId).map(clone);}
 export function setCameraKey(shot,map,frame,property,value){

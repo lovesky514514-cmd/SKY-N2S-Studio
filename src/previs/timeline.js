@@ -1,3 +1,4 @@
+import {pathDistance} from './locomotion.js';
 // Independent frame-based previs experiment. See docs/previs-redesign.md.
 const clone=x=>JSON.parse(JSON.stringify(x));
 const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
@@ -37,9 +38,9 @@ export function evaluateFrame(seq,frame){
  if(!finite(frame))throw Error('Invalid time');
  const f=clamp(Math.floor(frame),0,seq.totalFrames-1);
  const clip=seq.clips.find(c=>f>=c.start&&f<c.end),localFrame=f-clip.start;
- const objects=Object.create(null);
- for(const tr of clip.tracks){objects[tr.objectId]??=Object.create(null);objects[tr.objectId][tr.property]=sampleTrack(tr,localFrame);}
- return {frame:f,seconds:f/seq.fps,shotId:clip.id,cameraId:clip.cameraId,localFrame,objects};
+ const objects=Object.create(null),motionDistance=Object.create(null);
+ for(const tr of clip.tracks){objects[tr.objectId]??=Object.create(null);objects[tr.objectId][tr.property]=sampleTrack(tr,localFrame);if(tr.property==='position'&&tr.objectId!==clip.cameraId)motionDistance[tr.objectId]=pathDistance(tr,0,localFrame,sampleTrack);}
+ return {frame:f,seconds:f/seq.fps,shotId:clip.id,cameraId:clip.cameraId,localFrame,objects,motionDistance};
 }
 export function createClock(seq,{now=()=>performance.now()}={}){
  let playing=false,baseFrame=0,baseTime=0;
