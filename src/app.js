@@ -1,4 +1,4 @@
-import { openFilmQuestionnaire } from './film-questionnaire.js?v=onboarding2';
+import { openFilmQuestionnaire } from './film-questionnaire.js?v=onboarding3';
 import { renderFilmOverview } from './overview.js?v=onboarding2';
 import { example, blank, validate, schedule, csv } from './core.js';
 import { checkContinuity, isProjectDocument } from './document.js';
