@@ -1,5 +1,5 @@
 import { blank } from './core.js';
-import { defaultBlocking } from './board-editor.js';
+import { defaultBlocking } from './blocking.js';
 
 // Tiny conditional categorical language model: learn token-transition counts from
 // an original, embedded corpus of short-film beats. Tokens are semantic clauses,

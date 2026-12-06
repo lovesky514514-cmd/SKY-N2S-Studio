@@ -1,11 +1,10 @@
 {
-  "name": "sky-n2s-studio",
+  "name": "sky-n2s-core",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "dev": "python -m http.server 5173",
-    "check": "node --check src/core.js && node --check src/app.js"
+    "check": "node --check src/core.js && node --check src/film-generator.js && node --check src/previs/renderer.js && node --test"
   }
 }

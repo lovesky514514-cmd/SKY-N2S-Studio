@@ -5,7 +5,7 @@ const list=(v,f)=>Array.isArray(v)&&v.every(f);
 const num=Number.isFinite;
 const id=o=>obj(o)&&str(o.id)&&o.id.length>0;
 const validDate=d=>str(d)&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&!Number.isNaN(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;
-import {validBlocking} from './board-editor.js';
+import {validBlocking} from './blocking.js';
 import {ACTIONS} from './previs/demo.js';
 const shot=s=>id(s)&&str(s.size)&&num(s.seconds)&&num(s.minutes)&&list(s.resourceIds,str)&&str(s.note)&&(s.continuityIn===undefined||str(s.continuityIn))&&(s.continuityOut===undefined||str(s.continuityOut))&&(s.jump===undefined||typeof s.jump==='boolean')&&(s.locked===undefined||typeof s.locked==='boolean')&&(s.blocking===undefined||validBlocking(s.blocking))&&(s.motions===undefined||(list(s.motions,m=>obj(m)&&str(m.characterId)&&Object.hasOwn(ACTIONS,m.clip))&&s.motions.length<=6&&new Set(s.motions.map(m=>m.characterId)).size===s.motions.length));
 export function isProjectDocument(p){
