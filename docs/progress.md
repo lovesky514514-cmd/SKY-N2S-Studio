@@ -115,3 +115,6 @@ c081d33 run 47616395343: 48 core tests and 20 browser checks through dock and fr
 
 ### Single navigation shell
 User reported navigation remained visually fragmented after 52acc10. Source inspection confirmed index/previs/cut still had separate legacy headers; the previous test explicitly permitted this inconsistency. Canonical public shell is now studio.html, with index and legacy editor URLs redirecting to the corresponding workspace; internal editor documents no longer contain product navigation. The demo and independent cut are accessible inside the same shell without creating or overwriting a project. New regression verifies all public routes converge and the same header/sidebar DOM and geometry survive mode switches. Existing preview and cut engines preserved. Candidate only until real CI/visual review.
+
+### ChatGPT-inspired shell revision
+Public ChatGPT interface references and Help Center sidebar/search documentation reviewed. Implemented independently with N2S identity: white canvas, quiet gray sidebar, centered composer, plus menu, arrow submit, local project/tool search (Ctrl/Cmd+K), neutral embedded editor chrome. No fake chat, login or AI function. Approximate visual reference, not pixel-exact access to user's live UI. Candidate only pending browser and visual QA.

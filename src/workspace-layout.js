@@ -55,3 +55,15 @@ if($('shots-toggle')){
  window.addEventListener('n2s-inspect',()=>{if(state.properties===false&&state.pinned){state.properties=true;apply();}});
  new ResizeObserver(dimensions).observe(editor);apply();
 }
+
+if($('workspace-menu-toggle')){
+ const toggle=$('workspace-menu-toggle'),menu=$('workspace-menu');
+ const close=()=>{menu.hidden=true;toggle.setAttribute('aria-expanded','false');};
+ toggle.onclick=()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden));};
+ document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!toggle.contains(e.target))close();else if(e.target.closest('#workspace-menu button'))close();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+ const dialog=$('search-dialog'),query=$('search-query'),results=$('search-results');
+ function renderSearch(){const term=query.value.trim().toLowerCase(),items=[['home','概览'],['script','剧本'],['boards','三维预演'],['cut','影片剪辑'],['resources','影片与资源'],['create','故事创作'],['plan','拍摄计划'],['tasks','拍摄清单'],['assets','素材登记']];const current=$('project-name').textContent.trim(),hasProject=!$('project-name').disabled;if(hasProject&&current)items.unshift(['home',current]);results.replaceChildren();for(const [stage,label] of items){if(term&&!label.toLowerCase().includes(term))continue;const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.stage=stage;b.disabled=!hasProject&&!['home','boards','cut'].includes(stage);b.onclick=()=>dialog.close();results.append(b);}if(!results.children.length){const p=document.createElement('p');p.textContent='没有匹配的项目或工具';results.append(p);}}
+ function openSearch(){if(dialog.open)return;query.value='';renderSearch();dialog.showModal();query.focus();}
+ $('project-search').onclick=openSearch;$('search-close').onclick=()=>dialog.close();query.oninput=renderSearch;document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!document.querySelector('dialog[open]:not(#search-dialog)')){e.preventDefault();openSearch();}});
+}
