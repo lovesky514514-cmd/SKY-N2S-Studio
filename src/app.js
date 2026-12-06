@@ -1,5 +1,5 @@
-import { openFilmQuestionnaire } from './film-questionnaire.js?v=onboarding3';
-import { renderFilmOverview } from './overview.js?v=onboarding2';
+import { openFilmQuestionnaire } from './film-questionnaire.js?v=route-guide4';
+import { renderFilmOverview } from './overview.js?v=route-guide4';
 import { example, blank, validate, schedule, csv } from './core.js';
 import { checkContinuity, isProjectDocument } from './document.js';
 import { generateCandidates, auditStory, suggestRepairs } from './story.js';
@@ -215,4 +215,4 @@ document.addEventListener('change',async e=>{
 const initialStage=new URLSearchParams(location.search).get('stage');if(initialStage&&initialStage!=='home'&&(initialStage==='demo-preview'||initialStage==='cut'||initialStage==='boards'||(project&&stages.some(([id])=>id===initialStage))))changeStage(initialStage);else render();
 
 // Prompt once per tab session, with a permanent manual entry after dismissal.
-if(!project&&stage==='home'){let seen=false;try{seen=sessionStorage.getItem(KEY+':onboarding-v2')==='1';sessionStorage.setItem(KEY+':onboarding-v2','1');}catch{}if(!seen)openFilmQuestionnaire({onGenerate:replaceProject});}
+if(stage==='home'){let seen=false;try{seen=localStorage.getItem(KEY+':onboarding-v4')==='1';localStorage.setItem(KEY+':onboarding-v4','1');}catch{}if(!seen)openFilmQuestionnaire({project,onGenerate:replaceProject});}

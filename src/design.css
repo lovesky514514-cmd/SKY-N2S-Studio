@@ -394,3 +394,59 @@ button,.button,.upload{transition:background .18s,border-color .18s,color .18s,b
 @media(max-width:1100px){.studio-page .film-storyboard,.studio-page .film-next,.studio-page .film-details>section{padding:12px}}
 @media(max-width:820px){.studio-page .film-details{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.film-creation-guide{align-items:flex-start;flex-wrap:wrap}.film-guide-actions{flex:1;justify-content:flex-start}}
 @media(max-width:480px){.studio-page .film-details{grid-template-columns:minmax(0,1fr)}.studio-page .film-storyboard,.studio-page .film-next,.studio-page .film-details>section{padding:11px}.creation-flow{gap:6px;font-size:12px}.film-guide-actions{min-width:0}}
+
+/* SKY-Route-inspired guided questionnaire and generous functional cards. */
+.studio-page .film-questionnaire{width:min(960px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);border-radius:22px;overflow:hidden;box-shadow:0 24px 80px #02102433}
+.studio-page .film-questionnaire::backdrop{background:#02102475;backdrop-filter:blur(5px)}
+.film-questionnaire form{max-height:calc(100dvh - 34px)}
+.film-q-heading{padding:19px 28px 17px;align-items:center}
+.film-q-heading .film-q-brand{font-size:18px;color:#052659;letter-spacing:-.04em}
+.film-q-heading [data-q-close]{width:auto;height:auto;min-height:32px;background:transparent;color:#64748b;font-size:13px;border:0;padding:6px 9px;border-radius:8px}
+.film-q-layout{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:28px;padding:0 28px 24px;min-height:0;overflow:auto;align-items:stretch}
+.film-questionnaire .film-q-visual{display:flex;flex-direction:column;justify-content:space-between;min-width:0;padding:26px;background:#eaf3fc!important;border:0;border-radius:17px;color:#052659}
+.q-visual-count{font-size:12px;letter-spacing:2px;color:#5483B3;font-weight:700}
+.q-visual-content h2{font-size:clamp(24px,2.7vw,32px);line-height:1.28;font-weight:700;letter-spacing:-.055em;margin:13px 0 10px;color:#021024}
+.q-visual-content p{font-size:14px;line-height:1.7;color:#526c8b;margin:0 0 23px}
+.q-visual-art{display:grid;gap:11px}
+.q-art-card{display:flex;gap:13px;align-items:center;padding:13px;min-height:70px;background:#fff;border:1px solid #dce6f0;border-radius:13px;box-shadow:0 4px 12px #05265908;min-width:0}
+.q-art-card:nth-child(odd){margin-right:16px}.q-art-card:nth-child(even){margin-left:24px}
+.q-art-card>span{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:10px;background:#052659;color:white;font-size:12px;font-weight:650}
+.q-art-card:nth-child(2)>span{background:#5483B3}.q-art-card:nth-child(3)>span{background:#C1E8FF;color:#052659}
+.q-art-card strong,.q-art-card small{display:block;overflow-wrap:anywhere}.q-art-card strong{font-size:15px;color:#052659}.q-art-card small{font-size:12px;color:#64748b}
+.q-visual-foot{margin-top:26px;display:flex;align-items:center;gap:7px;color:#526c8b;font-size:12px}.q-model-dot{width:8px;height:8px;background:#5483B3;border-radius:50%}
+.film-questionnaire .film-q-body{padding:4px 0 0;overflow:visible;min-width:0}
+.film-questionnaire .film-q-progress{padding:0;margin:0 0 17px;gap:6px}
+.film-q-title{font-size:23px;line-height:1.35;font-weight:650;letter-spacing:-.03em;margin:0 0 10px;color:#021024}
+.film-q-body .film-q-help{font-size:13px;margin:0 0 16px}
+.q-choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+.q-choice-grid button{display:grid;gap:3px;text-align:left;justify-content:stretch;min-height:65px;padding:11px 12px;border-radius:12px;background:#f6faff;border-color:#dce6f0}
+.q-choice-grid button strong{font-size:14px;color:#052659}.q-choice-grid button small{font-size:11px;font-weight:400;color:#64748b}
+.q-choice-grid button[aria-pressed=true],.film-q-picks button[aria-pressed=true]{background:#eaf3fc;border-color:#5483B3;box-shadow:inset 0 0 0 1px #5483B3}
+.film-q-picks{margin:0 0 12px;gap:8px}.film-q-picks button{min-height:34px;padding:6px 12px;border-radius:9px}
+.film-questionnaire .film-q-field{font-size:13px;margin-bottom:12px}
+.film-questionnaire .film-q-field input,.film-questionnaire .film-q-field textarea,.film-questionnaire .film-q-field select{background:#f9fbfe;border-radius:10px;min-height:40px}
+.film-questionnaire .q-optional{border:1px solid #dce6f0;border-radius:10px;padding:9px 12px;margin:12px 0}.q-optional summary{cursor:pointer;color:#5483B3;font-size:13px}.q-optional[open] summary{margin-bottom:12px}
+.q-result-summary{display:grid;gap:6px;padding:15px;background:#eaf3fc;border-radius:12px;color:#052659}.q-result-summary small{font-size:12px}
+.film-questionnaire .film-q-footer{padding:16px 28px;border-top:1px solid #dce6f0;justify-content:space-between;align-items:center;flex:none}
+.q-footer-actions{display:flex;gap:10px;align-items:center}.q-footer-actions button{min-width:100px;min-height:40px;border-radius:10px}
+.film-questionnaire .film-q-error{padding:0;margin:10px 0 0}
+.q-enter .q-art-card{animation:q-card-enter .25s ease-out both}.q-enter .q-art-card:nth-child(2){animation-delay:.06s}.q-enter .q-art-card:nth-child(3){animation-delay:.12s}
+@keyframes q-card-enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.studio-page:has(.film-overview) .shell .content-column{max-width:1320px}
+.studio-page .film-overview{gap:20px}
+.studio-page .film-workspace{grid-template-columns:minmax(0,1.65fr) minmax(240px,1fr);gap:20px}
+.studio-page .film-storyboard,.studio-page .film-next,.studio-page .film-details>section{border-radius:22px;padding:23px;box-shadow:none;border-color:#dce6f0}
+.studio-page .overview-section-head{margin-bottom:16px;min-height:32px}.studio-page .overview-section-head h2{font-size:18px;font-weight:700;letter-spacing:-.02em}
+.studio-page .film-next-action{padding:18px;background:#eaf3fc;border:0;border-radius:15px;margin-bottom:12px}
+.studio-page .film-next-action h3{font-size:20px;color:#052659;margin:0 0 14px}
+.studio-page .film-steps button{min-height:42px;font-size:14px;padding:9px 2px}
+.film-step-mark{width:30px;height:30px;font-size:12px}
+.studio-page .film-details{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:20px;align-items:start}
+.studio-page .film-details .film-summary{grid-row:span 2}
+.studio-page .film-details article{padding:14px 0}.studio-page .film-details article strong{font-size:14px}.studio-page .film-details article p{font-size:13px;line-height:1.7}
+.studio-page .film-creation-guide{padding:18px 23px;border-radius:18px}.film-creation-guide strong{font-size:16px}
+.studio-page .film-creation-guide p{font-size:13px}
+@media(max-width:1050px){.studio-page .film-storyboard,.studio-page .film-next,.studio-page .film-details>section{padding:18px}.studio-page .film-workspace{gap:16px}.studio-page .film-details{gap:16px}}
+@media(max-width:820px){.studio-page .film-workspace,.studio-page .film-details{grid-template-columns:minmax(0,1fr)}.studio-page .film-details .film-summary{grid-row:auto}.film-q-layout{gap:16px;padding:0 18px 18px}.film-questionnaire .film-q-visual{padding:18px}.q-art-card{padding:10px}.q-art-card:nth-child(odd){margin-right:0}.q-art-card:nth-child(even){margin-left:0}}
+@media(max-width:650px){.studio-page .film-questionnaire{width:calc(100vw - 20px);border-radius:17px}.film-q-heading{padding:13px 16px}.film-q-layout{grid-template-columns:minmax(0,1fr);gap:16px;padding:0 16px 15px}.film-questionnaire .film-q-visual{padding:16px}.q-visual-content h2{font-size:23px;margin:7px 0}.q-visual-content p{margin:0 0 9px;font-size:12px}.q-visual-art{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.q-art-card{display:grid;gap:5px;min-height:0;padding:8px;border-radius:8px}.q-art-card>span{width:25px;height:25px;font-size:10px}.q-art-card strong{font-size:12px}.q-art-card small{display:none}.q-visual-foot{margin-top:12px}.film-questionnaire .film-q-footer{padding:12px 16px}.q-footer-actions{gap:6px}.q-footer-actions button{min-width:74px;font-size:12px;padding:7px 9px}.film-q-title{font-size:20px}.studio-page .film-storyboard,.studio-page .film-next,.studio-page .film-details>section{padding:16px;border-radius:17px}}
+@media(prefers-reduced-motion:reduce){.q-enter .q-art-card{animation:none}}
