@@ -58,3 +58,65 @@ button,.button,.upload{transition:background .18s,border-color .18s,color .18s,b
 @media(max-width:820px){.route-grid{grid-template-columns:1fr}.route-grid>.route-card,.object-cards>.object-group,.object-cards>.object-group:nth-of-type(n){grid-column:1/-1}.previs-page .editor .properties{grid-column:1/-1}.embed .editor{display:flex;flex-direction:column;height:auto;gap:10px}.embed .editor .center{display:flex}.embed .editor .viewport{aspect-ratio:16/9;height:auto}.embed .editor .shots{order:2}.embed .editor .properties{order:3}.embed .editor .timeline{order:1;min-height:230px}.embed .editor .shots #shots{display:flex;overflow:auto;gap:8px}.embed .editor .shot-card{width:135px;flex:none}.preview-host iframe{height:1120px}}
 @media(max-width:700px){.studio-page .shell,.studio-page.boards-view .shell{display:block}.studio-page .shell>aside{padding:12px;margin-bottom:18px}.studio-page .shell>aside .project-label,.studio-page .shell>aside #project-name{display:none}.side-actions{margin-top:12px;padding-top:10px}.route-card,.object-cards>.object-group{padding:17px;border-radius:17px}.check-drawer #inspector{grid-template-columns:1fr}.dialog-body{padding:18px 16px 0}.dialog-top{padding:12px 16px}.previs-page .editor .viewport{aspect-ratio:16/9;height:auto}.previs-page .editor .properties{width:100%}.previs-page .editor{display:flex}.page-heading{min-height:60px}.route-dialog .fields{grid-template-columns:1fr}.progress-summary{gap:12px}.metric-number{font-size:28px}}
 @media(prefers-reduced-motion:reduce){.route-card,.object-cards>.object-group,.route-dialog[open]{animation:none!important}}
+
+/* Progressive disclosure and deliberate asymmetric alignment. No layout change resets project data. */
+[hidden]{display:none!important}
+.workspace-title,.timeline-head-tools,.view-layout-tools{display:flex;align-items:center;gap:9px;min-width:0}
+.rail-toggle{width:38px;min-width:38px;height:38px;min-height:38px;padding:0!important;border-color:transparent;background:transparent;color:var(--muted);border-radius:9px}
+.rail-toggle:hover,.rail-toggle[aria-pressed=true],.rail-toggle[aria-expanded=false]{background:var(--wash);color:var(--navy);border-color:#cbdff1}
+.rail-toggle svg{flex:none}
+#focus-toggle{width:auto;padding:0 9px!important;gap:6px}
+.studio-page.nav-collapsed .shell{grid-template-columns:64px minmax(0,1fr);gap:18px}
+.studio-page.nav-collapsed #studio-sidebar{padding:12px 7px}
+.nav-collapsed #studio-sidebar .project-label,.nav-collapsed #project-name,.nav-collapsed #studio-sidebar .side-actions,.nav-collapsed #nav button span{display:none}
+.nav-collapsed #nav button{justify-content:center;padding:10px;min-height:44px;gap:0}
+.nav-collapsed #nav .nav-icon{width:22px;height:22px}
+.studio-page .shell{transition:grid-template-columns .2s var(--route-ease)}
+.dashboard-grid{grid-template-rows:minmax(242px,auto) minmax(168px,auto)}
+.dashboard-grid>.route-card:nth-child(1){padding:26px;justify-content:space-between}
+.dashboard-grid>.route-card:nth-child(2){background:#e8f1fb;border-color:#d8e5f4}
+.dashboard-grid>.route-card:nth-child(2) .next-action{background:transparent;border:0;padding:6px 0 0;min-height:126px}
+.dashboard-grid>.route-card:nth-child(3) .metric-number{font-size:31px}
+.dashboard-grid>.route-card:nth-child(4){justify-content:space-between}
+.dashboard-grid .card-head{min-height:38px}
+.dashboard-grid .route-card .actions button,.dashboard-grid .next-action button{min-height:42px}
+.object-cards>.resource-group{display:block;min-height:0;align-self:start;overflow:hidden}
+.resource-group summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;min-height:36px}
+.resource-group summary::-webkit-details-marker{display:none}
+.resource-group summary::after{content:"";width:8px;height:8px;border-right:1.7px solid var(--muted);border-bottom:1.7px solid var(--muted);transform:rotate(-45deg);transition:transform .18s}
+.resource-group[open] summary::after{transform:rotate(45deg)}
+.resource-group .resource-items{margin-top:8px}
+.resource-group:not([open]){padding-top:15px;padding-bottom:15px}
+.object-cards>.resource-group:last-child:nth-child(odd){grid-column:1/-1}
+.viewer-toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 12px}
+.viewer-toolbar>.top{flex:1;min-width:0;flex-wrap:wrap}
+.viewer-toolbar #shot-title{overflow-wrap:anywhere}
+.view-layout-tools{gap:3px;margin-left:auto}
+.previs-page .editor .timeline{grid-template-rows:auto minmax(0,1fr) auto}
+#track-content{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;overflow:hidden}
+.previs-page.hide-tracks .editor .timeline{grid-template-rows:auto auto}
+.previs-page .editor .timeline .top{margin:0}
+@media(min-width:1101px){
+ .previs-page .editor{--shot-width:175px;--prop-width:224px;--track-height:max(240px,29vh);grid-template-columns:var(--shot-width) minmax(0,1fr) var(--prop-width);grid-template-rows:minmax(0,1fr) var(--track-height);grid-template-areas:"shots center properties" "timeline timeline timeline"}
+ .previs-page.embed .editor{--shot-width:130px;--prop-width:190px;--track-height:max(225px,30vh)}
+ .previs-page.hide-shots .editor{--shot-width:0px}
+ .previs-page.hide-properties .editor{--prop-width:0px}
+ .previs-page.hide-tracks .editor{--track-height:84px}
+ .previs-page .editor .shots{grid-area:shots}
+ .previs-page .editor .center{grid-area:center;min-height:0}
+ .previs-page .editor .properties{grid-area:properties}
+ .previs-page .editor .timeline{grid-area:timeline}
+ .previs-page.hide-shots .editor .center,.previs-page.hide-properties .editor .center{padding:12px}
+ .previs-page .editor .viewport{width:100%;height:100%;max-width:none;min-height:0}
+}
+@media(min-width:821px) and (max-width:1100px){
+ .previs-page.embed .editor{--shot-width:130px;--prop-width:190px;--track-height:max(225px,30vh);grid-template-columns:var(--shot-width) minmax(0,1fr) var(--prop-width);grid-template-rows:minmax(0,1fr) var(--track-height);grid-template-areas:"shots center properties" "timeline timeline timeline"}
+ .previs-page.embed.hide-shots .editor{--shot-width:0px}
+ .previs-page.embed.hide-properties .editor{--prop-width:0px}
+ .previs-page.embed.hide-tracks .editor{--track-height:84px}
+ .embed .shots{grid-area:shots}.embed .center{grid-area:center}.embed .properties{grid-area:properties!important}.embed .timeline{grid-area:timeline}
+ .previs-page:not(.embed).hide-shots .editor{grid-template-columns:1fr}
+}
+@media(max-width:820px){.dashboard-grid{grid-template-rows:auto}.dashboard-grid>.route-card:nth-child(1){padding:18px}.previs-page.hide-tracks .editor .timeline{min-height:76px}.previs-page .editor #track-content{overflow:visible}.previs-page .editor .timeline{min-height:230px}}
+@media(max-width:700px){.studio-page.nav-collapsed .shell{display:block}.nav-collapsed #studio-sidebar{padding:8px!important}.nav-collapsed #nav{justify-content:space-between;gap:3px}.nav-collapsed #nav button{min-width:40px}.nav-collapsed #nav .nav-icon{width:19px;height:19px}.workspace-title{gap:4px}.workspace-title>span{font-size:13px}.viewer-toolbar{align-items:flex-start}.viewer-toolbar>.top{flex-basis:100%}.view-layout-tools{margin-left:0}.dashboard-grid>.route-card:nth-child(2) .next-action{min-height:100px}}
+@media(prefers-reduced-motion:reduce){.studio-page .shell,.resource-group summary::after{transition:none!important}}
