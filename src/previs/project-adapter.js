@@ -35,17 +35,21 @@ export function compileProject(project){
    const cameraId='camera-'+shots.length,tracks=[];const environment=sceneKind(project.resources?.find(r=>r.id===scene.locationId)?.name||scene.title);
    const text=String(sh.note||'').trim()||String(scene.action||'');
    const guess=identifyAction(text);
-   if(guess.uncertain)warnings.push(scene.title+' / '+sh.id+'：动作不明确，待人工确认。');
+   const explicit=Array.isArray(sh.motions)?sh.motions.filter(m=>m&&cast.some(a=>a.sourceId===m.characterId)&&Object.hasOwn(ACTIONS,m.clip)):[];
+   const assigned=new Map(explicit.map(m=>[m.characterId,m.clip]));
+   const complete=cast.length>0&&cast.every(a=>assigned.has(a.sourceId));
+   if(!complete&&guess.uncertain)warnings.push(scene.title+' / '+sh.id+'：动作不明确，待人工确认。');
    const protectedShot=!!sh.locked||(project.completed||[]).includes(sh.id);
    for(const a of actors){
     const visible=cast.includes(a),start=positions.get(a.id).slice(),end=start.slice();
     const named=cast.filter(c=>text.includes(c.name));
     const subject=visible&&(named.length===1?named[0]===a:cast.length===1);
-    let clip=subject?guess.clip:'idle-a';
-    if(!subject&&visible&&guess.clip!=='idle-a')warnings.push(scene.title+' / '+sh.id+' / '+a.name+'：动作主体待确认。');
+    let clip=visible?(assigned.get(a.sourceId)||(subject?guess.clip:'idle-a')):'idle-a';
+    if(!assigned.has(a.sourceId)&&!subject&&visible&&guess.clip!=='idle-a')warnings.push(scene.title+' / '+sh.id+' / '+a.name+'：动作主体待确认。');
+    if(sh.blocking&&Array.isArray(sh.blocking)){const mark=sh.blocking.find(o=>o.id==='actor-'+a.sourceId&&o.type==='actor');if(mark&&Number.isFinite(mark.x)&&Number.isFinite(mark.y)){start[0]=Math.max(-3.8,Math.min(3.8,(mark.x-50)*.075));start[2]=Math.max(-1.5,Math.min(1.5,(mark.y-50)*.04));end[0]=start[0];end[2]=start[2];}}
     if(clip==='walk')end[0]=Math.max(-3,Math.min(3,start[0]+Math.min(1.4,n/FPS*.35)));
     positions.set(a.id,end);
-    tracks.push(tr(a.id,'position',start,end,n),tr(a.id,'yaw',a===cast[0]?90:-90));
+    tracks.push(tr(a.id,'position',start,end,n),tr(a.id,'yaw',clip==='walk'?90:(a===cast[0]?90:-90)));
     spans[a.id].push({start:cursor,end:cursor+n,clip,loop:loopable.has(clip),visible,locked:protectedShot,shotId:sh.id});
    }
    const c=composeCamera(cast.map(a=>positions.get(a.id)),sh.size,shots.length);

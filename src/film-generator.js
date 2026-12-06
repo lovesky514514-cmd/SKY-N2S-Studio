@@ -56,7 +56,7 @@ const minute=s=>{const [h,m]=String(s).split(':').map(Number);return h*60+m;};
 function parseResource(line){const [name,...rest]=line.split('|');const raw=rest.join('|').trim();if(!name.trim())throw Error('资源名称不能为空');const cost=raw===''?null:Number(raw);if(cost!==null&&(!Number.isFinite(cost)||cost<0))throw Error('资源成本必须为非负数字');return {name:limit(name,100),cost};}
 export function generateFilm(input){
  const count=Number(input.count),duration=Number(input.duration),budget=Number(input.budget),theme=limit(input.theme,300),genre=Object.hasOwn(corpus,input.genre)?input.genre:'youth';
- if(!Number.isInteger(count)||count<1||count>12)throw Error('演员人数应为 1–12 人');
+ if(!Number.isInteger(count)||count<1||count>6)throw Error('演员人数应为 1–6 人');
  if(!Number.isInteger(duration)||duration<30||duration>900)throw Error('影片时长应为 30–900 秒');
  if(!Number.isFinite(budget)||budget<0)throw Error('预算应为非负数字');
  const dates=[...new Set(lines(input.dates))];if(!dates.length||dates.length>31||!dates.every(dateOK))throw Error('请填写有效拍摄日期');
@@ -84,7 +84,8 @@ export function generateFilm(input){
   const parts=[Math.ceil(sceneSeconds*.58),Math.floor(sceneSeconds*.42)];parts[1]=sceneSeconds-parts[0];
   const dialogue=lead.name+'：'+(i===0?'关于「'+goal+'」，'+line:line)+(partner?'\n'+partner.name+'：'+(i===3?'我明白你的意思了。':reply[genre]):'');
   const stageAction=lead.name+'在'+loc.name+'，'+action+(partner?' '+partner.name+'面对'+lead.name+'，停顿后回应。':'')+(i===0?' 故事围绕「'+goal+'」展开。':'');
-  const shots=parts.map((seconds,j)=>({id:'shot-'+i+'-'+j,title:beat+' · '+(j?'反应':'行动'),size:j?'特写':i===0?'全景':'中景',seconds,minutes:Math.max(5,Math.ceil(seconds/3)),resourceIds:[equipment[0].id],note:j?lead.name+'的表情与反应；保持轴线。':lead.name+motion+'；'+stageAction,continuityIn:'剧情:'+stateIn,continuityOut:'剧情:'+(j?stateOut:stateIn),blocking:defaultBlocking(cast)}));
+  const clips={'站立':'idle-a','说话':'idle-talking','走进':'walk','走向':'walk','走出':'walk','转身':'turn-left-90','点头':'head-nod'};
+  const shots=parts.map((seconds,j)=>({id:'shot-'+i+'-'+j,title:beat+' · '+(j?'反应':'行动'),size:j?'特写':i===0?'全景':'中景',seconds,minutes:Math.max(5,Math.ceil(seconds/3)),resourceIds:[equipment[0].id],note:j?lead.name+'的表情与反应；保持轴线。':lead.name+motion+'；'+stageAction,continuityIn:'剧情:'+stateIn,continuityOut:'剧情:'+(j?stateOut:stateIn),blocking:defaultBlocking(cast),motions:cast.map(c=>({characterId:c.id,clip:c.id===lead.id?(j?'head-nod':clips[motion]||'idle-a'):(j?'idle-talking':'idle-listening')}))}));
   return {id:'scene-'+i,title:beat+' · '+loc.name,locationId:loc.id,characterIds:cast.map(c=>c.id),beat,stateIn,stateOut,action:stageAction,dialogue,shots};
  });
  p.generation={engine:'local-conditional-clauses-v1',genre,theme,variant:String(input.variant||0),status:'draft'};

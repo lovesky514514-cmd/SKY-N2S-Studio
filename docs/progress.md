@@ -121,3 +121,8 @@ Public ChatGPT interface references and Help Center sidebar/search documentation
 
 ### Reference fidelity pass
 25f09a4 passed 48 core and 23 browser checks (run 47619164309); inspected actual homepage/dashboard/boards screenshots. Removed unavailable navigation from the empty homepage, changed duplicate workspace dropdown into contextual project tools, refined typography and compact neutral sidebar, added multiline composer with Enter/Shift+Enter, outside-click and Escape close. Updated screenshot timing to wait for real WebGL readiness. Public reference: OpenAI Help Center search and public screenshots; no direct pixel inspection of private live ChatGPT DOM. Candidate pending new CI.
+
+## 2026-12-06 自动化与三维预演接线
+
+- 问卷生成剧本后输出逐角色动作 ID，复用现有 GLB 骨架和动画库；概览加载同一三维渲染器并截取实际分镜缩略图。当前骨骼预演上限为六个角色。
+- 新增生成到三维编译的测试和浏览器闭环验收脚本。此次测试尚未执行，等待 CI；未声称新版本 WebGL 实测通过。

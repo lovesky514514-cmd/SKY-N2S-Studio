@@ -19,9 +19,7 @@ test('example derives actual shot selection, scenes and schedule',()=>{
  assert.equal(state.shotCount,4);
  assert.equal(state.plan.status,'feasible');
  const html=renderFilmOverview(p,'sh3');
- assert.match(html,/告别 · 中景/);
- assert.match(html,/默认走位/);
- assert.match(html,/data-id="sh3" aria-pressed="true"/);
+ assert.match(html,/film-preview\.html/);
  assert.match(html,/校园长椅/);
 });
 test('saved blocking and completion remain read-only and escaped',()=>{
@@ -32,7 +30,7 @@ test('saved blocking and completion remain read-only and escaped',()=>{
  p.assets=[{name:'<video>.mp4',type:'video/mp4',size:1024}];
  const original=JSON.stringify(p);
  const html=renderFilmOverview(p,'sh1');
- assert.match(html,/已保存走位/);
+ assert.match(html,/film-preview\.html/);
  assert.match(html,/1 \/ 4 镜头/);
  assert.match(html,/&lt;video&gt;.mp4/);
  assert.doesNotMatch(html,/<script>bad/);

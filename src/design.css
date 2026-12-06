@@ -355,3 +355,8 @@ button,.button,.upload{transition:background .18s,border-color .18s,color .18s,b
 .film-q-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.film-q-check{display:flex;align-items:flex-start;gap:8px;font-size:13px;margin:12px 0}.film-q-check input{flex:none;accent-color:#426c61}.film-q-note{font-size:12px;color:#777;line-height:1.6;margin:8px 0}.film-q-error{padding:0 24px;margin:0 0 8px;color:#a4402d;font-size:13px}
 .film-q-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 24px;border-top:1px solid #eee}.film-q-footer span{font-size:12px;color:#777}.film-questionnaire .primary{background:#263c35;color:white;border-color:#263c35}.film-q-footer button{min-height:36px;font-size:13px}
 @media(max-width:480px){.film-q-heading,.film-q-footer{padding-left:16px;padding-right:16px}.film-q-progress,.film-q-body,.film-q-error{padding-left:16px;padding-right:16px}.film-q-heading h2{font-size:18px}}
+
+/* Actual generated-film preview, not a mock storyboard. */
+.studio-page .film-live-frame{display:block;width:100%;border:0;background:white;aspect-ratio:1.35;min-height:280px;border-radius:9px}
+.film-preview-note{color:#737373;font-size:11px;margin-top:5px}
+@media(max-width:480px){.studio-page .film-live-frame{aspect-ratio:1.08;min-height:250px}}

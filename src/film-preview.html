@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>影片实时预演</title>
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+<link rel="stylesheet" href="./film-preview.css"></head><body>
+<div class="monitor"><canvas id="view" aria-label="当前影片的三维动画"></canvas><div id="loading" role="status">正在加载骨骼角色与动画…</div><span id="scene" class="scene"></span></div>
+<div class="transport"><button id="prev" aria-label="上一镜头" disabled>‹</button><button id="play" aria-label="播放" disabled>▶</button><button id="next" aria-label="下一镜头" disabled>›</button><input id="seek" aria-label="播放位置" type="range" min="0" value="0" disabled><output id="time">00:00</output></div>
+<div class="caption"><strong id="title"></strong><span id="motion"></span></div><div id="shots" class="strip" aria-label="实际三维分镜"></div>
+<script type="module" src="./film-preview.js"></script></body></html>
