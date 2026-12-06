@@ -1,6 +1,10 @@
-# SKY-N2S-Studio · 技术核心
+# SKY-N2S-Studio
 
-面向校园微电影的资源约束创作与三维预演技术库。当前版本不包含网页、界面、前端开发服务器或网站部署。
+面向校园微电影的资源约束创作、三维分镜与预演工作室。
+
+[在线工作室](https://lovesky514514-cmd.github.io/SKY-N2S-Studio/) · [独立三维验收](https://lovesky514514-cmd.github.io/SKY-N2S-Studio/3d-preview.html)
+
+`studio/` 保留经过离线交互验收的完整前端；`src/` 保留独立技术核心。在线版支持本机浏览器项目保存、三步引导、剧本生成、真实三维分镜、动画预演、拍摄管理、剪辑清单和字幕导出。三维渲染需要 WebGL2，MP4 导出需本机 FFmpeg。
 
 ## 技术模块
 
@@ -26,7 +30,7 @@ python scripts/fetch_previs_assets.py
 
 ## 三维技术资产
 
-保留固定版本的 GLB 人体、骨架、15 个动作、资源清单与许可文件，以及 Three.js r180、Meshopt 和骨骼计算。渲染适配器需要调用方提供兼容 WebGL 的 canvas；它不是独立的服务端 GPU 渲染服务。已移除用户界面监听、鼠标控制、页面和播放器。
+保留固定版本的 GLB 人体、骨架、15 个动作、资源清单与许可文件，以及 Three.js r180、Meshopt 和骨骼计算。渲染适配器需要调用方提供兼容 WebGL 的 canvas；它不是独立的服务端 GPU 渲染服务。分镜和预演共用模型、动作、走位约束与摄影机。
 
 ## 剪辑
 
@@ -36,4 +40,4 @@ python scripts/fetch_previs_assets.py
 python scripts/render_cut.py n2s-edit.json media output.mp4
 ```
 
-生成器为条件概率与规则模型，并非神经语言模型。保留已有技术测试；本次剥离后的结果以新的 Core technical acceptance 为准。原始前端与设计迭代仅保留在 Git 提交历史中，不进入当前源代码树。
+生成器为条件概率与规则模型，并非神经语言模型。核心测试与浏览器视觉验收分开记录；真实 GPU 画面以在线实机复验为准。

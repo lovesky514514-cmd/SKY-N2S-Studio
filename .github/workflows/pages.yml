@@ -1,8 +1,10 @@
-name: Deploy N2S 3D acceptance
+name: Deploy N2S Studio
 on:
   push:
     branches: [main]
     paths:
+      - 'studio/**'
+      - '3d-preview.html'
       - 'src/**'
       - 'assets/**'
       - 'index.html'
@@ -30,11 +32,11 @@ jobs:
           node-version: '22'
       - run: npm test
       - uses: actions/configure-pages@v5
-      - name: Package static acceptance site
+      - name: Package complete static studio
         run: |
           mkdir -p _site
-          cp index.html pages-preview.js _site/
-          cp -R src assets _site/
+          cp index.html 3d-preview.html pages-preview.js _site/
+          cp -R studio src assets _site/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
