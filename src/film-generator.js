@@ -1,9 +1,7 @@
 import { blank } from './core.js';
 import { defaultBlocking } from './blocking.js';
 
-// Tiny conditional categorical language model: learn token-transition counts from
-// an original, embedded corpus of short-film beats. Tokens are semantic clauses,
-// not characters. This is not a neural LLM; no network or model download.
+// 基于语义节拍转移频次的条件概率模型，不依赖神经网络。
 const corpus={
  warm:[
   ['约定','迟疑','倾听','回应'],['约定','误会','倾听','回应'],['留念','迟疑','坦白','释怀'],['留念','误会','坦白','回应'],['约定','误会','坦白','释怀']

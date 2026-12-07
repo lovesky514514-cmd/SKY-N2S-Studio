@@ -12,3 +12,13 @@ coverage/
 playwright-report/
 test-results/
 local-media/
+
+# Local secrets and generated assets
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+_site/
+studio/vendor/

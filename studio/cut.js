@@ -1,10 +1,13 @@
 const localMedia=new Map();
 function trimField(label,key,r,i){return '<label>'+label+'（秒）<input type="number" min="0" max="'+r.duration+'" step="0.01" value="'+r[key]+'" onchange="trimMedia('+i+',\''+key+'\',this)"></label>'}
+// 校验剪切点是否处于素材有效时长内。
 function trimMedia(i,key,input){const r=project().edit[i],v=+input.value;if(input.value&&v>=0&&v<=r.duration&&(key==='in'?v<r.out:v>r.in)){r[key]=v;save();refreshSequence()}else input.value=r[key]}
+// 视频使用本机对象 URL，不上传。
 async function addMedia(files){const p=project();p.edit??=[];try{for(const file of files){const url=URL.createObjectURL(file),video=document.createElement('video');const duration=await new Promise((ok,fail)=>{video.onloadedmetadata=()=>Number.isFinite(video.duration)?ok(video.duration):fail(Error('素材时长无效'));video.onerror=()=>fail(Error('无法读取视频'));video.src=url});
  let r=p.edit.find(x=>x.name===file.name&&x.size===file.size&&x.duration===duration);if(!r){if(p.edit.some(x=>x.name===file.name))throw Error('同名素材内容不同，请先重命名');r={id:crypto.randomUUID(),name:file.name,size:file.size,duration,in:0,out:duration,caption:''};p.edit.push(r)}if(localMedia.has(r.id))URL.revokeObjectURL(localMedia.get(r.id).url);localMedia.set(r.id,{file,url});selectedMedia=r.id;save()}render()}catch(e){alert(e.message)}}
 let cutJob=null,cutResult=null,cutMessage='',cutProgress=0;
 const nativeAvailable=()=>location.protocol==='http:'&&['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+// 统一同步导出状态，支持界面重新渲染。
 function syncCutExport(){
  const status=$('#cutstatus'),progress=$('#cut-progress'),cancel=$('#cut-cancel'),link=$('#cut-download');
  if(status)status.textContent=cutMessage;
@@ -16,6 +19,7 @@ function syncCutExport(){
 function cancelCutExport(){if(!cutJob||cutJob.native)return;cutJob.controller.abort();cutMessage='正在取消导出…';syncCutExport();}
 function clearCutResult(){if(cutResult)URL.revokeObjectURL(cutResult.url);cutResult=null;}
 function downloadCut(blob,kind){const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='n2s-edit.'+kind;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);}
+// 快照剪辑决策，再交给选定引擎。
 async function deliverCut(kind){
  const p=project();if(cutJob)return;
  try{
@@ -50,6 +54,7 @@ function exportButtons(){
 }
 let selectedMedia=null;
 function selectMedia(i){selectedMedia=project().edit[i].id;render()}
+// 按有效片段时长分配时间轴宽度。
 function sequence(rows){
  const total=rows.reduce((a,r)=>a+r.out-r.in,0);
  return rows.map((r,i)=>'<button class="'+(r.id===selectedMedia?'active':'')+'" style="width:'+100*(r.out-r.in)/total+'%" title="'+esc(r.name)+'" onclick="selectMedia('+i+')">'+(i+1)+' · '+(r.out-r.in).toFixed(2)+'s</button>').join('')

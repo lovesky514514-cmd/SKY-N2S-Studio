@@ -1,5 +1,6 @@
 let fillProject=null,guideStore='';
 const guideSteps=['影片构想','现场条件','拍摄安排'];
+// 草稿按项目分别保存。
 function readDraft(target){const id=target===null?'new':db.projects[target]?.guideKey;if(!id)return null;try{return JSON.parse(localStorage.getItem('n2s-guide-'+id))}catch{return null}}
 function wizard(target=null){
  fillProject=target;
@@ -9,6 +10,7 @@ function wizard(target=null){
  draft=stored?.draft??{genre:'剧情',duration:1,people:2,location:'校园',equip:'手机',budget:100,start:'14:00',end:'16:00',date:new Date().toLocaleDateString('sv-SE')};
  drawWizard();$('#modal').showModal()
 }
+// 同步表单和复选框状态，支持恢复填写。
 function rememberGuide(){
  const f=$('#guide');if(!f)return;
  Object.assign(draft,Object.fromEntries(new FormData(f)));
@@ -29,6 +31,7 @@ function drawWizard(){
  if($('#modal').open)$('#guide h3')?.scrollIntoView({block:'nearest'})
 }
 function stepGuide(delta){rememberGuide();step+=delta;drawWizard();rememberGuide()}
+// 完成问卷后校验时段并生成影片。
 function advance(e){
  e.preventDefault();rememberGuide();if(step<2){stepGuide(1);return}
  if(draft.end<=draft.start){let end=e.target.elements.end;end.setCustomValidity('结束时间须晚于开始时间');end.reportValidity();end.oninput=()=>end.setCustomValidity('');return}

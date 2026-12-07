@@ -1,4 +1,5 @@
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+// 为角色与摄影机建立默认平面走位。
 export function defaultBlocking(characters=[]){
  return [{id:'camera',type:'camera',label:'相机',x:50,y:82,angle:0},...characters.slice(0,8).map((c,i)=>({id:'actor-'+c.id,type:'actor',label:c.name,x:Math.min(85,25+i*18),y:35+(i%2)*12,angle:0}))];
 }

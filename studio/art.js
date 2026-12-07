@@ -1,4 +1,4 @@
-// Original scene plates. A seeded palette and shared coastline keep adjacent shots continuous.
+// 固定随机种子，保持相邻镜头的场景风格一致。
 function plate(variant=0){
  const canvas=document.createElement('canvas');canvas.width=1024;canvas.height=480;
  const c=canvas.getContext('2d'),w=1024,h=480;let seed=345+variant;
@@ -36,7 +36,7 @@ function plate(variant=0){
 }
 const plates=Array.from({length:6},(_,i)=>plate(i));
 
-// Neutral blocking plates belong to newly created projects.
+// 新项目封面使用中性场景插画。
 const blockingPlates=Array.from({length:4},(_,i)=>{
  const canvas=document.createElement('canvas');canvas.width=640;canvas.height=300;
  const c=canvas.getContext('2d');c.fillStyle='#dae4e9';c.fillRect(0,0,640,300);

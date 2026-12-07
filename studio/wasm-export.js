@@ -2,6 +2,7 @@ import {subtitles} from '../src/cut/model.js';
 
 const MAX_BYTES=96*1024*1024, MAX_SECONDS=600, MAX_CLIPS=40;
 const path=i=>'part-'+String(i).padStart(4,'0')+'.mp4';
+// 分配 WASM 内存前校验素材和任务规模。
 export function validateExport(clips,files){
  if(!Array.isArray(clips)||!clips.length||clips.length>MAX_CLIPS)throw Error('浏览器导出支持 1–40 个片段');
  let bytes=0,seconds=0;
@@ -13,16 +14,19 @@ export function validateExport(clips,files){
  }
  if(bytes>MAX_BYTES||seconds>MAX_SECONDS)throw Error('浏览器导出上限为 96 MB 素材、10 分钟成片；更大项目请使用原生 FFmpeg');
 }
+// 统一编码规格，无音轨片段补静音。
 export function segmentArgs(clip,hasAudio,target){
  const args=['-ss',String(clip.in),'-i','input.media'];
  if(!hasAudio)args.push('-f','lavfi','-i','anullsrc=r=48000:cl=stereo');
  return [...args,'-t',String(clip.out-clip.in),'-map','0:v:0','-map',hasAudio?'0:a:0':'1:a:0','-filter_threads','1','-vf','scale=1280:720:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=1280:720:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=24','-c:v','libx264','-threads','1','-pix_fmt','yuv420p','-preset','ultrafast','-crf','23','-c:a','aac','-ar','48000','-ac','2','-af','apad','-shortest',target];
 }
+// 首次导出时加载同源引擎。
 async function defaultEngine(){
  const {FFmpeg}=await import('./vendor/ffmpeg/index.js');
  return new FFmpeg();
 }
 function stopped(signal){if(signal?.aborted)throw new DOMException('导出已取消','AbortError');}
+// 每次导出使用独立 Worker，结束或取消时释放。
 export async function exportMp4(clips,files,{signal,onProgress=()=>{},createEngine=defaultEngine}={}){
  validateExport(clips,files);stopped(signal);
  if(typeof WebAssembly==='undefined')throw Error('当前浏览器不支持 WebAssembly');

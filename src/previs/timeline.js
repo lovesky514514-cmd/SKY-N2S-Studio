@@ -1,5 +1,5 @@
 import {pathDistance} from './locomotion.js';
-// Independent frame-based previs experiment. See docs/previs-redesign.md.
+// 帧级时间轴：编译镜头并确定性采样轨道。
 const clone=x=>JSON.parse(JSON.stringify(x));
 const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
 const finite=Number.isFinite;

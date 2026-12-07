@@ -1,5 +1,5 @@
 Object.assign(glyphs,{
- more:'M5 12h1 M11.5 12h1 M18 12h1', trash:'M3 6h18 M9 6V3h6v3 M6 6l1 15h10l1-15 M10 10v7 M14 10v7',
+ trash:'M3 6h18 M9 6V3h6v3 M6 6l1 15h10l1-15 M10 10v7 M14 10v7',
  check:'M4 12l5 5L20 6', reel:'M3 4h18v16H3z M3 8h18 M7 4l3 4 M14 4l3 4',
  back:'M20 12H4 M11 5l-7 7 7 7'
 });
@@ -8,6 +8,7 @@ function toast(text){
  let el=$('#toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');document.body.append(el)}
  clearTimeout(el.timeout);el.textContent=text;el.hidden=false;el.timeout=setTimeout(()=>el.hidden=true,2400);
 }
+// 关闭动画结束后再关闭对话框。
 async function dismissModal(){
  const m=$('#modal');if(!m.open)return;
  if(!reduced())await m.animate([{opacity:1},{opacity:0,transform:'translateY(4px)'}],{duration:150}).finished;
@@ -27,6 +28,7 @@ function projectTile(p,i){
  const s=p.shots[0],cover=s&&(s.still||blockingPlates[s.id%4]);
  return '<article class="film-tile" data-project="'+i+'"><button class="open-film" onclick="openProject('+i+')" aria-label="'+esc('打开项目 '+p.title)+'"><div class="film-cover">'+(cover?'<img src="'+cover+'" alt="">':icon('reel'))+'<span class="cover-label">'+(s?p.shots.length+' 个镜头':'空白项目')+'</span></div><section><h3>'+esc(p.title)+'</h3><span class="open-label">打开项目 '+icon('arrow')+'</span></section></button><div class="film-actions"><button class="ghost" aria-label="重命名 '+esc(p.title)+'" title="重命名" onclick="manageProject('+i+',false)">'+icon('edit')+'</button><button class="danger-text" aria-label="删除 '+esc(p.title)+'" title="删除项目" onclick="manageProject('+i+',true)">'+icon('trash')+' 删除</button></div></article>'
 }
+// 内置示例不允许重命名或删除。
 function manageProject(index,remove){
  const target=db.projects[index];if(index<=0||!target)return;
  const modal=$('#modal');modal.innerHTML='<form class="sheet manage"><h2>'+(remove?'删除项目？':'重命名项目')+'</h2>'+(remove?'<p>「'+esc(target.title)+'」及其剧本、分镜和剪辑记录将从本机移除。</p>':input('项目名称','title',target.title,'text','maxlength="100"'))+'<footer><button type="button" class="secondary" onclick="dismissModal()">取消</button><button class="'+(remove?'danger':'primary')+'">'+icon(remove?'trash':'check')+(remove?'删除项目':'保存名称')+'</button></footer></form>';

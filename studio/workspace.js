@@ -10,6 +10,7 @@ const glyphs = {
 function icon(key){return '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+glyphs[key]+'"/></svg>'}
 const navKeys=['library','script','board','stage','shoot','cut'];
 let shownPage=-1,shownProject=null;
+// 切换页面时释放预演资源并取消过期分镜任务。
 function render(){
  const changed=page!==shownPage||project()!==shownProject;
  if(page===3&&!changed&&document.querySelector("#canvas"))return;
@@ -38,6 +39,7 @@ function scriptView(){
  const chapters=p.shots.filter((s,i)=>!i||p.shots[i-1].scene!==s.scene);
  return '<div class="reading"><details class="outline" '+(outlineOpen?'open':'')+' ontoggle="outlineOpen=this.open"><summary>场景目录</summary>'+chapters.map(s=>btn(esc(sceneTitle(s.scene)),"document.getElementById(\'shot-"+s.id+"\').scrollIntoView({block:\'center\'})")).join('')+'</details><div class="manuscript '+(selected?'split':'')+'"><div class="paper"><h2>'+esc(p.title)+'</h2><p>'+esc(p.idea)+'</p><small>'+esc(p.location)+' · '+esc(p.doc.characters.map(c=>c.name).join('、'))+'</small>'+p.shots.map((s,i)=>'<article id="shot-'+s.id+'">'+(chapters.includes(s)?'<h3>'+esc(sceneTitle(s.scene))+'</h3>':'')+'<div class="row"><b>'+String(i+1).padStart(2,'0')+'　'+esc(s.title)+'</b><button class="context-edit ghost" aria-label="编辑镜头" title="编辑镜头" onclick="sel='+s.id+';render()">'+icon('edit')+' 编辑</button></div><p>'+esc(s.note)+'</p>'+(s.line?'<blockquote>'+esc(s.line)+'</blockquote>':'')+'</article>').join('')+'</div>'+(selected?shotEditor(selected):'')+'</div></div>'
 }
+// 固定图像区域，避免加载时布局跳动。
 function shotCard(s,i){
  return '<button draggable="true" data-index="'+i+'" data-source="'+esc(s.source)+'" class="card shot '+(s.id===sel?'selected':'')+'" onclick="sel='+s.id+';render()"><div class="thumb" data-state="loading"><img alt="三维分镜" hidden><span class="render-state">等待渲染</span><span class="shot-number">'+String(i+1).padStart(2,'0')+'</span><span class="shot-edit">'+icon('edit')+' 编辑</span></div><section><div class="row shot-meta"><small>'+esc(s.size)+'</small><time>'+s.seconds+' s</time></div><h3>'+esc(s.title)+'</h3><p>'+esc(s.note)+'</p><blockquote class="'+(!s.line?'no-line':'')+'">'+esc(s.line||'—')+'</blockquote></section></button>'
 }
@@ -45,6 +47,7 @@ function board(){
  const shots=project().shots,s=shots.find(x=>x.id===sel);
  return '<div class="toolbar"><div class="board-tools"><b>'+shots.length+' 个镜头</b><div class="choice">'+btn(icon('grid')+' 网格','list=false;render()',list?'':'active')+btn(icon('list')+' 镜头表','list=true;render()',list?'active':'')+'</div><span id="board-render-status" role="status" aria-live="polite"></span>'+btn('重新渲染','refreshStoryboard(true)','ghost')+'</div><label>卡片尺寸 <input aria-label="卡片尺寸" type="range" min="190" max="390" value="'+card+'" oninput="card=this.value;document.querySelector(\'#board\').style.setProperty(\'--card\',card+\'px\')"></label></div><div class="'+(s?'split':'')+'"><div id="board" class="grid '+(list?'list':'')+'" style="--card:'+card+'px">'+shots.map(shotCard).join('')+'</div>'+(s?shotEditor(s):'')+'</div>'
 }
+// 拖动索引对应项目镜头顺序。
 function bindDrag(){
  document.querySelectorAll('.shot').forEach(el=>{
   el.ondragstart=()=>drag=+el.dataset.index;
@@ -54,6 +57,7 @@ function bindDrag(){
   el.ondrop=e=>{e.preventDefault();reorder(drag,+el.dataset.index)}
  })
 }
+// 使用核心排期结果构建拍摄面板。
 function shoot(){
  const p=project(),{status,report,blocks,unscheduled}=planFor(p);
  const clock=n=>[Math.floor(n/60),n%60].map(v=>String(v).padStart(2,'0')).join(':');

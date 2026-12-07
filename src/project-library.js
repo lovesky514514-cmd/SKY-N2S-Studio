@@ -2,6 +2,7 @@ import {isProjectDocument} from './document.js';
 export const LIBRARY_KEY='sky-n2s-studio:projects:v1';
 export const ACTIVE_KEY='sky-n2s-studio:active-project:v1';
 const copy=x=>JSON.parse(JSON.stringify(x));
+// 从存储恢复项目，并校验文档结构。
 export function loadLibrary(storage,legacy){
  let entries=[],active='';
  try{const data=JSON.parse(storage.getItem(LIBRARY_KEY)||'[]');if(Array.isArray(data))entries=data.filter(x=>x&&typeof x.id==='string'&&isProjectDocument(x.document));active=storage.getItem(ACTIVE_KEY)||'';}catch{}
